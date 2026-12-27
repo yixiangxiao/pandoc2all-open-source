@@ -41,7 +41,7 @@ export default function LegalLinks({
         </Fragment>
       ))}
       <span aria-hidden="true">·</span>
-      <a href="/open-source.html" className="underline-offset-2 hover:text-zinc-600 hover:underline dark:hover:text-zinc-200">
+      <a href="/open-source/" className="underline-offset-2 hover:text-zinc-600 hover:underline dark:hover:text-zinc-200">
         {SOURCE_LABELS[locale]}
       </a>
     </>

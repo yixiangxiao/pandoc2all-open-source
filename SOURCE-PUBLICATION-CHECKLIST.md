@@ -7,4 +7,4 @@
 - [x] Independent npm ci and static production build (320 static pages), 312 SEO-page checks, 97 conversion assertions including real WASM DOCX conversion. Archive verified against known original operator identifiers.
 - [x] Complete representative browser UI checks: mobile 390px DOCX-to-Markdown, one image, six terms pages, working local corresponding-source download. Independent legal review remains unperformed.
 - [ ] Confirm exact corresponding source and license for the actual version distributed to users. Source artifact must be accessible alongside the deployed binary, with appropriate GPL rights.
-- [x] Owner authorized publication of both repositories. Publish the reviewed files only; verify this matching source package is available when the production binary is distributed.
+- [x] Owner authorized publication of both repositories. Publish the reviewed files only; verify the fixed public source tag archive and production /open-source/ link. Do not rely on hosting-generated postbuild files being collected.

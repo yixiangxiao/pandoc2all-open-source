@@ -450,7 +450,7 @@
     "public/og-vs-cloudconvert.png",
     "public/og-vs-pandoc.png",
     "public/og.png",
-    "public/open-source.html",
+    "public/open-source/index.html",
     "public/pandoc.wasm",
     "public/pdf-inspector.wasm",
     "public/pdf.worker.min.mjs",

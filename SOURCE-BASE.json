@@ -11,5 +11,6 @@
     "redundant non-runtime root legacy WASM",
     "prior test fixture binaries (synthetic generator retained)",
     "non-runtime screenshot and notes"
-  ]
+  ],
+  "publicSourceTag": "source-2026-12-27-r2"
 }
