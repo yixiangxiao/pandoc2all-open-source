@@ -2241,8 +2241,8 @@
     "ext": ".md",
     "relatedTitle": "Konvertieren Sie stattdessen jedes Format in diese",
     "meta": {
-      "title": "Markdown in Word, HTML & mehr — Kostenloser Pandoc-Konverter",
-      "description": "Konvertieren Sie Markdown im Browser mit Pandoc in .docx, .odt, .html, .rst oder .latex. Keine Installation, kein Upload, kein Konto — für immer kostenlos."
+      "title": "Markdown in Word (DOCX) mit Formatvorlagen konvertieren",
+      "description": "Markdown als bearbeitbares DOCX mit Tabellen, Word-Formeln, Bildern und Referenz-DOCX exportieren. Mit Vorschau, Download und Editor."
     },
     "hero": {
       "title": "Markdown in jedes Format",
@@ -2277,19 +2277,23 @@
       "items": [
         {
           "q": "Welche Ausgabeformate werden unterstützt?",
-          "a": "Fünf: .docx (Microsoft Word), .odt (LibreOffice), .html (eigenständige Webseite), .rst (reStructuredText für Sphinx) und .tex (LaTeX). Alle von Pandocs Writern erzeugt — Publikationsqualität."
+          "a": "Sie können DOCX, ODT, HTML-Fragmente, RST und LaTeX herunterladen. PDF entsteht über den Druckdialog des Browsers. Prüfen Sie komplexe Layouts in der Zielanwendung."
         },
         {
           "q": "Verwendet es das echte Pandoc?",
-          "a": "Ja. Pandoc läuft vollständig in Ihrem Browser über WebAssembly — dieselbe Engine, die Sie mit der Pandoc-CLI erhalten. Die Ausgabequalität ist identisch."
+          "a": "Ja. Die integrierte Pandoc-Engine läuft per WebAssembly. Eingaben, Ressourcenpfade und Optionen können sich vom Kommandozeilenprogramm unterscheiden."
         },
         {
           "q": "Werden meine Dateien auf einen Server hochgeladen?",
-          "a": "Nie. Alles läuft lokal in Ihrem Browser. Der Netzwerk-Tab bleibt während der Konvertierung leer."
+          "a": "Quelldokument und lokale Ressourcen werden im Browser verarbeitet. Seiten- und Engine-Download sowie optionale Webdienste können weiterhin im Netzwerkprotokoll erscheinen."
         },
         {
           "q": "Beherrscht es Tabellen, Code-Blöcke, Fußnoten?",
-          "a": "Ja — Pandoc bewahrt GFM-Tabellen, eingezäunte Code-Blöcke, Fußnoten, Zitate und LaTeX-Mathe in allen Ausgabeformaten."
+          "a": "Überschriften, Tabellen, Code, Fußnoten und erkannte Formeln werden meist übertragen. Prüfen Sie die Vorschau und die heruntergeladene Datei; die Formatierung hängt vom Ausgabeformat ab."
+        },
+        {
+          "q": "Wie verwende ich eine Word-Vorlage und lokale Bilder?",
+          "a": "Wählen Sie eine Word-Formatvorlage, fügen Sie Ihr Referenz-DOCX und Bilder oder ein ZIP mit relativen Pfaden hinzu. Die Vorschau zeigt die Struktur, nicht die Word-Paginierung."
         }
       ]
     }
@@ -2750,7 +2754,7 @@
       "importing": "Wird importiert…",
       "importFailed": "Import fehlgeschlagen: {msg}",
       "notDocx": "Diese Datei ist keine .docx-Format (legacy .doc-Binary erkannt). Bitte öffne sie in Word oder WPS und speichere sie zuerst als .docx.",
-      "unsupported": "Dieses Dokument enthält {n} Element(e) (Diagramme, SmartArt, nicht unterstützte Formen), die noch nicht im Vorschau gerendert werden können — sie bleiben aber im .docx-Export erhalten.",
+      "unsupported": "Diagramme, SmartArt, manche verschachtelte Tabellen, Objekte und frei positionierte Textfelder können beim Neuaufbau des DOCX vereinfacht werden oder fehlen. Bewahren Sie das Original auf; für exakte Wiedergabe verwenden Sie Word.",
       "newEmpty": "Leeres Dokument erstellt",
       "restored": "Letzte Bearbeitung wiederhergestellt ({time})",
       "autosaveFailed": "Dokument zu groß — Autospeichern pausiert"
@@ -2770,9 +2774,9 @@
     },
     "featuresTitle": "Warum dieser DOCX-Editor",
     "features": [
-      ".docx per Drag & Drop öffnen – ganz ohne Upload",
-      "Vollständige Layout-Vorschau: Kopf- und Fußzeilen, Tabellen, Kommentare",
-      "Bearbeiten und mit erhaltenem Layout zurück nach Word exportieren"
+      "DOCX lokal importieren, kein Datei-Upload",
+      "Text, Tabellen, Kopf- und Fußzeilen und Kommentare ansehen und bearbeiten (Kompatibilitätsgrenzen)",
+      "Text suchen und ersetzen, exportieren und vereinfachte Struktur drucken"
     ],
     "faq": {
       "title": "FAQ",
@@ -2787,7 +2791,7 @@
         },
         {
           "q": "Warum fehlen einige Formen?",
-          "a": "Diagramme, SmartArt und bestimmte nicht unterstützte eingebettete Objekte können nicht in der Vorschau gerendert werden, aber sie bleiben intakt im exportierten .docx."
+          "a": "Diagramme, SmartArt, manche verschachtelte Tabellen, Objekte und frei positionierte Textfelder können beim Neuaufbau des DOCX vereinfacht werden oder fehlen. Bewahren Sie das Original auf; für exakte Wiedergabe verwenden Sie Word."
         }
       ]
     },

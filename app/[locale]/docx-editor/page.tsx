@@ -1,3 +1,4 @@
+import { editorDescription, wordLanding } from "@/i18n/wordLandings";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -86,7 +87,7 @@ export default async function DocxEditorPage({ params }: PageProps) {
             {pg.hero.title}
           </h1>
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">
-            {pg.hero.subtitle}
+            {editorDescription[locale]}
           </p>
         </header>
 
@@ -174,6 +175,7 @@ export default async function DocxEditorPage({ params }: PageProps) {
             </Link>
           </div>
         </section>
+        <nav className="flex flex-wrap gap-4">{(["latex-to-word","extract-word-images","word-to-rag"] as const).map(slug=><Link key={slug} href={"/"+locale+"/"+slug+"/"} className="text-blue-600 hover:underline dark:text-blue-400">{wordLanding(locale,slug).title}</Link>)}</nav>
       </main>
     </>
   );

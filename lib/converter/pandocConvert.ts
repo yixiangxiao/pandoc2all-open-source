@@ -1,3 +1,4 @@
+import { inlineLocalImages, PREVIEW_BASE_STYLES } from "./renderEnhance";
 // pandoc-wasm 转换管线的纯函数辅助：选项映射、图片收集、base64 内联、元数据提取。
 // 在 Worker 与 Node 测试中复用（不依赖 DOM，可被 Web Worker 直接 import）。
 import JSZip from "jszip";
@@ -112,6 +113,8 @@ export function buildPandocOptions(
     to: resolveWriter(options, fromFormat),
     "input-file": fileName,
   };
+  if (fromFormat === "docx" && options.trackChanges) opts["track-changes"]=options.trackChanges;
+  if (options.outputFormat === "html" && fromFormat === "docx") opts["html-math-method"] = "mathml";
   // extract-media：仅含内嵌媒体的格式（docx/odt/epub/ipynb）传入；
   // html/rst/latex 输出也走相同媒体提取（路径在文档中引用）
   if (pandocFormatInfo(fromFormat).hasEmbeddedMedia) {
@@ -685,6 +688,7 @@ export interface PandocPipelineResult {
   };
   /** PDF 输入的质量指标（仅 pdf-inspector 引擎产出时存在） */
   pdfQuality?: PdfQuality;
+  previewHtml?: string;
 }
 
 /**
@@ -747,13 +751,17 @@ export async function postProcessPandocResult(
     };
   }
 
-  const images = await collectImages(result.mediaFiles);
-  return {
-    markdown,
-    images,
-    messages,
-    meta,
-  };
+  let images = await collectImages(result.mediaFiles);
+  let output=markdown;
+  if(options.outputFormat==="html"){
+    if(options.htmlImages==="embed"){output=inlineLocalImages(output,images);images=[];}
+    if(options.htmlStructure==="full"&&!options.customTemplate&&!/^\s*<!doctype html/i.test(output)){
+      const style=options.htmlAppearance==="reading"?"<style>"+PREVIEW_BASE_STYLES+"body{max-width:820px;margin:0 auto;padding:24px}img{height:auto;max-width:100%}pre{white-space:pre-wrap}</style>":"";
+      const title=(meta.title||"Document").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      output='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+style+'</head><body>'+output+'</body></html>';
+    }
+  }
+  return {markdown:output,images,messages,meta};
 }
 
 /**
@@ -812,16 +820,18 @@ const BINARY_WRITERS = new Set<PandocReverseFormat>(["docx", "odt"]);
 /** 构造 md → docx/odt/html/rst/latex 的 pandoc convert() 选项 */
 export function buildReversePandocOptions(
   sourceName: string,
-  toFormat: PandocReverseFormat
+  toFormat: PandocReverseFormat,
+  sourceFormat: "markdown" | "latex" = "markdown"
 ): PandocConvertOptions {
   // 去掉源扩展名，加上目标扩展名
   const baseName = stripMdExt(sourceName);
   const outputFileName = baseName + REVERSE_OUTPUT_EXT[toFormat];
 
   const opts: PandocConvertOptions = {
-    from: "markdown",
+    from: sourceFormat,
     to: toFormat,
   };
+  if (toFormat === "html") opts["html-math-method"] = "mathml";
 
   if (BINARY_WRITERS.has(toFormat)) {
     // 二进制 writer 必须指定 output-file

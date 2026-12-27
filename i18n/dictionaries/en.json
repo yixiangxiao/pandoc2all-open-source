@@ -2241,8 +2241,8 @@
     "ext": ".md",
     "relatedTitle": "Convert any format to these instead",
     "meta": {
-      "title": "Markdown to Word, HTML & LaTeX — Free Pandoc Converter",
-      "description": "Convert Markdown to .docx, .odt, .html, .rst or .latex in your browser with Pandoc. No install, no upload, no account — free forever."
+      "title": "Markdown to Word – DOCX Converter with Word Templates",
+      "description": "Convert Markdown to editable DOCX with Word templates, tables, native equations and local images. Preview, download or continue editing in your browser."
     },
     "hero": {
       "title": "Markdown to Any Format",
@@ -2277,19 +2277,23 @@
       "items": [
         {
           "q": "What output formats are supported?",
-          "a": "Five: .docx (Microsoft Word), .odt (LibreOffice), .html (standalone web page), .rst (reStructuredText for Sphinx) and .tex (LaTeX). All produced by Pandoc's writers — publication quality."
+          "a": "Download DOCX, ODT, HTML fragments, RST or LaTeX. PDF is available through the browser’s print dialog. Complex page layouts may need adjustment in the target application."
         },
         {
           "q": "Does it use the real Pandoc?",
-          "a": "Yes. Pandoc runs entirely in your browser via WebAssembly — the same engine you'd get with the Pandoc CLI. Output quality is identical."
+          "a": "Yes. The bundled Pandoc engine runs in WebAssembly. Its inputs, resource paths and available options can differ from the command-line program."
         },
         {
           "q": "Are my files uploaded to a server?",
-          "a": "Never. Everything runs locally in your browser. The network tab stays empty during conversion."
+          "a": "The source and local resources are processed in the browser. Initial page and engine downloads, and optional website services, can still appear in the network log."
         },
         {
           "q": "Can it handle tables, code blocks, footnotes?",
-          "a": "Yes — Pandoc preserves GFM tables, fenced code blocks, footnotes, citations, and LaTeX math in all output formats."
+          "a": "Headings, tables, code, footnotes and recognized math usually carry over, but exact formatting varies by output format. Check the preview and open the downloaded document for the final review."
+        },
+        {
+          "q": "How do I use a Word template and local pictures?",
+          "a": "Use Word document styles, attach a reference DOCX for branding, and add referenced images or a ZIP using relative paths. The preview checks structural content; it does not reproduce Word’s exact pagination."
         }
       ]
     }
@@ -2750,7 +2754,7 @@
       "importing": "Importing…",
       "importFailed": "Import failed: {msg}",
       "notDocx": "This file is not in .docx format (legacy .doc binary detected). Please open it in Word or WPS and save as .docx first.",
-      "unsupported": "This document contains {n} element(s) (charts, SmartArt, unsupported shapes) that cannot be previewed yet — they are preserved in the .docx export.",
+      "unsupported": "Charts, SmartArt, some nested tables, objects and floating text boxes can be simplified or omitted when the editor reconstructs a DOCX. Keep your original; review the compatibility notes and use desktop Word if exact preservation is required.",
       "newEmpty": "Blank document created",
       "restored": "Restored last edit ({time})",
       "autosaveFailed": "Document too large — autosave paused"
@@ -2770,9 +2774,9 @@
     },
     "featuresTitle": "Why use this DOCX editor",
     "features": [
-      "Drag & drop .docx files — no upload required",
-      "Full layout preview: headers, footers, tables and comments",
-      "Edit and export back to Word with formatting preserved"
+      "Import a DOCX without uploading the file",
+      "Preview and edit text, tables, headers, footers and comments (with compatibility limits)",
+      "Find and replace ordinary text; export and print a structural preview"
     ],
     "faq": {
       "title": "FAQ",
@@ -2787,7 +2791,7 @@
         },
         {
           "q": "Why are some shapes missing?",
-          "a": "Charts, SmartArt and certain unsupported embedded objects cannot be rendered in the preview, but they remain intact in the exported .docx."
+          "a": "Charts, SmartArt, some nested tables, objects and floating text boxes can be simplified or omitted when the editor reconstructs a DOCX. Keep your original; review the compatibility notes and use desktop Word if exact preservation is required."
         }
       ]
     },

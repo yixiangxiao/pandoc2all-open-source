@@ -1,3 +1,4 @@
+import { wordLanding } from "@/i18n/wordLandings";
 // 按输出格式收敛的着陆页（纯内容页，服务端组件）。
 // 被 /[locale]/[slug]/page.tsx 路由复用；不含 PandocConverterTool（wasm 引擎），
 // 用户点击 CTA 跳到 /[locale]/pandoc/?output={format} 才加载转换器。
@@ -403,6 +404,8 @@ export default function TargetToolPage({
           );
         })()}
 
+        {slug === "to-markdown" && <nav className="flex flex-wrap gap-4">{(["extract-word-images","word-to-rag"] as const).map(s=><Link key={s} href={"/"+locale+"/"+s+"/"} className="text-blue-600 hover:underline dark:text-blue-400">{wordLanding(locale,s).title}</Link>)}</nav>}
+        {slug === "to-latex" && <Link href={"/"+locale+"/latex-to-word/"} className="text-blue-600 hover:underline dark:text-blue-400">{wordLanding(locale,"latex-to-word").title}</Link>}
       </main>
     </>
   );

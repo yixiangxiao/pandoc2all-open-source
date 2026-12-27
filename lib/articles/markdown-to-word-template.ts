@@ -2,6 +2,7 @@
 export const article = {
   slug: "markdown-to-word-template",
   datePublished: "2026-10-10",
+  dateModified: "2026-12-27",
   en: {
     linkTitle: "Pandoc reference.docx guide",
     metaTitle: "Pandoc reference.docx: Markdown to branded Word templates",
@@ -51,7 +52,7 @@ export const article = {
       {
         h2: "Using your template and closing the loop",
         body: [
-          "On the command line the whole loop is one flag: pandoc --reference-doc=custom-reference.docx input.md -o output.docx. This site's Markdown to Word export currently relies on Pandoc's built-in styles, and its Pro template option accepts a Pandoc text template for Markdown, HTML, RST and LaTeX output — so for branded docx, the reference docx plus the CLI flag is the reliable path today.",
+          "On the command line, use pandoc --reference-doc=custom-reference.docx input.md -o output.docx. In the browser, open Markdown to Word, select DOCX, choose your own reference DOCX under Word document styles, then convert the same source. Your template overrides the preset. The document is processed locally without copying the reference body.",
           "Make testing a loop rather than an event. Edit one or two styles, reconvert the same sample document, and compare against the previous output. Iterating with a small, representative file — two heading levels, a table, a footnote and one code block — surfaces problems in seconds and keeps you from restyling blind.",
         ],
       },
@@ -114,7 +115,7 @@ export const article = {
       {
         h2: "用上模板并闭环验证",
         body: [
-          "命令行里这条链路只要一个参数：pandoc --reference-doc=custom-reference.docx input.md -o output.docx。本站的 Markdown 转 Word 目前使用 Pandoc 内置样式，Pro 模板选项接受的是 Pandoc 文本模板（用于 Markdown、HTML、RST、LaTeX 输出）——品牌化 docx 当前最稳的路径就是 reference.docx 加 CLI 参数。",
+          "命令行可使用 pandoc --reference-doc=custom-reference.docx input.md -o output.docx。浏览器中打开 Markdown 转 Word，选择 DOCX，在 Word 文档样式下添加自定义参考模板，再转换同一份 Markdown。自定义模板优先于预设，在本地处理且不复制模板正文。",
           "测试要做成闭环：每次只改一两个样式，用同一样例重转并对比上次输出。样例要小而有代表性——两级标题、一张表、一个脚注、一段代码——几秒就能暴露问题，避免凭感觉盲改。",
         ],
       },
@@ -177,7 +178,7 @@ export const article = {
       {
         h2: "Vorlage einsetzen und den Kreis schließen",
         body: [
-          "Auf der Kommandozeile ist die ganze Schleife ein einziges Flag: pandoc --reference-doc=custom-reference.docx input.md -o output.docx. Der Markdown-zu-Word-Export dieser Website nutzt derzeit Pandocs eingebaute Stile, und die Pro-Vorlagenoption akzeptiert eine Pandoc-Textvorlage für Markdown-, HTML-, RST- und LaTeX-Ausgabe — für gebrandete docx ist das reference docx plus CLI-Flag heute der verlässliche Weg.",
+          "Auf der Kommandozeile verwenden Sie pandoc --reference-doc=custom-reference.docx input.md -o output.docx. Im Browser öffnen Sie Markdown zu Word, wählen DOCX und unter Word-Formatvorlage Ihr eigenes Referenz-DOCX. Die Vorlage hat Vorrang vor dem voreingestellten Stil; ihr Text wird nicht kopiert.",
           "Machen Sie das Testen zu einer Schleife, nicht zu einem Ereignis. Ändern Sie ein oder zwei Stile, konvertieren Sie dasselbe Beispieldokument erneut und vergleichen Sie mit der vorherigen Ausgabe. Das Iterieren mit einer kleinen, repräsentativen Datei — zwei Überschriftenebenen, eine Tabelle, eine Fußnote und ein Codeblock — bringt Probleme in Sekunden ans Licht und bewahrt Sie vor blindem Umgestalten.",
         ],
       },
@@ -240,7 +241,7 @@ export const article = {
       {
         h2: "Usar tu plantilla y cerrar el ciclo",
         body: [
-          "En la línea de comandos todo el ciclo es un solo flag: pandoc --reference-doc=custom-reference.docx input.md -o output.docx. La exportación de Markdown a Word de este sitio se apoya por ahora en los estilos integrados de Pandoc, y su opción de plantilla Pro acepta una plantilla de texto de Pandoc para salida en Markdown, HTML, RST y LaTeX — así que para docx con marca, el reference docx más el flag de CLI es hoy el camino fiable.",
+          "En la línea de comandos usa pandoc --reference-doc=custom-reference.docx input.md -o output.docx. En el navegador abre Markdown a Word, selecciona DOCX y añade tu DOCX de referencia en estilos del documento. Tu plantilla tiene prioridad y no se copia su texto.",
           "Convierte las pruebas en un ciclo, no en un evento. Edita uno o dos estilos, reconvierte el mismo documento de muestra y compara con la salida anterior. Iterar con un archivo pequeño y representativo — dos niveles de título, una tabla, una nota al pie y un bloque de código — saca los problemas a la luz en segundos y te evita reestilizar a ciegas.",
         ],
       },
@@ -303,7 +304,7 @@ export const article = {
       {
         h2: "テンプレートを使い、ループを回す",
         body: [
-          "コマンドラインでは、ループ全体が 1 つのフラグで済みます。pandoc --reference-doc=custom-reference.docx input.md -o output.docx です。このサイトの Markdown から Word への書き出しは現在 Pandoc 組み込みのスタイルに依存しており、Pro テンプレートオプションが受け付けるのは Markdown、HTML、RST、LaTeX 出力向けの Pandoc テキストテンプレートです。ブランド付き docx には、現時点で reference docx と CLI フラグの組み合わせが確実な道筋です。",
+          "コマンドラインでは pandoc --reference-doc=custom-reference.docx input.md -o output.docx を使います。ブラウザーの Markdown から Word への変換では DOCX を選択し、Word 文書のスタイルで参照用 DOCX を指定します。参照文書がプリセットより優先され、本文はコピーされません。",
           "テストは一回きりの行事ではなくループにしましょう。スタイルを 1 つか 2 つ直し、同じサンプル文書を変換し直して前の出力と比較します。小さく代表的なファイル——2 段階の見出し、表 1 つ、脚注 1 つ、コードブロック 1 つ——で反復すれば、数秒で問題が浮かび上がり、闇雲なスタイル直しを防げます。",
         ],
       },
@@ -366,7 +367,7 @@ export const article = {
       {
         h2: "Utiliser votre modèle et boucler la boucle",
         body: [
-          "En ligne de commande, toute la boucle tient en un drapeau : pandoc --reference-doc=custom-reference.docx input.md -o output.docx. L'export Markdown vers Word de ce site s'appuie actuellement sur les styles intégrés de Pandoc, et son option de modèle Pro accepte un modèle texte Pandoc pour les sorties Markdown, HTML, RST et LaTeX — pour un docx à votre image, le reference docx plus le drapeau CLI reste aujourd'hui la voie fiable.",
+          "En ligne de commande, utilisez pandoc --reference-doc=custom-reference.docx input.md -o output.docx. Dans le navigateur, ouvrez Markdown vers Word, choisissez DOCX et ajoutez votre DOCX de référence dans les styles du document. Votre modèle est prioritaire et son texte n'est pas copié.",
           "Faites du test une boucle plutôt qu'un événement. Modifiez un ou deux styles, reconvertissez le même document échantillon et comparez avec la sortie précédente. Itérer avec un petit fichier représentatif — deux niveaux de titres, un tableau, une note de bas de page et un bloc de code — fait surgir les problèmes en quelques secondes et vous évite de restyliser à l'aveugle.",
         ],
       },

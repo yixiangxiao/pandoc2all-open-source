@@ -2241,8 +2241,8 @@
     "ext": ".md",
     "relatedTitle": "Convierte cualquier formato a estos en su lugar",
     "meta": {
-      "title": "Markdown a Word, HTML y LaTeX — Convertidor Gratis",
-      "description": "Convierte Markdown a .docx, .odt, .html, .rst o .latex en tu navegador con Pandoc. Sin instalación, sin subida, sin cuenta — gratis para siempre."
+      "title": "Convertir Markdown a Word (DOCX) con plantillas",
+      "description": "Convierte Markdown a DOCX editable con tablas, ecuaciones, imágenes locales y plantillas de Word. Vista previa, descarga y edición."
     },
     "hero": {
       "title": "Markdown a Cualquier Formato",
@@ -2277,19 +2277,23 @@
       "items": [
         {
           "q": "¿Qué formatos de salida se admiten?",
-          "a": "Cinco: .docx (Microsoft Word), .odt (LibreOffice), .html (página web independiente), .rst (reStructuredText para Sphinx) y .tex (LaTeX). Todos producidos por los escritores de Pandoc — calidad de publicación."
+          "a": "Descarga DOCX, ODT, fragmentos HTML, RST o LaTeX. También puedes guardar un PDF desde el diálogo de impresión del navegador. Revisa diseños complejos en la aplicación de destino."
         },
         {
           "q": "¿Usa el Pandoc real?",
-          "a": "Sí. Pandoc se ejecuta completamente en tu navegador vía WebAssembly — el mismo motor que obtendrías con la CLI de Pandoc. La calidad de salida es idéntica."
+          "a": "Sí. El motor Pandoc incluido se ejecuta mediante WebAssembly. Las entradas, rutas y opciones disponibles pueden diferir de la herramienta de línea de comandos."
         },
         {
           "q": "¿Se suben mis archivos a un servidor?",
-          "a": "Nunca. Todo se ejecuta localmente en tu navegador. La pestaña de red se mantiene vacía durante la conversión."
+          "a": "El código fuente y los recursos locales se procesan en el navegador. La carga inicial de la página y el motor, y algunos servicios opcionales, sí pueden generar tráfico."
         },
         {
           "q": "¿Puede gestionar tablas, bloques de código, notas al pie?",
-          "a": "Sí — Pandoc preserva tablas GFM, bloques de código cercados, notas al pie, citas y matemáticas LaTeX en todos los formatos de salida."
+          "a": "Los títulos, tablas, código, notas y fórmulas reconocidas suelen conservarse. El formato depende del archivo de salida: revisa tanto la vista previa como el documento descargado."
+        },
+        {
+          "q": "¿Cómo uso una plantilla Word e imágenes locales?",
+          "a": "En los estilos de Word, añade un DOCX de referencia para tu plantilla y las imágenes o un ZIP con sus rutas relativas. La vista previa es estructural, no una réplica de la paginación Word."
         }
       ]
     }
@@ -2750,7 +2754,7 @@
       "importing": "Importando…",
       "importFailed": "Error al importar: {msg}",
       "notDocx": "Este archivo no está en formato .docx (se detectó binario de .doc antiguo). Por favor, ábrelo en Word o WPS y guarda como .docx primero.",
-      "unsupported": "Este documento contiene {n} elemento(s) (gráficos, SmartArt, formas no admitidas) que aún no se pueden previsualizar — se conservan intactos en la exportación a .docx.",
+      "unsupported": "Los gráficos, SmartArt, algunas tablas anidadas, objetos y cuadros flotantes pueden simplificarse u omitirse al reconstruir el DOCX. Conserva el original y revisa los avisos; usa Word para una conservación exacta.",
       "newEmpty": "Documento en blanco creado",
       "restored": "Última edición restaurada ({time})",
       "autosaveFailed": "Documento demasiado grande — autoguardado en pausa"
@@ -2770,9 +2774,9 @@
     },
     "featuresTitle": "Por qué usar este editor DOCX",
     "features": [
-      "Abre .docx con arrastrar y soltar — sin subir archivos",
-      "Vista previa completa: encabezados, pies de página, tablas y comentarios",
-      "Edita y exporta de vuelta a Word conservando el formato"
+      "Importar DOCX sin subir el archivo",
+      "Ver y editar texto, tablas, encabezados, pies y comentarios (con límites)",
+      "Buscar y reemplazar texto; exportar e imprimir una vista estructural"
     ],
     "faq": {
       "title": "Preguntas frecuentes",
@@ -2787,7 +2791,7 @@
         },
         {
           "q": "¿Por qué faltan algunas formas?",
-          "a": "Los gráficos, SmartArt y ciertos objetos incrustados no admitidos no se pueden renderizar en la vista previa, pero permanecen intactos en el .docx exportado."
+          "a": "Los gráficos, SmartArt, algunas tablas anidadas, objetos y cuadros flotantes pueden simplificarse u omitirse al reconstruir el DOCX. Conserva el original y revisa los avisos; usa Word para una conservación exacta."
         }
       ]
     },

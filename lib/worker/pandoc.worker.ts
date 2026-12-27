@@ -12,16 +12,13 @@
 //    跳过数十秒 WebAssembly.compile；Safari 不支持存储 Module，静默回退字节路径
 import { createPandocInstance, type PandocInstance } from "./pandocWasmCore.js";
 import {
-  applyCitationsOptions,
   applyProOptions,
   buildPandocOptions,
   buildPandocPasteOptions,
   buildPandocMarkdownSourceOptions,
   buildPandocXlsxOptions,
-  buildReversePandocOptions,
   extractMetaForFile,
   postProcessPandocResult,
-  postProcessReverseResult,
   pdfQualityFromResult,
   PandocEmptyFileError,
   PandocFailedError,
@@ -38,6 +35,7 @@ import {
   type XlsxMergeRange,
 } from "../converter/xlsx";
 import { getXlsxEngine } from "./xlsxEngine";
+import { runWordSourceConversion } from "../converter/wordSource";
 import type {
   DocMeta,
   PandocWorkerOutbound,
@@ -503,12 +501,7 @@ async function handle(req: PandocWorkerRequest): Promise<void> {
         throw new PandocFailedError("REVERSE_NO_TO_FORMAT");
       }
       const mdText = new TextDecoder().decode(data);
-      const pandocOpts = buildReversePandocOptions(fileName, toFormat);
-      // 反向转换的引用处理：文献库 / CSL 挂到虚拟 FS，citeproc 在 pandoc 内运行
-      const files: Record<string, Blob> = {};
-      applyCitationsOptions(pandocOpts, req.citations, files);
-      const result = await instance.convert(pandocOpts, mdText, files);
-      const processed = await postProcessReverseResult(result, toFormat, fileName);
+      const processed = await runWordSourceConversion(instance, fileName, mdText, toFormat, req.citations, req.wordSource);
 
       const transferable: Transferable[] = [];
       if (processed.binaryFile) {

@@ -44,16 +44,19 @@ const STATIC_PAGE_LASTMOD: Record<string, string> = {
   "/": "2026-12-09",
   // 编辑器日期取自对应页面最近一次内容提交，避免每次构建刷新。
   "/markdown-editor/": "2026-11-01",
-  "/docx-editor/": "2026-11-02",
+  "/docx-editor/": "2026-12-27",
   // Pandoc 引擎总入口
-  "/pandoc/": "2026-12-26",
+  "/pandoc/": "2026-12-27",
   // 正向着陆页
-  "/to-markdown/": "2026-12-26",
-  "/to-html/": "2026-12-26",
+  "/to-markdown/": "2026-12-27",
+  "/to-html/": "2026-12-27",
   "/to-rst/": "2026-10-09",
-  "/to-latex/": "2026-12-26",
+  "/to-latex/": "2026-12-27",
   // 反向着陆页
-  "/from-markdown/": "2026-10-11",
+  "/from-markdown/": "2026-12-27",
+  "/latex-to-word/": "2026-12-27",
+  "/extract-word-images/": "2026-12-27",
+  "/word-to-rag/": "2026-12-27",
   // PDF 着陆页
   "/pdf-to-markdown/": "2026-12-26",
   // OCR 着陆页（图片 / 扫描版 PDF → Markdown）

@@ -604,6 +604,22 @@
     "third-party-source/provenance.json",
     "tsconfig.json",
     "types/vendor.d.ts",
-    "vercel.json"
+    "vercel.json",
+    "app/[locale]/extract-word-images/page.tsx",
+    "app/[locale]/latex-to-word/page.tsx",
+    "app/[locale]/word-to-rag/page.tsx",
+    "components/PrivateWordPreview.tsx",
+    "components/WordLanding.tsx",
+    "components/WordUtilityTool.tsx",
+    "i18n/wordAdvanced.ts",
+    "i18n/wordLandings.ts",
+    "i18n/wordTools.ts",
+    "lib/converter/wordSource.ts",
+    "lib/converter/wordUtilities.ts",
+    "lib/docxHandoff.ts",
+    "scripts/test-docx-math.mjs",
+    "scripts/test-word-advanced.mjs",
+    "scripts/test-word-source.mjs",
+    "AGENTS.md"
   ]
 }

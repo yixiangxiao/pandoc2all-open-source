@@ -1,4 +1,8 @@
 "use client";
+import { wordAdvanced } from "@/i18n/wordAdvanced";
+import { ThreadCommentModel } from "@univerjs/thread-comment";
+import PrivateWordPreview, { privateWordDocument } from "@/components/PrivateWordPreview";
+import { DEFAULT_OPTIONS, type ImageAsset } from "@/lib/types";
 
 import { DocSelectionManagerService, DocSkeletonManagerService } from "@univerjs/docs";
 import { IRenderManagerService } from "@univerjs/engine-render";
@@ -23,6 +27,8 @@ import "@univerjs/thread-comment-ui/lib/index.css";
 import "@univerjs/docs-thread-comment-ui/lib/index.css";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { wordToolCopy } from "@/i18n/wordTools";
+import { editorDraftKey, takeConvertedWord, clearConvertedWord } from "@/lib/docxHandoff";
 
 const DRAWING_RESOURCE_NAME = "DOC_DRAWING_PLUGIN";
 
@@ -75,6 +81,7 @@ function withDocComments(snapshot: Record<string, unknown>): Record<string, unkn
     | undefined;
   if (!body) return snapshot;
 
+  if ((snapshot.resources as Array<{name:string}>|undefined)?.some(r=>r.name===DOC_COMMENT_RESOURCE_NAME)) return snapshot;
   const stream = body.dataStream ?? "";
   const ranges = (body.customRanges ?? []).filter((range) => range.rangeType === COMMENT_RANGE_TYPE);
   if (ranges.length === 0) return snapshot;
@@ -175,7 +182,6 @@ async function loadUniverLocale(locale: string): Promise<{ type: LocaleType; pac
 
 const DB_NAME = "docx-editor";
 const DB_STORE = "drafts";
-const DRAFT_ID = "current";
 
 interface Draft {
   snapshot: Record<string, unknown>;
@@ -198,7 +204,7 @@ async function loadDraft(): Promise<Draft | null> {
   try {
     const db = await openDB();
     const draft = await new Promise<Draft | null>((resolve) => {
-      const req = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(DRAFT_ID);
+      const req = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(editorDraftKey());
       req.onsuccess = () => resolve((req.result as Draft) ?? null);
       req.onerror = () => resolve(null);
     });
@@ -217,7 +223,7 @@ async function saveDraft(snapshot: Record<string, unknown>, name: string | null)
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");
       const payload: Draft = { snapshot, name, savedAt: Date.now() };
-      tx.objectStore(DB_STORE).put(payload, DRAFT_ID);
+      tx.objectStore(DB_STORE).put(payload, editorDraftKey());
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
@@ -233,7 +239,7 @@ async function clearDraft(): Promise<void> {
     const db = await openDB();
     await new Promise<void>((resolve) => {
       const tx = db.transaction(DB_STORE, "readwrite");
-      tx.objectStore(DB_STORE).delete(DRAFT_ID);
+      tx.objectStore(DB_STORE).delete(editorDraftKey());
       tx.oncomplete = () => resolve();
       tx.onerror = () => resolve();
     });
@@ -258,6 +264,7 @@ let creating: { locale: string; promise: Promise<UniverInstance> } | null = null
 let currentSnapshot: Record<string, unknown> | null = null;
 let currentName: string | null = null;
 let loadedUnitId: string | null = null;
+let loadedDraftKey: string | null = null;
 
 /** 从 Univer 拉实时快照并做"缺失才补"兜底合并（onExport 与自动保存共用）。
  *  拿不到实时快照时返回 null，调用方决定回退策略。 */
@@ -267,13 +274,36 @@ function getLiveSnapshot(): Record<string, unknown> | null {
   const fDoc = inst?.univerAPI?.getActiveDocument?.();
   const live = fDoc?.getDocumentDataModel?.()?.getSnapshot?.() as Record<string, unknown> | undefined;
   if (!live) return null;
-  const fallbackKeys = ["drawings", "drawingsOrder", "headers", "footers", "notes", "lists", "tableSource", "styles"] as const;
+  const fallbackKeys = ["drawings", "drawingsOrder", "headers", "footers", "notes", "lists", "tableSource", "styles", "_stats"] as const;
   const merged: Record<string, unknown> = { ...live };
   for (const k of fallbackKeys) {
     if (merged[k] === undefined && currentSnapshot[k] !== undefined) {
       merged[k] = currentSnapshot[k];
     }
   }
+  try {
+    const model=inst?.univer.__getInjector().get(ThreadCommentModel);
+    const body={...(merged.body as Record<string,unknown>)} as {dataStream:string;customRanges?:SnapshotRange[];customDecorations?:Array<{id:string;startIndex:number;endIndex:number}>};
+    if(model && body && loadedUnitId){
+      const threads=model.getUnit(loadedUnitId);
+      const comments=threads.filter(t=>t.root).map(t=>t.root);
+      const resources=(Array.isArray(merged.resources)?merged.resources:[]) as Array<{name:string;data:string}>;
+      const bySub:Record<string,unknown[]>={};
+      for(const t of threads) (bySub[t.subUnitId]??=[]).push(t.root,...t.children);
+      merged.resources=[...resources.filter(r=>r.name!==DOC_COMMENT_RESOURCE_NAME),{name:DOC_COMMENT_RESOURCE_NAME,data:JSON.stringify(bySub)}];
+      const old=(body.customRanges??[]).filter(r=>r.rangeType===COMMENT_RANGE_TYPE);
+      merged.body=body;
+      body.customRanges=[...(body.customRanges??[]).filter(r=>r.rangeType!==COMMENT_RANGE_TYPE),...comments.flatMap(c=>{
+        const deco=body.customDecorations?.find(d=>d.id===c.id);
+        const prev=old.find(r=>r.properties?.commentId===c.id||r.rangeId===c.id);
+        const start=deco?.startIndex??prev?.startIndex??(c.segmentId?undefined:c.startOffset);
+        const end=deco?.endIndex??prev?.endIndex??(c.segmentId||c.endOffset==null?undefined:c.endOffset-1);
+        if(start==null||end==null||end<start)return [];
+        const text=[c,...(threads.find(t=>t.root.id===c.id)?.children??[])].map((m,i)=>(i?(m.authorName??"")+": ":"")+(m.text?.dataStream??"").replace(/[\r\n\u0000]+$/g,"")).join("\n");
+        return [{startIndex:start,endIndex:end,rangeType:COMMENT_RANGE_TYPE,rangeId:c.id,properties:{commentId:c.id,author:c.authorName,text}}];
+      })];
+    }
+  } catch { /* Preserve imported ranges if the comment plugin is not ready. */ }
   return merged;
 }
 
@@ -423,6 +453,69 @@ interface Props {
 }
 
 export default function UniverSnapshotEditor({ locale, strings }: Props) {
+  const ui = wordToolCopy(locale);
+  const advanced=wordAdvanced(locale);
+  const [revisionMode,setRevisionMode]=useState<"accept"|"reject">("accept");
+  const [query,setQuery]=useState("");
+  const [replacement,setReplacement]=useState("");
+  const [matchIndex,setMatchIndex]=useState(-1);
+  const [matchCount,setMatchCount]=useState<number|null>(null);
+  const [printView,setPrintView]=useState<{html:string;images:ImageAsset[]}|null>(null);
+  const revisionRef=useRef(revisionMode);
+  revisionRef.current=revisionMode;
+  const findMatches=()=>{
+    const body=(getLiveSnapshot()?.body??currentSnapshot?.body) as {dataStream?:string;customRanges?:SnapshotRange[]}|undefined;
+    if(!body||!query||/[\x00-\x1f]/.test(query))return [];
+    const text=body.dataStream??"";
+    const hits:number[]=[];
+    for(let pos=text.indexOf(query);pos>=0;pos=text.indexOf(query,pos+query.length)){
+      if(!(body.customRanges??[]).some(r=>r.startIndex<pos+query.length&&r.endIndex>=pos))hits.push(pos);
+    }
+    return hits;
+  };
+  const findNext=()=>{
+    const hits=findMatches();setMatchCount(hits.length);
+    if(!hits.length){setMatchIndex(-1);return;}
+    const index=(matchIndex+1)%hits.length;setMatchIndex(index);
+    const inst=shared;
+    if(inst&&loadedUnitId){
+      const service=inst.univer.__getInjector().get(DocSelectionManagerService);
+      service.replaceDocRanges([{startOffset:hits[index],endOffset:hits[index]+query.length}],{unitId:loadedUnitId,subUnitId:"default_doc"},true);
+    }
+  };
+  const replaceMatches=(all:boolean)=>{
+    if(/[\x00-\x1f]/.test(replacement))return;
+    const hits=findMatches();
+    const doc=shared?.univerAPI.getActiveDocument();
+    if(!doc||!hits.length){setMatchCount(hits.length);return;}
+    const targets=all?[...hits].reverse():[hits[Math.max(0,matchIndex)%hits.length]];
+    let ok=true;
+    for(const i of targets) if(!doc.getTextRange(i,i+query.length).setText(replacement)){ok=false;break;}
+    if(!ok)setNotice(advanced.actionFailed);
+    setMatchIndex(-1);setMatchCount(findMatches().length);persistNow();
+  };
+  const previewPrint=async()=>{
+    const snapshot=getLiveSnapshot()??currentSnapshot;
+    if(!snapshot)return;
+    setExporting(true);
+    try {
+      const {snapshotToDocxBlob}=await import("@/components/univer/export-docx");
+      const {convertInPandocWorker,acquirePandocWorker,releasePandocWorker}=await import("@/lib/worker/pandocWorkerClient");
+      acquirePandocWorker();
+      try{
+        const result=await convertInPandocWorker("print.docx",await (await snapshotToDocxBlob(snapshot)).arrayBuffer(),{...DEFAULT_OPTIONS,outputFormat:"html"});
+        setPrintView({html:result.markdown,images:result.images});
+      }finally{releasePandocWorker();}
+    }catch{setNotice(advanced.actionFailed);}finally{setExporting(false);}
+  };
+  const printNow=()=>{
+    if(!printView)return;
+    const frame=document.createElement("iframe");
+    frame.style.cssText="position:fixed;width:0;height:0;border:0";
+    frame.srcdoc=privateWordDocument(printView.html,printView.images);
+    frame.onload=()=>{const w=frame.contentWindow;if(!w){frame.remove();return;} w.addEventListener("afterprint",()=>frame.remove(),{once:true});w.focus();w.print();setTimeout(()=>frame.remove(),60000);};
+    document.body.append(frame);
+  };
   const hostRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState(() =>
@@ -454,8 +547,16 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
   };
 
   const showStats = (snapshot: Record<string, unknown>) => {
-    const stats = (snapshot as { _stats?: { unsupported?: number } })._stats;
-    setNotice(stats?.unsupported ? interp(strings.status.unsupported, { n: stats.unsupported }) : null);
+    const stats = (snapshot._stats??{}) as Record<string,number>;
+    const parts=[snapshot.body,...Object.values((snapshot.headers||{}) as Record<string,{body?:unknown}>).map(p=>p.body),...Object.values((snapshot.footers||{}) as Record<string,{body?:unknown}>).map(p=>p.body),...Object.values((snapshot.notes||{}) as Record<string,{body?:unknown}>).map(p=>p.body)];
+    const math=parts.reduce<number>((n,part)=>n+((part as {customRanges?:Array<{properties?:{kind?:string}}>})?.customRanges||[]).filter(r=>r.properties?.kind==="omml").length,0);
+    const warnings:string[]=[];
+    const loss=["unsupported","nestedTable","textbox","vmlImage","oleObject","wpsTextbox","ruby","anchorLink"].reduce((n,key)=>n+(stats[key]??0),0);
+    const revisions=(stats.ins??0)+(stats.del??0);
+    if(loss)warnings.push(interp(advanced.loss,{n:loss}));
+    if(revisions)warnings.push(interp(advanced.revisions,{n:revisions}));
+    if(math)warnings.push(interp(ui.mathNotice,{n:math}));
+    setNotice(warnings.join(" ")||null);
   };
 
   /** 纯 .docx 扩展名判断，配合 PK 魔数做双保险 */
@@ -472,6 +573,7 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
     try {
       const buffer = await file.arrayBuffer();
       // docx 是 zip 包，必须以 PK 开头；D0CF11E0 开头的是旧版 .doc 二进制（OLE2）。
+      if(buffer.byteLength<4){setStatus(strings.status.notDocx);return;}
       const head = new Uint8Array(buffer, 0, 4);
       const isZip = head[0] === 0x50 && head[1] === 0x4b;
       if (!isZip) {
@@ -482,6 +584,7 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
       const snapshot = (await docxToSnapshot(buffer, {
         id: `doc-${Date.now()}`,
         title: file.name,
+        revisionMode: revisionRef.current,
       })) as Record<string, unknown>;
       if (loadedUnitId) inst.univerAPI.disposeUnit(loadedUnitId);
       currentSnapshot = snapshot;
@@ -519,6 +622,7 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     } catch (e) {
       console.error("导出失败", e);
+      setNotice(ui.exportFailure);
     } finally {
       setExporting(false);
     }
@@ -640,6 +744,12 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
       .then(async (inst) => {
         if (cancelled) return;
         host.append(inst.container);
+        const draftKey=editorDraftKey();
+        if(loadedDraftKey!==null && loadedDraftKey!==draftKey){
+          if(loadedUnitId)inst.univerAPI.disposeUnit(loadedUnitId);
+          currentSnapshot=null; currentName=null; loadedUnitId=null; lastSavedRef.current="";
+        }
+        loadedDraftKey=draftKey;
         if (loadedUnitId) {
           setStatus(currentName ? interp(strings.status.loaded, { name: currentName }) : strings.status.newEmpty);
           return;
@@ -653,8 +763,19 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
             currentName = draft.name;
             setRestoredAt(draft.savedAt);
           } else {
-            currentSnapshot = buildEmptySnapshot();
-            currentName = null;
+            const transfer=draftKey!=="current" ? await takeConvertedWord() : null;
+            if(cancelled)return;
+            if(transfer){
+              const {docxToSnapshot}=await import("@/components/univer/import-docx.mjs");
+              const imported=await docxToSnapshot(transfer.data,{id:"doc-"+Date.now(),title:transfer.name});
+              if(cancelled)return;
+              currentSnapshot=imported;
+              currentName=transfer.name;
+            }else{
+              currentSnapshot=buildEmptySnapshot();
+              currentName=null;
+              if(draftKey!=="current")setNotice(ui.missingHandoff);
+            }
           }
         }
         if (cancelled) return;
@@ -669,7 +790,15 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
             : strings.status.createFailed
         );
         showStats(snapshot);
-        if (doc) exposeDebugHandles(inst, snapshot);
+        if(draftKey!=="current"&&!currentName)setNotice(ui.missingHandoff);
+        if (doc) {
+          exposeDebugHandles(inst, snapshot);
+          if(draftKey!=="current" && currentName){
+            const saved=await saveDraft(getLiveSnapshot()??snapshot,currentName);
+            if(saved)void clearConvertedWord();
+            else setAutosaveFailed(true);
+          }
+        }
       })
       .catch((e: unknown) => {
         if (cancelled) return;
@@ -777,6 +906,19 @@ export default function UniverSnapshotEditor({ locale, strings }: Props) {
             </button>
           </div>
         </div>
+        <details className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-700">
+          <summary className="cursor-pointer text-sm font-semibold">{advanced.compatibility} · {advanced.find} · {advanced.printPreview}</summary>
+          <div className="mt-3 grid min-w-0 gap-3">
+            <label className="flex flex-col gap-1 text-sm">{advanced.revisionMode}<select className="max-w-full rounded border p-2 dark:bg-zinc-900" value={revisionMode} onChange={e=>setRevisionMode(e.target.value as "accept"|"reject")}><option value="accept">{advanced.accept}</option><option value="reject">{advanced.reject}</option></select></label>
+            <div className="grid min-w-0 gap-2 sm:grid-cols-2">
+              <label className="grid min-w-0 gap-1 text-sm">{advanced.find}<input className="min-w-0 rounded border p-2 dark:bg-zinc-900" value={query} onChange={e=>{setQuery(e.target.value);setMatchIndex(-1);setMatchCount(null);}}/></label>
+              <label className="grid min-w-0 gap-1 text-sm">{advanced.replace}<input className="min-w-0 rounded border p-2 dark:bg-zinc-900" value={replacement} onChange={e=>setReplacement(e.target.value)}/></label>
+            </div>
+            <div className="flex flex-wrap gap-2"><button className={btnSecondary} disabled={!query} onClick={findNext}>{advanced.next}</button><button className={btnSecondary} disabled={!query} onClick={()=>replaceMatches(false)}>{advanced.replaceOne}</button><button className={btnSecondary} disabled={!query} onClick={()=>replaceMatches(true)}>{advanced.replaceAll}</button><button className={btnSecondary} disabled={exporting||!currentSnapshot} onClick={()=>void previewPrint()}>{advanced.printPreview}</button></div>
+            <p className="text-xs text-zinc-500" role="status">{matchCount!==null&&interp(advanced.matches,{n:matchCount})+" "}{advanced.findHint}</p>
+            {printView&&<div className="space-y-2"><PrivateWordPreview title={advanced.printPreview} html={printView.html} images={printView.images}/><p className="text-xs text-zinc-500">{advanced.printLimit}</p><button className={btnPrimary} onClick={printNow}>{advanced.printNow}</button></div>}
+          </div>
+        </details>
         {notice && (
           <div className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
             {notice}

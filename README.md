@@ -24,6 +24,13 @@
 - wasm 加载带进度 UI（下载百分比 / 编译阶段 / 缓存命中快速加载）
 - SEO 内容页：`/{locale}/pandoc/`、`/{locale}/to-markdown/` 等 5 条输出格式着陆页、10 篇原创技术长文、`/{locale}/vs/pandoc/` 诚实对比页
 
+## Word 工作流扩展（对应公开源码版本 source-2026-12-27-r3）
+
+- Markdown、LaTeX → DOCX：本地图片/引用资源、报告和论文样式、自定义 reference DOCX、结构预览、批量下载及本地编辑器接力。
+- Word 编辑：未修改的可识别公式保留原生 OMML，接受/拒绝修订、普通正文查找替换、批注和结构打印；不承诺完全复刻复杂 Word 版式。
+- Word → HTML：正文片段或完整网页、阅读样式、单独图片或内嵌本地图片；独立的原图提取和按标题分块的 RAG Markdown/JSONL。
+- 六语对应工具页保持功能一致；主仓与公开仓维护及发布顺序遵守 README-SOURCE.md。
+
 ## 常用命令
 
 ```bash

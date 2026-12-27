@@ -277,7 +277,7 @@ function nextSpecial(ds: string, from: number, to: number): number {
 }
 
 /** 扫描 [from, to) 区间生成内联 XML（to 为 \r 的位置） */
-function scanInlines(ds: string, from: number, to: number, ctx: ScanCtx): string {
+function scanInlines(ds: string, from: number, to: number, ctx: ScanCtx, ignoreStart=-1): string {
   const runs = ctx.body.textRuns ?? [];
   const out: string[] = [];
   let j = from;
@@ -295,6 +295,22 @@ function scanInlines(ds: string, from: number, to: number, ctx: ScanCtx): string
     }
     if (ch === T.CRANGE_START) {
       const range = ctx.rangeAt.get(j);
+      if (range?.rangeType === 5 && range.properties?.kind === "omml") {
+        const end = range.endIndex;
+        const props = range.properties;
+        const actual = ds.slice(j + 1, end);
+        // Restore OMML only when the linear preview is unchanged.
+        if (end > j && end < to && ds[end] === T.CRANGE_END) {
+          if (actual === props.display && typeof props.raw === "string" &&
+              /^<m:oMath(?:Para)?(?:\s|>)/.test(props.raw)) {
+            out.push(props.raw);
+          } else {
+            out.push(textRunXml(actual, runAt(runs, j + 1)));
+          }
+          j = end + 1;
+          continue;
+        }
+      }
       if (range?.rangeType === 1) {
         // 域：跳过流内占位文本，用缓存结果生成 fldSimple
         const run = runAt(runs, j + 1);
@@ -333,16 +349,16 @@ function scanInlines(ds: string, from: number, to: number, ctx: ScanCtx): string
       j++;
       continue;
     }
-    const range = ctx.rangeAt.get(j);
+    const range = j===ignoreStart?undefined:ctx.rangeAt.get(j);
     // 批注范围
     if (range?.rangeType === 4) {
-      const cid = range.properties?.commentId ?? "0";
-      if (!ctx.comments.some((c) => c.id === cid)) {
-        ctx.comments.push({ id: cid, author: range.properties?.author ?? "", text: range.properties?.text ?? "" });
-      }
+      const key = String(range.properties?.commentId ?? range.rangeId ?? j);
+      let saved=ctx.comments.find(c=>c.key===key);
+      if(!saved){saved={key,id:ctx.comments.length,author:range.properties?.author??"",text:range.properties?.text??""};ctx.comments.push(saved);}
+      const cid=saved.id;
       out.push(`<w:commentRangeStart w:id="${cid}"/>`);
       const end = Math.min(range.endIndex + 1, to);
-      out.push(scanPlain(ds, j, end, ctx));
+      out.push(scanInlines(ds, j, end, ctx,j));
       out.push(`<w:commentRangeEnd w:id="${cid}"/><w:r><w:rPr><w:rStyle w:val="CommentReference"/></w:rPr><w:commentReference w:id="${cid}"/></w:r>`);
       j = end;
       continue;
@@ -355,13 +371,14 @@ function scanInlines(ds: string, from: number, to: number, ctx: ScanCtx): string
         ctx.hyperlinks.set(range.properties.url, rid);
       }
       const end = Math.min(range.endIndex + 1, to);
-      out.push(`<w:hyperlink r:id="${rid}">` + scanPlain(ds, j, end, ctx) + `</w:hyperlink>`);
+      out.push(`<w:hyperlink r:id="${rid}">` + scanInlines(ds, j, end, ctx,j) + `</w:hyperlink>`);
       j = end;
       continue;
     }
     // 普通文本：按 textRun 分段，但不得越过内联特殊字符（否则控制字符随 slice 进入 <w:t>）
     const run = runAt(runs, j);
-    const runEnd = nextSpecial(ds, j, run ? Math.min(run.ed, to) : to);
+    let runEnd = nextSpecial(ds, j, run ? Math.min(run.ed, to) : to);
+    for(const at of ctx.rangeAt.keys())if(at>j&&at<runEnd)runEnd=at;
     if (runEnd === j) { j++; continue; } // 防御：未被顶层处理的特殊字符，跳过避免死循环
     out.push(textRunXml(ds.slice(j, runEnd), run));
     j = runEnd;
@@ -699,6 +716,7 @@ function numberingXml(body: Any, lists: Any = {}): string | null {
 const NS =
   'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
   'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+  'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" ' +
   'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
   'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
   'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" ' +
@@ -1027,6 +1045,6 @@ function footnotesXml(
 
 function commentsXml(list: Any[]): string {
   const cs = list.map((c) =>
-    `<w:comment w:id="${c.id}" w:author="${escAttr(c.author)}"><w:p><w:r><w:t>${esc(c.text)}</w:t></w:r></w:p></w:comment>`).join("");
+    `<w:comment w:id="${c.id}" w:author="${escAttr(c.author)}"><w:p><w:r><w:t xml:space="preserve">${esc(c.text)}</w:t></w:r></w:p></w:comment>`).join("");
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:comments ${NS}>${cs}</w:comments>`;
 }

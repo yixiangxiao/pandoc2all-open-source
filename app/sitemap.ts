@@ -88,6 +88,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: alternates(`${REVERSE_LANDING_PAGE.slug}/`),
     })),
 
+    ...locales.flatMap(locale => ["latex-to-word","extract-word-images","word-to-rag"].map(slug=>({
+      url: SITE_URL + localePath(locale) + slug + "/",
+      lastModified: staticPageLastmod("/" + locale + "/" + slug + "/"),
+      alternates: alternates(slug + "/"),
+    }))),
+
     // PDF 着陆页
     ...locales.map((locale) => ({
       url: `${SITE_URL}${localePath(locale)}${PDF_LANDING_PAGE.slug}/`,

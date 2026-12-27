@@ -269,5 +269,5 @@ export type ScenarioLandingSlug = (typeof SCENARIO_LANDING_PAGES)[number]["slug"
 
 /** 剥离 Markdown 源文件扩展名（.md / .markdown / .txt），用于反向转换输出文件名 */
 export function stripMdExt(name: string): string {
-  return name.replace(/\.(md|markdown|txt)$/i, "") || "document";
+  return name.replace(/\.(md|markdown|txt|tex|latex)$/i, "") || "document";
 }

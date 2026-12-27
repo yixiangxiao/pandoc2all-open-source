@@ -1,3 +1,4 @@
+import { wordLanding, markdownLandingHero } from "@/i18n/wordLandings";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReverseConverterTool from "@/components/ReverseConverterTool";
@@ -37,7 +38,7 @@ export default async function FromMarkdownPage({ params }: PageProps) {
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const pg = dict.reversePage;
+  const pg = {...dict.reversePage,hero:markdownLandingHero[locale]};
   const pageUrl = `${SITE_URL}${localePath(locale)}${REVERSE_LANDING_PAGE.slug}/`;
   const homeUrl = `${SITE_URL}${localePath(locale)}`;
   const pandocUrl = `${SITE_URL}${localePath(locale)}pandoc/`;
@@ -85,7 +86,7 @@ export default async function FromMarkdownPage({ params }: PageProps) {
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">{pg.hero.subtitle}</p>
         </header>
 
-        <ReverseConverterTool dict={dict} />
+        <ReverseConverterTool dict={dict} locale={locale} />
 
         {/* ===== 教程长文 ===== */}
         {pg.guide && pg.guide.length > 0 && (
@@ -161,6 +162,7 @@ export default async function FromMarkdownPage({ params }: PageProps) {
             })}
           </div>
         </section>
+        <Link href={"/"+locale+"/latex-to-word/"} className="text-blue-600 hover:underline dark:text-blue-400">{wordLanding(locale,"latex-to-word").title}</Link>
       </main>
     </>
   );

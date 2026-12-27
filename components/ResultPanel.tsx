@@ -11,6 +11,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 import { t } from "@/i18n/getDictionary";
 import { groupWarnings } from "@/lib/warnings";
 import HtmlPreview from "./HtmlPreview";
+import PrivateWordPreview from "./PrivateWordPreview";
 
 // react-markdown + remark-gfm 懒加载：只在用户切到 Markdown 预览 tab 时才加载
 const MarkdownPreview = dynamic(() => import("./MarkdownPreview"), {
@@ -294,7 +295,7 @@ export default function ResultPanel({ dict, job, onEditMarkdown, locale }: Props
 
       {activeTab === "preview" ? (
         format === "html" ? (
-          <HtmlPreview
+          /\.docx$/i.test(result.fileName) ? <PrivateWordPreview html={result.markdown} images={result.images} title={dict.result.preview} className="h-[60vh] w-full border-0 bg-white"/> : <HtmlPreview
             html={result.markdown}
             images={result.images}
             title={dict.result.preview}

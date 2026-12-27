@@ -36,6 +36,7 @@ export interface ReverseBatchEntry {
   text?: string;
   /** 二进制输出（docx/odt）：与 text 互斥 */
   binaryFile?: { data: ArrayBuffer; fileName: string };
+  images?: ConvertResult["images"];
 }
 
 /** 反向输出文件名：源名（去 md/markdown/txt 扩展）+ 目标扩展 */
@@ -72,6 +73,7 @@ function addReverseEntryToZip(
       entry.text
     );
   }
+  for (const image of entry.images ?? []) zip.file(image.path, image.data);
 }
 
 // ---------- 公开 API（异步 + 内部懒 import jszip） ----------

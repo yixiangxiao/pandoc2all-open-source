@@ -2,7 +2,7 @@
 // 镜像 workerClient.ts 结构，但走 pandoc worker 协议（kind: file|paste|prefetch）
 // 出站消息为 discriminated union：{kind:"result"} 按 id 匹配挂起请求；
 // {kind:"wasm-progress"} 为广播，走 wasmProgressListener。
-import { DEFAULT_OPTIONS, type CitationsConfig, type ConvertOptions, type DocMeta, type ImageAsset, type PdfQuality, type PandocWorkerOutbound, type PandocWorkerRequest, type PandocWorkerResponse } from "../types";
+import { DEFAULT_OPTIONS, type CitationsConfig, type ConvertOptions, type DocMeta, type ImageAsset, type PdfQuality, type WordSourceOptions, type PandocWorkerOutbound, type PandocWorkerRequest, type PandocWorkerResponse } from "../types";
 
 import type { PandocReverseFormat } from "../converter/pandocConvert";
 
@@ -16,6 +16,7 @@ export interface PandocWorkerConvertResult {
   binaryFile?: { data: ArrayBuffer; fileName: string };
   /** PDF 输入的质量指标（pdf-inspector 引擎产出） */
   pdfQuality?: PdfQuality;
+  previewHtml?: string;
 }
 
 /** wasm 加载进度（phase: download=下载中 / compile=实例化中 / ready=引擎可用） */
@@ -191,7 +192,8 @@ export function convertReverseInPandocWorker(
   fileName: string,
   mdText: string,
   toFormat: PandocReverseFormat,
-  citations?: CitationsConfig
+  citations?: CitationsConfig,
+  wordSource?: WordSourceOptions
 ): Promise<PandocWorkerConvertResult> {
   const data = new TextEncoder().encode(mdText).buffer as ArrayBuffer;
   return enqueue({
@@ -200,6 +202,7 @@ export function convertReverseInPandocWorker(
     data,
     toFormat,
     citations,
+    wordSource,
   });
 }
 
@@ -268,6 +271,8 @@ function enqueue(
       data: req.data,
       options: req.options,
       toFormat: req.toFormat,
+      citations: req.citations,
+      wordSource: req.wordSource,
     };
     // data 转移所有权给 worker（主线程原 ArrayBuffer 失效）
     w.postMessage(fullReq, [req.data]);

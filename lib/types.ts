@@ -61,6 +61,10 @@ export interface ConvertOptions {
   customTemplate?: string;
   /** Excel 输入：工作表范围 — all = 全部 sheet（每表前加 <h2> 工作表名）；first = 仅第一个。默认 all */
   xlsxSheetMode?: "all" | "first";
+  trackChanges?: "accept" | "reject" | "all";
+  htmlStructure?: "fragment" | "full";
+  htmlAppearance?: "minimal" | "reading";
+  htmlImages?: "separate" | "embed";
 }
 
 export const DEFAULT_OPTIONS: ConvertOptions = {
@@ -153,6 +157,14 @@ export interface ConvertResult {
  * toFormat 仅 reverse kind 需要；其余字段（data/options）也被 reverse / mdSource 使用
  * 但语义不同（data 是 md 文本 ArrayBuffer，toFormat 覆盖 options.outputFormat）。
  */
+export interface WordSourceOptions {
+  sourceFormat?: "markdown" | "latex";
+  referenceStyle?: "default" | "report" | "academic";
+  referenceDoc?: ArrayBuffer;
+  assets?: Array<{ path: string; data: ArrayBuffer }>;
+  preview?: boolean;
+}
+
 export interface PandocWorkerRequest {
   id: number;
   fileName: string;
@@ -163,6 +175,7 @@ export interface PandocWorkerRequest {
   toFormat?: "docx" | "odt" | "html" | "rst" | "latex";
   /** 引用处理（仅 kind="reverse" 使用；bibliography 为空时忽略） */
   citations?: CitationsConfig;
+  wordSource?: WordSourceOptions;
 }
 
 /**
@@ -184,6 +197,7 @@ export type PandocWorkerResponse =
         };
         /** PDF 输入的质量指标（pdf-inspector 引擎） */
         pdfQuality?: PdfQuality;
+        previewHtml?: string;
       };
     }
   | { id: number; ok: false; error: string };

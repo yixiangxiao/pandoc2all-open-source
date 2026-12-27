@@ -25,7 +25,8 @@ function parseXml(xml) {
   let m;
   while ((m = tagRe.exec(src))) {
     const text = src.slice(last, m.index);
-    if (text.trim()) stack[stack.length - 1].text += decode(text);
+    const current = stack[stack.length - 1];
+    if (text.trim() || /^(?:m:t|w:t|w:delText|w:instrText)$/.test(current.name)) current.text += decode(text);
     last = tagRe.lastIndex;
     const [, closing, name, attrsRaw, selfClose] = m;
     if (closing) {
@@ -270,18 +271,71 @@ function normalizeBulletSymbol(s) {
   }).join("");
 }
 
-// OMML 公式 → 纯文本线性化。Univer 没有公式结构，只能保留可读内容：
-// 分式 num/den、上下标 ^ / _，其余按子节点顺序拼接。
-function mathLinearText(node) {
-  if (!node) return "";
-  // 公式里的字面文本既可能是 m:t，也可能包在 w:r/w:t 里（分式分子分母常见）
-  if (node.name === "m:t" || node.name === "w:t") return node.text || "";
-  if (node.name === "m:f") return `${mathLinearText(kid(node, "m:num"))}/${mathLinearText(kid(node, "m:den"))}`;
-  if (node.name === "m:sup") return `^${mathLinearText(node)}`;
-  if (node.name === "m:sub") return `_${mathLinearText(node)}`;
-  if (node.name === "m:rad") return `√(${mathLinearText(kid(node, "m:e"))})`;
-  if (Array.isArray(node.children)) return node.children.map(mathLinearText).join("");
-  return "";
+// The canvas displays a readable linear representation. Unchanged equations
+// retain the original OMML through a marked custom range on export.
+const MATH_RANGE = 5; // Univer CustomRangeType.CUSTOM
+function mathLinearText(node, depth = 0) {
+  if (!node || depth > 128) return "";
+  const recur = (n) => mathLinearText(n, depth + 1);
+  const children = (n = node) => (n?.children || []).map(recur).join("");
+  const part = (name) => recur(kid(node, name));
+  const prop = (group, name, fallback) => {
+    const item = kid(kid(node, group), name);
+    return item?.attrs["m:val"] ?? item?.attrs["w:val"] ?? fallback;
+  };
+  const optionalScript = (kind) => {
+    const value = part(kind);
+    return value ? (kind === "m:sub" ? "_(" : "^(") + value + ")" : "";
+  };
+  switch (node.name) {
+    case "m:t": case "w:t": return node.text || "";
+    case "m:f": return "(" + part("m:num") + ")/(" + part("m:den") + ")";
+    case "m:sSup": return part("m:e") + optionalScript("m:sup");
+    case "m:sSub": return part("m:e") + optionalScript("m:sub");
+    case "m:sSubSup": return part("m:e") + optionalScript("m:sub") + optionalScript("m:sup");
+    case "m:sPre": return optionalScript("m:sub") + optionalScript("m:sup") + "(" + part("m:e") + ")";
+    case "m:rad": {
+      const degree = part("m:deg");
+      return degree ? "root(" + degree + ", " + part("m:e") + ")" : "√(" + part("m:e") + ")";
+    }
+    case "m:m": return "[" + kids(node, "m:mr").map(recur).join("; ") + "]";
+    case "m:mr": return "[" + kids(node, "m:e").map(recur).join(", ") + "]";
+    case "m:eqArr": return kids(node, "m:e").map(recur).join("; ");
+    case "m:d": return prop("m:dPr", "m:begChr", "(") +
+      kids(node, "m:e").map(recur).join(prop("m:dPr", "m:sepChr", "|")) +
+      prop("m:dPr", "m:endChr", ")");
+    case "m:nary": return prop("m:naryPr", "m:chr", "∫") +
+      (prop("m:naryPr", "m:subHide", "0") === "1" ? "" : optionalScript("m:sub")) +
+      (prop("m:naryPr", "m:supHide", "0") === "1" ? "" : optionalScript("m:sup")) +
+      " " + part("m:e");
+    case "m:func": return part("m:fName") + "(" + part("m:e") + ")";
+    case "m:limLow": return part("m:e") + "_(" + part("m:lim") + ")";
+    case "m:limUpp": return part("m:e") + "^(" + part("m:lim") + ")";
+    case "m:acc": return "accent[" + prop("m:accPr", "m:chr", "̂") + "](" + part("m:e") + ")";
+    case "m:bar": return (prop("m:barPr", "m:pos", "top") === "bot" ? "underline(" : "overline(") + part("m:e") + ")";
+    case "m:groupChr": return prop("m:groupChrPr", "m:chr", "⏟") + "(" + part("m:e") + ")";
+    default:
+      if (/Pr$/.test(node.name)) return "";
+      return children();
+  }
+}
+
+function addMath(node, ctx, ts = {}) {
+  const display = mathLinearText(node) || "∅";
+  const raw = serialize(node, 0, 128);
+  const start = ctx.stream.length;
+  ctx.stream += "\u001F";
+  addText(ctx, display, ts, undefined);
+  ctx.stream += "\u001E";
+  ctx.customRanges.push({
+    startIndex: start,
+    endIndex: ctx.stream.length - 1,
+    rangeId: newId(ctx, "range"),
+    rangeType: MATH_RANGE,
+    wholeEntity: true,
+    properties: { kind: "omml", display, raw },
+  });
+  ctx.stats.omml = (ctx.stats.omml || 0) + 1;
 }
 
 const REL_TYPE = {
@@ -376,7 +430,7 @@ function parseParagraph(p, ctx, env) {
           const charStyle = sId ? env.styleGet(sId).textStyle : {};
           const ts = { ...paraBaseTs, ...charStyle, ...directTs };
           for (const c of node.children) {
-            if (c.name === "w:t") {
+            if (c.name === "w:t" || (c.name === "w:delText" && env.revisionMode === "reject")) {
               // 复合域的域结果先收集，待 end 时再整体包成域区间
               if (field?.collecting) field.result += c.text;
               else addText(ctx, c.text, ts, sId);
@@ -550,10 +604,14 @@ function parseParagraph(p, ctx, env) {
           break;
         }
         case "w:ins":
-          inline(node.children);
+        case "w:moveTo":
+          ctx.stats.ins = (ctx.stats.ins || 0) + 1;
+          if (env.revisionMode !== "reject") inline(node.children);
           break;
         case "w:del":
+        case "w:moveFrom":
           ctx.stats.del++;
+          if (env.revisionMode === "reject") inline(node.children);
           break;
         case "w:ruby": {
           // Univer 文档模型没有拼音（ruby）结构：保留基字，注音丢弃。
@@ -569,10 +627,7 @@ function parseParagraph(p, ctx, env) {
         }
         case "m:oMathPara":
         case "m:oMath": {
-          // Univer 不支持 OMML 公式：线性化为纯文本，避免整段公式消失
-          const t = mathLinearText(node);
-          if (t) addText(ctx, t, { ...paraBaseTs, i: 1 }, undefined);
-          ctx.stats.omml = (ctx.stats.omml || 0) + 1;
+          addMath(node, ctx, { ...paraBaseTs });
           break;
         }
         case "w:sdt":
@@ -610,6 +665,10 @@ function parseBlockNodes(children, ctx, env) {
         }
         ctx.stats.nestedTable++;
       } else parseTable(node, ctx, env);
+    } else if (node.name === "m:oMathPara" || node.name === "m:oMath") {
+      addMath(node, ctx);
+      ctx.stream += TOKEN.PARA;
+      ctx.paragraphs.push({ startIndex: ctx.stream.length - 1, paragraphId: newId(ctx, "p") });
     } else if (node.name === "w:sdt") parseBlockNodes(kid(node, "w:sdtContent")?.children || [], ctx, env);
     else if (node.name === "w:customXml") parseBlockNodes(node.children, ctx, env);
   }
@@ -625,10 +684,12 @@ function findDeep(node, name) {
 }
 
 // 极小序列化：仅用于把原文 snippet 存进 docxRawXml
-function serialize(node) {
-  const attrs = Object.entries(node.attrs).map(([k, v]) => ` ${k}="${v}"`).join("");
-  if (node.children.length === 0 && !node.text) return `<${node.name}${attrs}/>`;
-  return `<${node.name}${attrs}>${node.text}${node.children.map(serialize).join("")}</${node.name}>`;
+function serialize(node, depth = 0, limit = 256) {
+  if (depth > limit) return "";
+  const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const attrs = Object.entries(node.attrs).map(([k, v]) => ' ' + k + '="' + esc(v) + '"').join("");
+  if (node.children.length === 0 && !node.text) return "<" + node.name + attrs + "/>";
+  return "<" + node.name + attrs + ">" + esc(node.text) + node.children.map(child => serialize(child, depth + 1, limit)).join("") + "</" + node.name + ">";
 }
 
 function addDrawing(node, ctx, env) {
@@ -992,7 +1053,7 @@ function parseSection(sectPr, ctx, env) {
 }
 
 /* ---------------- 组装 ---------------- */
-export async function docxToSnapshot(buffer, { id = "doc-1", title = "imported" } = {}) {
+export async function docxToSnapshot(buffer, { id = "doc-1", title = "imported", revisionMode = "accept" } = {}) {
   const zip = await JSZip.loadAsync(buffer);
   const read = async (p) => (zip.file(p) ? zip.file(p).async("string") : null);
   const readBase64 = async (p) => {
@@ -1111,6 +1172,7 @@ export async function docxToSnapshot(buffer, { id = "doc-1", title = "imported" 
     numbering,
     comments,
     commentStart: {},
+    revisionMode,
     headers: {},
     footers: {},
     notes: {},
@@ -1185,11 +1247,9 @@ export async function docxToSnapshot(buffer, { id = "doc-1", title = "imported" 
     else if (node.name === "m:oMathPara" || node.name === "m:oMath") {
       // OOXML 里 oMathPara 可以和 w:p 并列挂在 body 下（不是段落的子节点），
       // 只在段落内处理会漏掉这种「独立公式段落」，导致公式整段消失。
-      const text = mathLinearText(node);
-      if (text) addText(ctx, text, {}, undefined);
+      addMath(node, ctx);
       ctx.stream += TOKEN.PARA;
       ctx.paragraphs.push({ startIndex: ctx.stream.length - 1, paragraphId: newId(ctx, "p") });
-      ctx.stats.omml = (ctx.stats.omml || 0) + 1;
     } else if (node.name === "w:sdt" || node.name === "w:customXml") parseBlockNodes([node], ctx, env);
   }
   if (finalSect) parseSection(finalSect, ctx, env);

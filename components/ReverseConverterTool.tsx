@@ -31,9 +31,12 @@ import {
 import { buildPrintableDocument, printHtmlDocument } from "@/lib/converter/pdfPrint";
 import { downloadBlob, downloadText } from "@/lib/download";
 import { createReverseBatchZip } from "@/lib/converter/zipBuilder";
-import type { CitationsConfig } from "@/lib/types";
+import type { CitationsConfig, ImageAsset, WordSourceOptions } from "@/lib/types";
+import { wordToolCopy, wordMessage } from "@/i18n/wordTools";
+import PrivateWordPreview from "./PrivateWordPreview";
+import { inlineLocalImages } from "@/lib/converter/renderEnhance";
+import { storeConvertedWord } from "@/lib/docxHandoff";
 import type { Dictionary } from "@/i18n/getDictionary";
-import HtmlPreview from "./HtmlPreview";
 import ProField from "./ProField";
 import PandocEngineStatus from "./PandocEngineStatus";
 
@@ -53,6 +56,8 @@ interface ReverseJobResult {
   printable?: boolean;
   binaryFile?: { data: ArrayBuffer; fileName: string };
   messages: string[];
+  images: ImageAsset[];
+  previewHtml?: string;
 }
 
 interface ReverseJob {
@@ -70,28 +75,38 @@ async function convertReverse(
   fileName: string,
   text: string,
   toFormat: ReverseUiFormat,
-  citations?: CitationsConfig
+  citations?: CitationsConfig,
+  wordSource?: WordSourceOptions
 ): Promise<ReverseJobResult> {
   if (toFormat === "pdf") {
-    const r = await convertReverseInPandocWorker(fileName, text, "html", citations);
-    return { text: r.markdown || "", printable: true, messages: r.messages };
+    const r = await convertReverseInPandocWorker(fileName, text, "html", citations, wordSource);
+    return { text: r.markdown || "", printable: true, messages: r.messages, images:r.images };
   }
   const r = await convertReverseInPandocWorker(
     fileName,
     text,
     toFormat,
-    citations
+    citations,
+    wordSource
   );
-  return { text: r.markdown || "", binaryFile: r.binaryFile, messages: r.messages };
+  return { text: r.markdown || "", binaryFile: r.binaryFile, messages: r.messages, images: r.images, previewHtml: r.previewHtml };
 }
 
 export default function ReverseConverterTool({
   dict,
+  locale = "en",
   presetFormat = "docx",
+  sourceFormat = "markdown",
+  wordOnly = false,
 }: {
   dict: Dictionary;
+  locale?: string;
   presetFormat?: ReverseUiFormat;
+  sourceFormat?: "markdown" | "latex";
+  wordOnly?: boolean;
 }) {
+  const ui = wordToolCopy(locale);
+  const isLatex = sourceFormat === "latex";
   const [jobs, setJobs] = useState<ReverseJob[]>([]);
   const [toFormat, setToFormat] = useState<ReverseUiFormat>(presetFormat);
   const [progress, setProgress] = useState<WasmProgress | null>(null);
@@ -103,6 +118,56 @@ export default function ReverseConverterTool({
     undefined
   );
   const mountedRef = useRef(true);
+  const [referenceStyle, setReferenceStyle] = useState<NonNullable<WordSourceOptions["referenceStyle"]>>("default");
+  const [reference, setReference] = useState<{name: string; data: ArrayBuffer} | null>(null);
+  const [assets, setAssets] = useState<NonNullable<WordSourceOptions["assets"]>>([]);
+  const [resourceError, setResourceError] = useState("");
+  const [sourcePreview, setSourcePreview] = useState<{ source: string; html: string; images: ImageAsset[] } | null>(null);
+  const [readingResources, setReadingResources] = useState(false);
+  const wordOptions = useCallback((): WordSourceOptions => ({
+    sourceFormat, referenceStyle, referenceDoc: reference?.data, assets, preview: true,
+  }), [sourceFormat, referenceStyle, reference, assets]);
+  const onReference = async (file: File) => {
+    setReadingResources(true); setResourceError("");
+    try {
+      const data = await file.arrayBuffer();
+      const { validateReferenceDoc } = await import("@/lib/converter/wordSource");
+      await validateReferenceDoc(data);
+      setReference({name:file.name,data});
+    } catch { setResourceError(ui.invalidReference); }
+    finally { setReadingResources(false); }
+  };
+  const onAssets = async (files: File[]) => {
+    setReadingResources(true); setResourceError("");
+    try {
+      const { readWordAssets, checkedAssets } = await import("@/lib/converter/wordSource");
+      const next = await readWordAssets(files);
+      if (!next.length) throw new Error("WORD_INVALID_ASSET");
+      setAssets(checkedAssets([...assets,...next]));
+    } catch (e) { setResourceError(wordMessage(e instanceof Error ? e.message : "WORD_INVALID_ASSET", ui)); }
+    finally { setReadingResources(false); }
+  };
+  useEffect(() => {
+    if (!engineReady || !pasteText.trim() || pasteText.length > 60000 || pasteConverting || readingResources) return;
+    let active=true;
+    const timer=setTimeout(() => {
+      void convertReverseInPandocWorker("preview."+(isLatex?"tex":"md"),pasteText,"html",citations,{sourceFormat,assets})
+        .then(r=>{ if(active) setSourcePreview({source:pasteText,html:r.markdown,images:r.images}); })
+        .catch(()=>{ if(active) setSourcePreview(null); });
+    }, 550);
+    return()=>{active=false;clearTimeout(timer);};
+  }, [pasteText,engineReady,pasteConverting,readingResources,sourceFormat,isLatex,assets,citations]);
+  const openInEditor = async (job: ReverseJob) => {
+    if (!job.result?.binaryFile) return;
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const binary=job.result.binaryFile;
+      const token=await storeConvertedWord(binary.fileName,binary.data);
+      const path="/"+locale+"/docx-editor/?converted="+encodeURIComponent(token);
+      if(tab) tab.location.replace(path); else window.location.assign(path);
+    } catch { tab?.close(); setResourceError(ui.editFailed); }
+  };
 
   // 引用字段（可选）：md 中 [@key] 在 pandoc 内由 citeproc 解析
   const advanced = dict.options.advanced;
@@ -185,7 +250,7 @@ export default function ReverseConverterTool({
       const list = Array.from(files);
       if (!engineReady) return;
       const mdFiles = list.filter((f) =>
-        /\.(md|markdown|txt)$/i.test(f.name)
+        (isLatex ? /\.(tex|latex)$/i : /\.(md|markdown|txt)$/i).test(f.name)
       );
       if (mdFiles.length === 0) return;
 
@@ -214,7 +279,8 @@ export default function ReverseConverterTool({
             job.fileName,
             text,
             toFormat,
-            citations
+            citations,
+            wordOptions()
           );
           if (!mountedRef.current) return;
           setJobs((prev) =>
@@ -234,25 +300,29 @@ export default function ReverseConverterTool({
         }
       }
     },
-    [toFormat, citations, engineReady]
+    [toFormat, citations, engineReady, isLatex, wordOptions]
   );
 
-  const onDownload = (job: ReverseJob) => {
+  const onDownload = async (job: ReverseJob) => {
     if (!job.result) return;
     if (job.result.printable) {
-      const base = job.fileName.replace(/\.(md|markdown|txt)$/i, "") || "document";
+      const base = job.fileName.replace(/\.(md|markdown|txt|tex|latex)$/i, "") || "document";
       void printHtmlDocument(
-        buildPrintableDocument(job.result.text, base)
+        buildPrintableDocument(inlineLocalImages(job.result.text, job.result.images), base)
       );
     } else if (job.result.binaryFile) {
       downloadBlob(
         new Blob([job.result.binaryFile.data]),
         job.result.binaryFile.fileName
       );
+    } else if (job.result.text && job.result.images.length) {
+      const { createSingleZip } = await import("@/lib/converter/zipBuilder");
+      const blob=await createSingleZip({fileName:job.fileName,markdown:job.result.text,images:job.result.images,messages:job.result.messages,outputFormat:job.toFormat as PandocReverseFormat});
+      downloadBlob(blob,job.fileName.replace(/\.[^.]+$/,"")+".zip");
     } else if (job.result.text) {
       downloadText(
         job.result.text,
-        job.fileName.replace(/\.(md|markdown|txt)$/i, "") + REVERSE_UI_EXT[job.toFormat]
+        job.fileName.replace(/\.(md|markdown|txt|tex|latex)$/i, "") + REVERSE_UI_EXT[job.toFormat]
       );
     }
   };
@@ -268,6 +338,7 @@ export default function ReverseConverterTool({
       toFormat: j.toFormat as PandocReverseFormat,
       text: j.result!.binaryFile ? undefined : j.result!.text,
       binaryFile: j.result!.binaryFile,
+      images: j.result!.binaryFile ? undefined : j.result!.images,
     }));
     const blob = await createReverseBatchZip(entries);
     downloadBlob(blob, "converted.zip");
@@ -279,7 +350,7 @@ export default function ReverseConverterTool({
   const handlePasteConvert = async () => {
     const text = pasteText.trim();
     if (!text || !engineReady) return;
-    const fileName = `pasted-${Date.now()}.md`;
+    const fileName = "pasted-"+Date.now()+"."+(isLatex?"tex":"md");
     const id = seq++;
     const newJob: ReverseJob = {
       id,
@@ -291,14 +362,13 @@ export default function ReverseConverterTool({
     setJobs((prev) => [...prev, newJob]);
     setPasteConverting(true);
     try {
-      const result = await convertReverse(fileName, text, toFormat, citations);
+      const result = await convertReverse(fileName, text, toFormat, citations, wordOptions());
       if (!mountedRef.current) return;
       setJobs((prev) =>
         prev.map((j) =>
           j.id === id ? { ...j, status: "done", result } : j
         )
       );
-      setPasteText("");
     } catch (e) {
       if (!mountedRef.current) return;
       const err =
@@ -332,6 +402,7 @@ export default function ReverseConverterTool({
             <select
               className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 dark:border-zinc-700 dark:bg-zinc-800"
               value={toFormat}
+              disabled={wordOnly}
               onChange={(e) => setToFormat(e.target.value as ReverseUiFormat)}
             >
               <option value="docx">Microsoft Word (.docx)</option>
@@ -349,6 +420,40 @@ export default function ReverseConverterTool({
           </label>
         </div>
       </fieldset>
+      {toFormat === "docx" && (
+        <fieldset className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <legend className="px-1 text-sm font-semibold">{ui.style}</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="min-w-0 flex flex-col gap-1 text-sm">
+              <span>{ui.styleHint}</span>
+              <select aria-label={ui.style} value={referenceStyle} disabled={Boolean(reference)} onChange={e=>setReferenceStyle(e.target.value as typeof referenceStyle)}
+                className="w-full min-w-0 rounded-lg border border-zinc-300 bg-transparent px-2.5 py-2 dark:border-zinc-700">
+                <option value="default">{ui.defaultStyle}</option><option value="report">{ui.reportStyle}</option><option value="academic">{ui.academicStyle}</option>
+              </select>
+            </label>
+            <div className="min-w-0 flex flex-col gap-1 text-sm">
+              <label className="font-medium" htmlFor="word-reference">{ui.reference}</label>
+              <input id="word-reference" type="file" accept=".docx" disabled={readingResources}
+               className="w-full max-w-full min-w-0 text-xs file:mr-2 file:rounded file:border-0 file:px-2 file:py-2"
+               onChange={e=>{ const file=e.target.files?.[0]; e.target.value=""; if(file) void onReference(file); }}/>
+              {reference && <div className="flex flex-wrap gap-2 text-xs"><span className="break-all">{reference.name}</span>
+                <button onClick={()=>setReference(null)} className="underline" type="button">{ui.remove}</button></div>}
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-zinc-500">{ui.referenceHint}</p>
+        </fieldset>
+      )}
+      <fieldset className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <legend className="px-1 text-sm font-semibold">{ui.assets}</legend>
+        <p className="mb-2 text-xs text-zinc-500">{ui.assetsHint}</p>
+        <input type="file" aria-label={ui.assets} multiple accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.bmp,.tif,.tiff,.tex,.latex,.bib,.zip" disabled={readingResources}
+          className="w-full max-w-full min-w-0 text-xs file:mr-2 file:rounded file:border-0 file:px-2 file:py-2"
+          onChange={e=>{const files=Array.from(e.target.files||[]);e.target.value="";if(files.length)void onAssets(files);}} />
+        {assets.length>0 && <div className="mt-2 text-xs"><p>{ui.assetCount.replace("{n}",String(assets.length))}</p>
+          <ul className="mt-1 grid gap-1 sm:grid-cols-2">{assets.map(a=><li key={a.path} className="flex min-w-0 items-center gap-2 rounded bg-zinc-100 p-1 dark:bg-zinc-800"><span className="min-w-0 grow break-all">{a.path}</span><button type="button" onClick={()=>setAssets(prev=>prev.filter(p=>p.path!==a.path))} className="shrink-0 underline">{ui.remove}</button></li>)}</ul></div>}
+      </fieldset>
+      {resourceError && <p role="alert" className="break-words rounded-lg bg-red-50 p-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{resourceError}</p>}
+
 
       {/* 引用处理（可选）：Markdown 里的 [@key] 由 citeproc 解析为参考文献 */}
       <details className="group/cite rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
@@ -415,24 +520,24 @@ export default function ReverseConverterTool({
       )}
       <DropZone
         dict={dict}
-        accept=".md,.markdown,.txt"
-        title={dict.pandocConverter.reverseDropzoneTitle}
+        accept={isLatex?".tex,.latex":".md,.markdown,.txt"}
+        title={isLatex ? ui.latexDrop : dict.pandocConverter.reverseDropzoneTitle}
         hint={engineReady
-          ? dict.pandocConverter.reverseDropzoneHint
+          ? isLatex ? ui.latexHint : dict.pandocConverter.reverseDropzoneHint
           : dict.pandocConverter.engineConversionHint}
         onFiles={handleFiles}
-        disabled={!engineReady}
+        disabled={!engineReady || readingResources}
       />
 
       {/* Paste 模式 */}
       <section id="paste-markdown" aria-labelledby="paste-title" className="scroll-mt-20 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h3 id="paste-title" className="mb-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-          {dict.pandocConverter.reversePasteLabel}
+          {isLatex ? ui.latexPaste : dict.pandocConverter.reversePasteLabel}
         </h3>
         <textarea
           aria-labelledby="paste-title"
           className="h-40 w-full resize-y rounded-lg border border-zinc-300 bg-white p-3 font-mono text-sm text-zinc-800 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-          placeholder={dict.pandocConverter.reversePastePlaceholder}
+          placeholder={isLatex ? ui.latexPlaceholder : dict.pandocConverter.reversePastePlaceholder}
           value={pasteText}
           onChange={(e) => setPasteText(e.target.value)}
           disabled={pasteConverting}
@@ -447,7 +552,7 @@ export default function ReverseConverterTool({
             type="button"
             className="rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             onClick={handlePasteConvert}
-            disabled={!engineReady || !pasteText.trim() || pasteConverting}
+            disabled={!engineReady || !pasteText.trim() || pasteConverting || readingResources}
             title={!engineReady ? dict.pandocConverter.engineConversionHint : undefined}
           >
             {!engineReady
@@ -457,6 +562,12 @@ export default function ReverseConverterTool({
                 : dict.pandocConverter.reversePasteButton}
           </button>
         </div>
+        {pasteText.length>60000 && <p className="mt-2 text-xs text-zinc-500">{ui.previewLarge}</p>}
+        {sourcePreview?.source===pasteText && pasteText.trim() && <div className="mt-3">
+          <h4 className="mb-1 text-sm font-medium">{ui.sourcePreview}</h4>
+          <PrivateWordPreview html={sourcePreview.html} images={sourcePreview.images} title={ui.sourcePreview}/>
+          <p className="mt-1 text-xs text-zinc-500">{ui.previewNote}</p>
+        </div>}
       </section>
 
       {/* Job 列表 */}
@@ -480,8 +591,8 @@ export default function ReverseConverterTool({
               key={job.id}
               className="rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-sm font-medium">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 break-all text-sm font-medium">
                   {job.fileName} → <span className="text-zinc-500">{REVERSE_UI_EXT[job.toFormat]}</span>
                 </span>
                 <div className="flex items-center gap-2">
@@ -502,11 +613,12 @@ export default function ReverseConverterTool({
                         : dict.pandocConverter.reverseDownloadButton}
                     </button>
                   )}
+                  {job.status === "done" && job.toFormat === "docx" && job.result?.binaryFile && <button type="button" onClick={()=>void openInEditor(job)} className="max-w-full rounded-md border border-zinc-300 px-3 py-1 text-xs font-medium dark:border-zinc-700">{ui.editDoc}</button>}
                   {job.status === "error" && (
                     <span className="text-xs text-red-600 dark:text-red-400">
                       {job.error && job.error in dict.errors
                         ? dict.errors[job.error as keyof typeof dict.errors]
-                        : job.error}
+                        : wordMessage(job.error || "",ui)}
                     </span>
                   )}
                   <button
@@ -528,17 +640,22 @@ export default function ReverseConverterTool({
                   <span>{dict.pandocConverter.reverseBinaryReady}</span>
                 </div>
               )}
+              {job.status==="done" && job.result?.previewHtml && <details className="mt-2" open>
+                <summary className="cursor-pointer text-sm font-medium">{ui.preview}</summary>
+                <PrivateWordPreview html={job.result.previewHtml} images={job.result.images} title={ui.preview}/>
+                <p className="mt-1 text-xs text-zinc-500">{ui.previewNote}</p>
+              </details>}
+              {job.status==="done" && Boolean(job.result?.messages.length) && <details className="mt-2 text-xs text-amber-700 dark:text-amber-300" open>
+                <summary className="cursor-pointer font-medium">{ui.warnings}</summary>
+                <ul className="list-disc space-y-1 pl-4">{job.result?.messages.map((msg,i)=><li key={i} className="break-words">{wordMessage(msg,ui)}</li>)}</ul>
+              </details>}
               {job.status === "done" && !isBinary && job.result?.text && (
                 <details className="mt-2">
                   <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">
                     {dict.pandocConverter.reversePreview}
                   </summary>
                   {job.toFormat === "html" || job.toFormat === "pdf" ? (
-                    <HtmlPreview
-                      html={job.result.text}
-                      title={dict.pandocConverter.reversePreview}
-                      className="mt-2 h-48 w-full rounded-md border border-zinc-200 bg-white dark:border-zinc-700"
-                    />
+                    <PrivateWordPreview html={job.result.text} images={job.result.images} title={dict.pandocConverter.reversePreview} />
                   ) : (
                     <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-zinc-50 p-2 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                       {job.result.text}

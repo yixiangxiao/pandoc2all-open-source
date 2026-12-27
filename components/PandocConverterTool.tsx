@@ -1,4 +1,5 @@
 "use client";
+import { wordAdvanced } from "@/i18n/wordAdvanced";
 
 // Pandoc 引擎版转换器：
 // - 调 pandoc worker 一步到位拿 markdown（无 html 中间缓存）
@@ -561,12 +562,14 @@ function PandocOptionsPanel({
   onChange,
   formats = [],
   hasXlsx = false,
+  locale = "en",
 }: {
   dict: Dictionary;
   options: ConvertOptions;
   onChange: (o: ConvertOptions) => void;
   formats?: PandocFromFormat[];
   hasXlsx?: boolean;
+  locale?: string;
 }) {
   const set = <K extends keyof ConvertOptions>(
     key: K,
@@ -625,6 +628,7 @@ function PandocOptionsPanel({
     formats.length === 0 || formats.some(pred);
   // 非 markdown 输出（html/rst/latex）下，markdown 专属选项无意义：base64 内联正则
   // 只匹配 ![alt](path) 语法，对 <img>/.. image::/\includegraphics 无效，统一隐藏
+  const aWord=wordAdvanced(locale);
   const isMarkdown = options.outputFormat === "markdown";
   const showImageMode = isMarkdown && hasAny((f) => pandocFormatInfo(f).hasEmbeddedMedia);
   const showFrontMatter = isMarkdown && hasAny((f) => pandocFormatInfo(f).hasMetadata);
@@ -752,6 +756,12 @@ function PandocOptionsPanel({
           </label>
         )}
 
+        {formats.includes("docx") && <label className="grid min-w-0 gap-1 text-sm">{aWord.revisionOptions}<select value={options.trackChanges??"accept"} onChange={e=>set("trackChanges",e.target.value as ConvertOptions["trackChanges"])} className="min-w-0 max-w-full rounded border p-2 dark:bg-zinc-800"><option value="accept">{aWord.accept}</option><option value="reject">{aWord.reject}</option><option value="all">{aWord.annotations}</option></select></label>}
+        {options.outputFormat==="html"&&<>
+          <label className="grid min-w-0 gap-1 text-sm">{aWord.htmlStructure}<select value={options.htmlStructure??"fragment"} onChange={e=>set("htmlStructure",e.target.value as ConvertOptions["htmlStructure"])} className="min-w-0 max-w-full rounded border p-2 dark:bg-zinc-800"><option value="fragment">{aWord.fragment}</option><option value="full">{aWord.full}</option></select></label>
+          {options.htmlStructure==="full"&&!options.customTemplate&&<label className="grid min-w-0 gap-1 text-sm">{aWord.htmlAppearance}<select value={options.htmlAppearance??"minimal"} onChange={e=>set("htmlAppearance",e.target.value as ConvertOptions["htmlAppearance"])} className="min-w-0 max-w-full rounded border p-2 dark:bg-zinc-800"><option value="minimal">{aWord.minimal}</option><option value="reading">{aWord.reading}</option></select></label>}
+          <label className="grid min-w-0 gap-1 text-sm">{aWord.htmlImages}<select value={options.htmlImages??"separate"} onChange={e=>set("htmlImages",e.target.value as ConvertOptions["htmlImages"])} className="min-w-0 max-w-full rounded border p-2 dark:bg-zinc-800"><option value="separate">{aWord.separate}</option><option value="embed">{aWord.embed}</option></select></label>
+        </>}
         {hasXlsx && (
           <label className="flex min-w-0 flex-col gap-1.5 text-sm">
             <span className="font-medium text-zinc-600 dark:text-zinc-400">
