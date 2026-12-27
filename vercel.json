@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {"source": "/index.html", "destination": "/en/", "permanent": true},
+    {"source": "/pdf-to-docx/", "destination": "/en/pdf-to-docx/", "permanent": true},
+    {"source": "/markdown-to-pdf/", "destination": "/en/markdown-to-pdf/", "permanent": true},
+    {"source": "/vs/pandoc/", "destination": "/en/vs/pandoc/", "permanent": true},
+    {"source": "/to-html/", "destination": "/en/to-html/", "permanent": true},
+    {"source": "/to-markdown/", "destination": "/en/to-markdown/", "permanent": true},
+    {"source": "/pdf-to-html/", "destination": "/en/pdf-to-html/", "permanent": true},
+    {"source": "/verify/", "destination": "/en/verify/", "permanent": true},
+    {"source": "/pandoc/", "destination": "/en/pandoc/", "permanent": true}
+  ],
+  "headers": [
+    {
+      "source": "/pandoc.wasm",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, immutable, max-age=31536000" },
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/pdf-inspector.wasm",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, immutable, max-age=31536000" },
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

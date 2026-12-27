@@ -1,0 +1,12 @@
+{
+  "name": "tr46",
+  "version": "0.0.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sebmaster/tr46.js.git"
+  },
+  "homepage": "https://github.com/Sebmaster/tr46.js#readme",
+  "author": "Sebastian Mayr <npm@smayr.name>",
+  "notice": "No standalone copyright/license text in installed package; exact upstream license still to be confirmed."
+}

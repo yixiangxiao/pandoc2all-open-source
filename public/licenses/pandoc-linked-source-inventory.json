@@ -1,0 +1,1829 @@
+{
+  "binarySHA256": "b47c9de52b5b45f103c2dac6fea52591aeafe3dd6cafed13331b67575233a2ff",
+  "method": "GHC unit identifiers visible in the exact official release binary. A detected package/version is positive evidence; optimized code may omit unit identifiers, so this is not a complete dependency closure or a proof of a reproducible build.",
+  "producer": {
+    "ghc": "9.14.1.20251219",
+    "clang": "21.1.8-wasi-sdk",
+    "llvmSource": "https://gitlab.haskell.org/haskell-wasm/llvm-project/-/tree/abacb164cdfb155c778c9fd197682353415bce5b",
+    "toolchainFlake": "https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/tree/e950d94ea9a091d64ee38ff735e52d46191e76af",
+    "toolchainLock": "Pandoc 3.10 official source archive flake.lock, not a separately verified compiler build",
+    "ghcReleaseSource": "https://downloads.haskell.org/ghc/9.14.1/"
+  },
+  "records": [
+    {
+      "name": "aeson",
+      "version": "2.2.5.0",
+      "unitIds": [
+        "62cccd658f7c04d28307787b73ec685c68c8d8fb0f88bc9dd8fef93eab947006"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/aeson-2.2.5.0/aeson-2.2.5.0.tar.gz",
+      "filename": "aeson-2.2.5.0.tar.gz"
+    },
+    {
+      "name": "aeson-pretty",
+      "version": "0.8.10",
+      "unitIds": [
+        "1ed1738c1e3976f71f80abc7f50e4dee538e045dfe7b5ffd546f848c12e0f348"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/aeson-pretty-0.8.10/aeson-pretty-0.8.10.tar.gz",
+      "filename": "aeson-pretty-0.8.10.tar.gz"
+    },
+    {
+      "name": "ansi-terminal-types",
+      "version": "1.1.3",
+      "unitIds": [
+        "17310c700dec358a3aa3356d0c0f3d872d4b41c65e4151dd4d84e22d15cd8964"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/ansi-terminal-types-1.1.3/ansi-terminal-types-1.1.3.tar.gz",
+      "filename": "ansi-terminal-types-1.1.3.tar.gz"
+    },
+    {
+      "name": "array",
+      "version": "0.5.8.0",
+      "unitIds": [
+        "7d44"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/array-0.5.8.0/array-0.5.8.0.tar.gz",
+      "filename": "array-0.5.8.0.tar.gz"
+    },
+    {
+      "name": "asciidoc",
+      "version": "0.1.0.3",
+      "unitIds": [
+        "7f2d2d9d4e19be04381eeb7e7b7c683839f93e03d3c3ea8b1ec36b9093324364"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/asciidoc-0.1.0.3/asciidoc-0.1.0.3.tar.gz",
+      "filename": "asciidoc-0.1.0.3.tar.gz"
+    },
+    {
+      "name": "attoparsec",
+      "version": "0.14.4",
+      "unitIds": [
+        "b79c5b580f8ae2982464038aa408e751453ee54f3e662aaab26c0926e0632d68"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/attoparsec-0.14.4/attoparsec-0.14.4.tar.gz",
+      "filename": "attoparsec-0.14.4.tar.gz"
+    },
+    {
+      "name": "base",
+      "version": "4.22.0.0",
+      "unitIds": [
+        "699e"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/base-4.22.0.0/base-4.22.0.0.tar.gz",
+      "filename": "base-4.22.0.0.tar.gz"
+    },
+    {
+      "name": "base64-bytestring",
+      "version": "1.2.1.0",
+      "unitIds": [
+        "7f983751c76f7cf8309e0420a9e518d9bcbdf871feaa246f2251d358256e2a03"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/base64-bytestring-1.2.1.0/base64-bytestring-1.2.1.0.tar.gz",
+      "filename": "base64-bytestring-1.2.1.0.tar.gz"
+    },
+    {
+      "name": "binary",
+      "version": "0.8.9.3",
+      "unitIds": [
+        "b226"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/binary-0.8.9.3/binary-0.8.9.3.tar.gz",
+      "filename": "binary-0.8.9.3.tar.gz"
+    },
+    {
+      "name": "blaze-markup",
+      "version": "0.8.3.0",
+      "unitIds": [
+        "067f77c7add791747f7292d95b296d72ab8f68de89f2e71b3d20859f3d9f52b3"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/blaze-markup-0.8.3.0/blaze-markup-0.8.3.0.tar.gz",
+      "filename": "blaze-markup-0.8.3.0.tar.gz"
+    },
+    {
+      "name": "bytestring",
+      "version": "0.12.2.0",
+      "unitIds": [
+        "21c0"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/bytestring-0.12.2.0/bytestring-0.12.2.0.tar.gz",
+      "filename": "bytestring-0.12.2.0.tar.gz"
+    },
+    {
+      "name": "case-insensitive",
+      "version": "1.2.1.0",
+      "unitIds": [
+        "5f1bb89e84cc350f6503e159d970af0fd96b63092a19bf01b022ed6b875078e6"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/case-insensitive-1.2.1.0/case-insensitive-1.2.1.0.tar.gz",
+      "filename": "case-insensitive-1.2.1.0.tar.gz"
+    },
+    {
+      "name": "citeproc",
+      "version": "0.13.0.1",
+      "unitIds": [
+        "7067d68d553be41e5d194014aef36ef23a59cb5c53f61d77b3bfe42f93984b09"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/citeproc-0.13.0.1/citeproc-0.13.0.1.tar.gz",
+      "filename": "citeproc-0.13.0.1.tar.gz"
+    },
+    {
+      "name": "colour",
+      "version": "2.3.7",
+      "unitIds": [
+        "c8b8a71878a81c285e5bd159859fbbb2655bcfc06158524473dcfb40288e84b8"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/colour-2.3.7/colour-2.3.7.tar.gz",
+      "filename": "colour-2.3.7.tar.gz"
+    },
+    {
+      "name": "commonmark",
+      "version": "0.3",
+      "unitIds": [
+        "3f9a352c2abb7ae0c656553cfaf6ba327c4895f2b8ca35e8686546bd165b30c1"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/commonmark-0.3/commonmark-0.3.tar.gz",
+      "filename": "commonmark-0.3.tar.gz"
+    },
+    {
+      "name": "commonmark-extensions",
+      "version": "0.2.7",
+      "unitIds": [
+        "f1ccccff6ae9c3a68da90b9c1795e5597bfa70931c57434295ea5046fca71109"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/commonmark-extensions-0.2.7/commonmark-extensions-0.2.7.tar.gz",
+      "filename": "commonmark-extensions-0.2.7.tar.gz"
+    },
+    {
+      "name": "commonmark-pandoc",
+      "version": "0.3",
+      "unitIds": [
+        "2032e9c9882b2ffec14ff81d9e44e1ffdab6dd335f77a6e5c494032d2d32992b"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/commonmark-pandoc-0.3/commonmark-pandoc-0.3.tar.gz",
+      "filename": "commonmark-pandoc-0.3.tar.gz"
+    },
+    {
+      "name": "conduit",
+      "version": "1.3.6.1",
+      "unitIds": [
+        "3257a4fa2086031b38600c9c83301bdd78e4267e74647a0b48754717df86b535"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/conduit-1.3.6.1/conduit-1.3.6.1.tar.gz",
+      "filename": "conduit-1.3.6.1.tar.gz"
+    },
+    {
+      "name": "conduit-extra",
+      "version": "1.3.8",
+      "unitIds": [
+        "d4474c1107b23c588f30de977f43072f08bc0f9b7e7cfe7354424e6db8de9e87"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "snoyberg/conduit",
+      "ref": "6b98f070fea09a3bf0a5d0897a2e27e3aa91c8fe",
+      "subdir": "conduit-extra",
+      "source": "https://codeload.github.com/snoyberg/conduit/tar.gz/6b98f070fea09a3bf0a5d0897a2e27e3aa91c8fe",
+      "filename": "conduit-extra-1.3.8-pinned-git.tar.gz"
+    },
+    {
+      "name": "containers",
+      "version": "0.8",
+      "unitIds": [
+        "dded"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/containers-0.8/containers-0.8.tar.gz",
+      "filename": "containers-0.8.tar.gz"
+    },
+    {
+      "name": "crypton",
+      "version": "1.1.4",
+      "unitIds": [
+        "2bf60a0ec3a48a1dd2cf2711db2ecd079d3570a3ccc56b51880612b2952760f1"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/crypton-1.1.4/crypton-1.1.4.tar.gz",
+      "filename": "crypton-1.1.4.tar.gz"
+    },
+    {
+      "name": "directory",
+      "version": "1.3.10.0",
+      "unitIds": [
+        "559b"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/directory-1.3.10.0/directory-1.3.10.0.tar.gz",
+      "filename": "directory-1.3.10.0.tar.gz"
+    },
+    {
+      "name": "djot",
+      "version": "0.1.4",
+      "unitIds": [
+        "80015b9c521e3501c27663d2088a58560a6ae6c9ad7dafd7f793aacc5eb2c123"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/djot-0.1.4/djot-0.1.4.tar.gz",
+      "filename": "djot-0.1.4.tar.gz"
+    },
+    {
+      "name": "dlist",
+      "version": "1.0",
+      "unitIds": [
+        "8ce9620ca50cde3d5eb16951788a9fcd588222eee1277d92f9bdeb71825ee55a"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/dlist-1.0/dlist-1.0.tar.gz",
+      "filename": "dlist-1.0.tar.gz"
+    },
+    {
+      "name": "doclayout",
+      "version": "0.5.0.3",
+      "unitIds": [
+        "aa1c430672d46d1ae9b2a5ca0b7e71d020aea3a16e9da42aa2d23cf8b6d602cd"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/doclayout-0.5.0.3/doclayout-0.5.0.3.tar.gz",
+      "filename": "doclayout-0.5.0.3.tar.gz"
+    },
+    {
+      "name": "doctemplates",
+      "version": "0.11.0.1",
+      "unitIds": [
+        "ac4fd683e8a0b27c05221f705134f5e094dac33329bf07ce8ae1388d301edcf7"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/doctemplates-0.11.0.1/doctemplates-0.11.0.1.tar.gz",
+      "filename": "doctemplates-0.11.0.1.tar.gz"
+    },
+    {
+      "name": "emojis",
+      "version": "0.1.4.1",
+      "unitIds": [
+        "c9861a6951bb12480b6d72b5e4c9fd5c6ee0e022f21b514f6e9d60d7d23b1922"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/emojis-0.1.4.1/emojis-0.1.4.1.tar.gz",
+      "filename": "emojis-0.1.4.1.tar.gz"
+    },
+    {
+      "name": "exceptions",
+      "version": "0.10.11",
+      "unitIds": [
+        "73c9"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/exceptions-0.10.11/exceptions-0.10.11.tar.gz",
+      "filename": "exceptions-0.10.11.tar.gz"
+    },
+    {
+      "name": "file-io",
+      "version": "0.1.5",
+      "unitIds": [
+        "0dcb"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/file-io-0.1.5/file-io-0.1.5.tar.gz",
+      "filename": "file-io-0.1.5.tar.gz"
+    },
+    {
+      "name": "filepath",
+      "version": "1.5.4.0",
+      "unitIds": [
+        "34ca"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/filepath-1.5.4.0/filepath-1.5.4.0.tar.gz",
+      "filename": "filepath-1.5.4.0.tar.gz"
+    },
+    {
+      "name": "Glob",
+      "version": "0.10.2",
+      "unitIds": [
+        "9e6fa7fe948fa30d2ab5b162a956d364105ae81f495b9c12ef0e82a731e50cd3"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/Glob-0.10.2/Glob-0.10.2.tar.gz",
+      "filename": "Glob-0.10.2.tar.gz"
+    },
+    {
+      "name": "gridtables",
+      "version": "0.1.1.0",
+      "unitIds": [
+        "9494105d7a0c27af044c64b30dc909bcbb764a5ff1b65e484636ce0d1744d132"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/gridtables-0.1.1.0/gridtables-0.1.1.0.tar.gz",
+      "filename": "gridtables-0.1.1.0.tar.gz"
+    },
+    {
+      "name": "haddock-library",
+      "version": "1.11.0",
+      "unitIds": [
+        "61fc"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/haddock-library-1.11.0/haddock-library-1.11.0.tar.gz",
+      "filename": "haddock-library-1.11.0.tar.gz"
+    },
+    {
+      "name": "haskell-lexer",
+      "version": "1.2.1",
+      "unitIds": [
+        "0f0ee4f31c12ef537b20ba122ff3b2af0c175f9d215b15931a093b1ad8559e3d"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/haskell-lexer-1.2.1/haskell-lexer-1.2.1.tar.gz",
+      "filename": "haskell-lexer-1.2.1.tar.gz"
+    },
+    {
+      "name": "hslua-core",
+      "version": "2.3.2.1",
+      "unitIds": [
+        "c5f19beba6083f9e789460f6eb0685e1f6095c0966fad0ac78378dc06ef69072"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-core-2.3.2.1/hslua-core-2.3.2.1.tar.gz",
+      "filename": "hslua-core-2.3.2.1.tar.gz"
+    },
+    {
+      "name": "hslua-marshalling",
+      "version": "2.3.2",
+      "unitIds": [
+        "7280c68e74a7f51bb467336ac7d2a27351df063d7a8fae8e9fa6a4ec57d1a2de"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-marshalling-2.3.2/hslua-marshalling-2.3.2.tar.gz",
+      "filename": "hslua-marshalling-2.3.2.tar.gz"
+    },
+    {
+      "name": "hslua-module-system",
+      "version": "1.3.0",
+      "unitIds": [
+        "0f9354300106493a6ec9ae94af6e6ec129282be1b9bfe00618c6a1d7ca5e418f"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-module-system-1.3.0/hslua-module-system-1.3.0.tar.gz",
+      "filename": "hslua-module-system-1.3.0.tar.gz"
+    },
+    {
+      "name": "hslua-objectorientation",
+      "version": "2.5.0",
+      "unitIds": [
+        "32fb04dc213ff0ba71cb8fc4aab4e197531e4287225b380b9261ff86185196db"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-objectorientation-2.5.0/hslua-objectorientation-2.5.0.tar.gz",
+      "filename": "hslua-objectorientation-2.5.0.tar.gz"
+    },
+    {
+      "name": "hslua-packaging",
+      "version": "2.4.1",
+      "unitIds": [
+        "c28dbe7fef56ef96f0c673b6dd69954ff5520927f62aed2f41dac5d00a729a36"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-packaging-2.4.1/hslua-packaging-2.4.1.tar.gz",
+      "filename": "hslua-packaging-2.4.1.tar.gz"
+    },
+    {
+      "name": "hslua-typing",
+      "version": "0.2.0",
+      "unitIds": [
+        "838986d4b166219c9e6dcac7e95dd618568577c2c5323767a21bead28356a3e4"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/hslua-typing-0.2.0/hslua-typing-0.2.0.tar.gz",
+      "filename": "hslua-typing-0.2.0.tar.gz"
+    },
+    {
+      "name": "integer-conversion",
+      "version": "0.1.1",
+      "unitIds": [
+        "e31161c2976d3b85907fa9f93e06a6df3684b701d0a840f8cb2fdb85089d8343"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/integer-conversion-0.1.1/integer-conversion-0.1.1.tar.gz",
+      "filename": "integer-conversion-0.1.1.tar.gz"
+    },
+    {
+      "name": "ipynb",
+      "version": "0.2",
+      "unitIds": [
+        "6041c764b5dd8baa80ae4975ca5293587f4416d1e4e852936b67206e26cfc470"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/ipynb-0.2/ipynb-0.2.tar.gz",
+      "filename": "ipynb-0.2.tar.gz"
+    },
+    {
+      "name": "jira-wiki-markup",
+      "version": "1.5.1",
+      "unitIds": [
+        "845b59dfe4703456c7085bf6e62019e7c03bb21a0211b2ffcbbf3021c43b9907"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/jira-wiki-markup-1.5.1/jira-wiki-markup-1.5.1.tar.gz",
+      "filename": "jira-wiki-markup-1.5.1.tar.gz"
+    },
+    {
+      "name": "JuicyPixels",
+      "version": "3.3.9",
+      "unitIds": [
+        "aa8ba232d8e198030825afbaef2a57a45c8dc293f99992c2f9b0c5185a55bb98"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.9/JuicyPixels-3.3.9.tar.gz",
+      "filename": "JuicyPixels-3.3.9.tar.gz"
+    },
+    {
+      "name": "libyaml",
+      "version": "0.1.4",
+      "unitIds": [
+        "b290e55ad00e822d295c3523d929b21337de451977cd31b7d7eb810e81f9816c"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/libyaml-0.1.4/libyaml-0.1.4.tar.gz",
+      "filename": "libyaml-0.1.4.tar.gz"
+    },
+    {
+      "name": "lua",
+      "version": "2.3.4",
+      "unitIds": [
+        "b723e7b969bf6c6ac4485a2646ecef3f0f3ece19b57dc9d86e7b60ffb84897ec"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "hslua/hslua",
+      "ref": "refs/tags/lua-2.3.4",
+      "subdir": "lua",
+      "source": "https://codeload.github.com/hslua/hslua/tar.gz/refs/tags/lua-2.3.4",
+      "filename": "lua-2.3.4-pinned-git.tar.gz"
+    },
+    {
+      "name": "mtl",
+      "version": "2.3.1",
+      "unitIds": [
+        "ff1f"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/mtl-2.3.1/mtl-2.3.1.tar.gz",
+      "filename": "mtl-2.3.1.tar.gz"
+    },
+    {
+      "name": "network-uri",
+      "version": "2.6.4.2",
+      "unitIds": [
+        "e6e88d4fd2470b3f7fba62551f8d675c98d8400e7ee19faa9767a718517722b0"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/network-uri-2.6.4.2/network-uri-2.6.4.2.tar.gz",
+      "filename": "network-uri-2.6.4.2.tar.gz"
+    },
+    {
+      "name": "ordered-containers",
+      "version": "0.2.4",
+      "unitIds": [
+        "f9df06fc86be4da0e13274dadcfe0aa8d3c4620c71e131fdad6c01c00d356d24"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/ordered-containers-0.2.4/ordered-containers-0.2.4.tar.gz",
+      "filename": "ordered-containers-0.2.4.tar.gz"
+    },
+    {
+      "name": "os-string",
+      "version": "2.0.8",
+      "unitIds": [
+        "5e58"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/os-string-2.0.8/os-string-2.0.8.tar.gz",
+      "filename": "os-string-2.0.8.tar.gz"
+    },
+    {
+      "name": "pandoc",
+      "version": "3.10",
+      "unitIds": [
+        "inplace",
+        "inplace-xml-light"
+      ],
+      "kind": "included Pandoc source tree",
+      "source": "../pandoc-3.10-source.tar.gz"
+    },
+    {
+      "name": "pandoc-cli",
+      "version": "3.10",
+      "unitIds": [
+        "inplace-pandoc"
+      ],
+      "kind": "included Pandoc source tree",
+      "source": "../pandoc-3.10-source.tar.gz"
+    },
+    {
+      "name": "pandoc-lua-engine",
+      "version": "0.5.3",
+      "unitIds": [
+        "inplace"
+      ],
+      "kind": "included Pandoc source tree",
+      "source": "../pandoc-3.10-source.tar.gz"
+    },
+    {
+      "name": "pandoc-lua-marshal",
+      "version": "0.3.2.1",
+      "unitIds": [
+        "7090bd6caa0e9c89330e35812168a33599e33a3dd12b6c24d337d2928e1a25fb"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/pandoc-lua-marshal-0.3.2.1/pandoc-lua-marshal-0.3.2.1.tar.gz",
+      "filename": "pandoc-lua-marshal-0.3.2.1.tar.gz"
+    },
+    {
+      "name": "pandoc-types",
+      "version": "1.23.1.2",
+      "unitIds": [
+        "a499492f9071821a03bfd78a1e6a29db59b1ba320fcb068cfac515329212a120"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/pandoc-types-1.23.1.2/pandoc-types-1.23.1.2.tar.gz",
+      "filename": "pandoc-types-1.23.1.2.tar.gz"
+    },
+    {
+      "name": "parsec",
+      "version": "3.1.18.0",
+      "unitIds": [
+        "ad87"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/parsec-3.1.18.0/parsec-3.1.18.0.tar.gz",
+      "filename": "parsec-3.1.18.0.tar.gz"
+    },
+    {
+      "name": "pretty",
+      "version": "1.1.3.6",
+      "unitIds": [
+        "a8e9"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/pretty-1.1.3.6/pretty-1.1.3.6.tar.gz",
+      "filename": "pretty-1.1.3.6.tar.gz"
+    },
+    {
+      "name": "pretty-show",
+      "version": "1.10",
+      "unitIds": [
+        "df7e8eea8b4a43c7d02a82570e66ec0a5820cf00bd2808be827ac9623b42bc92"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/pretty-show-1.10/pretty-show-1.10.tar.gz",
+      "filename": "pretty-show-1.10.tar.gz"
+    },
+    {
+      "name": "prettyprinter",
+      "version": "1.7.2",
+      "unitIds": [
+        "a911cb3defe8a636ce0d544371557590b7792266605e4fcba475227045075665"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/prettyprinter-1.7.2/prettyprinter-1.7.2.tar.gz",
+      "filename": "prettyprinter-1.7.2.tar.gz"
+    },
+    {
+      "name": "primitive",
+      "version": "0.9.1.0",
+      "unitIds": [
+        "5070fc6602e6d8adf477fca3c9592c3baf4daa3dcfa0f1452cde2eb6d5d6de0f"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/primitive-0.9.1.0/primitive-0.9.1.0.tar.gz",
+      "filename": "primitive-0.9.1.0.tar.gz"
+    },
+    {
+      "name": "process",
+      "version": "1.6.26.1",
+      "unitIds": [
+        "b26e"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/process-1.6.26.1/process-1.6.26.1.tar.gz",
+      "filename": "process-1.6.26.1.tar.gz"
+    },
+    {
+      "name": "ram",
+      "version": "0.21.1",
+      "unitIds": [
+        "412ab30c8fa5644075dc7069f8a7ec9cc254f0ff08eee9a0f5f617b84811f43e"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "jappeace/ram",
+      "ref": "6e49475ae7b4b3545923407388690234d838dc45",
+      "subdir": ".",
+      "source": "https://codeload.github.com/jappeace/ram/tar.gz/6e49475ae7b4b3545923407388690234d838dc45",
+      "filename": "ram-0.21.1-pinned-git.tar.gz"
+    },
+    {
+      "name": "regex-base",
+      "version": "0.94.0.3",
+      "unitIds": [
+        "8386da5b0b1be0e1e02059cf719110de5b6cf43570b0e35797f946624bea75fa"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/regex-base-0.94.0.3/regex-base-0.94.0.3.tar.gz",
+      "filename": "regex-base-0.94.0.3.tar.gz"
+    },
+    {
+      "name": "regex-tdfa",
+      "version": "1.3.2.5",
+      "unitIds": [
+        "16a5afc569c007beaf58a7dc65a4b20c70ea92e5d3e3156549fb029a5b25e5a5"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/regex-tdfa-1.3.2.5/regex-tdfa-1.3.2.5.tar.gz",
+      "filename": "regex-tdfa-1.3.2.5.tar.gz"
+    },
+    {
+      "name": "resourcet",
+      "version": "1.3.0",
+      "unitIds": [
+        "7189d3e4497dc748afae77fd9998eba55f5264434a48a6b7b497a7fd5e9002fd"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/resourcet-1.3.0/resourcet-1.3.0.tar.gz",
+      "filename": "resourcet-1.3.0.tar.gz"
+    },
+    {
+      "name": "safe",
+      "version": "0.3.21",
+      "unitIds": [
+        "354de9009591aa2c65f407ead03f7606e1ebf656b4864ead41e3271cdd7eaab8"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/safe-0.3.21/safe-0.3.21.tar.gz",
+      "filename": "safe-0.3.21.tar.gz"
+    },
+    {
+      "name": "scientific",
+      "version": "0.3.8.1",
+      "unitIds": [
+        "02d894ce7ceb8a718088367af90867597623c34925e8b70730e0ab960cff42bd"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/scientific-0.3.8.1/scientific-0.3.8.1.tar.gz",
+      "filename": "scientific-0.3.8.1.tar.gz"
+    },
+    {
+      "name": "skylighting-core",
+      "version": "0.14.7",
+      "unitIds": [
+        "83220dee6231eea8157bdee851ddf5ad3a0fde8afd992700fb04ea0b2b4a0664"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/skylighting-core-0.14.7/skylighting-core-0.14.7.tar.gz",
+      "filename": "skylighting-core-0.14.7.tar.gz"
+    },
+    {
+      "name": "skylighting-format-blaze-html",
+      "version": "0.1.2",
+      "unitIds": [
+        "b1b9d21d118fda742939cb037a6b1c36061e3d3f686ebb22b07dbd3021ae3529"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/skylighting-format-blaze-html-0.1.2/skylighting-format-blaze-html-0.1.2.tar.gz",
+      "filename": "skylighting-format-blaze-html-0.1.2.tar.gz"
+    },
+    {
+      "name": "skylighting-format-context",
+      "version": "0.1.0.2",
+      "unitIds": [
+        "63fe38e63ab26386bb4c0e2f23f25b64892484b601acf09962cc707e52036f90"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/skylighting-format-context-0.1.0.2/skylighting-format-context-0.1.0.2.tar.gz",
+      "filename": "skylighting-format-context-0.1.0.2.tar.gz"
+    },
+    {
+      "name": "split",
+      "version": "0.2.5",
+      "unitIds": [
+        "c0d9a9942466fcea689afbfd2a3b3238c6a233d7e514e02bdf2aae75afe3b25d"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/split-0.2.5/split-0.2.5.tar.gz",
+      "filename": "split-0.2.5.tar.gz"
+    },
+    {
+      "name": "splitmix",
+      "version": "0.1.3.2",
+      "unitIds": [
+        "ec2072996c1cd398f66daa9393a238c31c6dd40e93361337cf283d16e9acd68b"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "haskellari/splitmix",
+      "ref": "refs/tags/v0.1.3.2",
+      "subdir": ".",
+      "source": "https://codeload.github.com/haskellari/splitmix/tar.gz/refs/tags/v0.1.3.2",
+      "filename": "splitmix-0.1.3.2-pinned-git.tar.gz"
+    },
+    {
+      "name": "streaming-commons",
+      "version": "0.2.3.1",
+      "unitIds": [
+        "662061994991ce08a99221dae1425696f539db0646df5bc4693241b520d8243a"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "fpco/streaming-commons",
+      "ref": "refs/tags/v0.2.3.1",
+      "subdir": ".",
+      "source": "https://codeload.github.com/fpco/streaming-commons/tar.gz/refs/tags/v0.2.3.1",
+      "filename": "streaming-commons-0.2.3.1-pinned-git.tar.gz"
+    },
+    {
+      "name": "tagsoup",
+      "version": "0.14.8",
+      "unitIds": [
+        "3a6c152e0e56263d95f8f3d483f3794e1d8bcd4d3157039c3088b738cd711d48"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/tagsoup-0.14.8/tagsoup-0.14.8.tar.gz",
+      "filename": "tagsoup-0.14.8.tar.gz"
+    },
+    {
+      "name": "temporary",
+      "version": "1.3",
+      "unitIds": [
+        "bea3d0785ea99d3c13c427b65babf80f15eb7556e76df08ad581948fe36d48d8"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/temporary-1.3/temporary-1.3.tar.gz",
+      "filename": "temporary-1.3.tar.gz"
+    },
+    {
+      "name": "texmath",
+      "version": "0.13.1.2",
+      "unitIds": [
+        "e709f6890d937fcc0e98a41edd5dd11a19cea9af7d9f7aa28c4d53660d35e0f1"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/texmath-0.13.1.2/texmath-0.13.1.2.tar.gz",
+      "filename": "texmath-0.13.1.2.tar.gz"
+    },
+    {
+      "name": "text",
+      "version": "2.1.3",
+      "unitIds": [
+        "5dd0"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/text-2.1.3/text-2.1.3.tar.gz",
+      "filename": "text-2.1.3.tar.gz"
+    },
+    {
+      "name": "time",
+      "version": "1.15",
+      "unitIds": [
+        "a0fc"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/time-1.15/time-1.15.tar.gz",
+      "filename": "time-1.15.tar.gz"
+    },
+    {
+      "name": "toml-parser",
+      "version": "2.0.2.0",
+      "unitIds": [
+        "2c3271cdf8b07fc97360ad68ed7eacf35467d6d83ee21bd60dc62588888ae190"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/toml-parser-2.0.2.0/toml-parser-2.0.2.0.tar.gz",
+      "filename": "toml-parser-2.0.2.0.tar.gz"
+    },
+    {
+      "name": "transformers",
+      "version": "0.6.1.2",
+      "unitIds": [
+        "2bb6"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/transformers-0.6.1.2/transformers-0.6.1.2.tar.gz",
+      "filename": "transformers-0.6.1.2.tar.gz"
+    },
+    {
+      "name": "typst",
+      "version": "0.10",
+      "unitIds": [
+        "3fe3bca89d338371de7eec35776eaf091611311b39c81f12102226ffa07f30bb"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/typst-0.10/typst-0.10.tar.gz",
+      "filename": "typst-0.10.tar.gz"
+    },
+    {
+      "name": "typst-symbols",
+      "version": "0.2",
+      "unitIds": [
+        "07cd38b1b6a49e79880550a10710158e99cd95f9bab57502ece058bd07d7fa62"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/typst-symbols-0.2/typst-symbols-0.2.tar.gz",
+      "filename": "typst-symbols-0.2.tar.gz"
+    },
+    {
+      "name": "unicode-collation",
+      "version": "0.1.3.6",
+      "unitIds": [
+        "1f8fc7bad93193f1a37bf974a6c25de761758359e8a14f98bf8dcbf334a532d8"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/unicode-collation-0.1.3.6/unicode-collation-0.1.3.6.tar.gz",
+      "filename": "unicode-collation-0.1.3.6.tar.gz"
+    },
+    {
+      "name": "unicode-transforms",
+      "version": "0.4.0.1",
+      "unitIds": [
+        "b1fa3d223ea6864009c707b3b58bad4df955f2c94bd4c224d15af9363faaa3f2"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/unicode-transforms-0.4.0.1/unicode-transforms-0.4.0.1.tar.gz",
+      "filename": "unicode-transforms-0.4.0.1.tar.gz"
+    },
+    {
+      "name": "uniplate",
+      "version": "1.6.13",
+      "unitIds": [
+        "9a5923afd492a396f322e337cb5d433d7764fc26724ebc5e08e5641616fc7e23"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/uniplate-1.6.13/uniplate-1.6.13.tar.gz",
+      "filename": "uniplate-1.6.13.tar.gz"
+    },
+    {
+      "name": "unix",
+      "version": "2.8.8.0",
+      "unitIds": [
+        "b536"
+      ],
+      "kind": "GHC boot-package version evidence; check pinned toolchain for exact patches",
+      "source": "https://hackage-content.haskell.org/package/unix-2.8.8.0/unix-2.8.8.0.tar.gz",
+      "filename": "unix-2.8.8.0.tar.gz"
+    },
+    {
+      "name": "unliftio-core",
+      "version": "0.2.1.0",
+      "unitIds": [
+        "280387400575020cdb3eb4fbdcacfca4e6fe948189dc1ee562ef6f0d764a7916"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/unliftio-core-0.2.1.0/unliftio-core-0.2.1.0.tar.gz",
+      "filename": "unliftio-core-0.2.1.0.tar.gz"
+    },
+    {
+      "name": "unordered-containers",
+      "version": "0.2.21",
+      "unitIds": [
+        "fa21fa71049d53c0967ee08c93e1d47f2e6a102d27e2bca81ef63782ead83ae0"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21/unordered-containers-0.2.21.tar.gz",
+      "filename": "unordered-containers-0.2.21.tar.gz"
+    },
+    {
+      "name": "vector",
+      "version": "0.13.2.0",
+      "unitIds": [
+        "dca3d543511e5a0102a352c54bec2aa4a77208776237de96675e0d4729dd3322"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/vector-0.13.2.0/vector-0.13.2.0.tar.gz",
+      "filename": "vector-0.13.2.0.tar.gz"
+    },
+    {
+      "name": "vector-stream",
+      "version": "0.1.0.1",
+      "unitIds": [
+        "9dc946fd43a28a04ec835b528fa0d8c2845a5b8f88844036593805bb5d582bc5"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/vector-stream-0.1.0.1/vector-stream-0.1.0.1.tar.gz",
+      "filename": "vector-stream-0.1.0.1.tar.gz"
+    },
+    {
+      "name": "xml",
+      "version": "1.3.14",
+      "unitIds": [
+        "12bd857f964333a9992c9f3431e387172115b729daa60af54e8e84152a380407"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/xml-1.3.14/xml-1.3.14.tar.gz",
+      "filename": "xml-1.3.14.tar.gz"
+    },
+    {
+      "name": "xml-conduit",
+      "version": "1.10.1.0",
+      "unitIds": [
+        "01cce81b5f328050de1de31bc5ad7d8fb3cc96ef26bcb052bc4a72499dc2aa0c"
+      ],
+      "kind": "cabal.project pinned Git source + upstream wasm patches",
+      "repo": "snoyberg/xml",
+      "ref": "refs/tags/xml-conduit/1.10.1.0",
+      "subdir": "xml-conduit",
+      "source": "https://codeload.github.com/snoyberg/xml/tar.gz/refs/tags/xml-conduit/1.10.1.0",
+      "filename": "xml-conduit-1.10.1.0-pinned-git.tar.gz"
+    },
+    {
+      "name": "xml-types",
+      "version": "0.3.8",
+      "unitIds": [
+        "d62bf45ff619766c39ae6cc3a7df0a57b80c78f984ab3768d263fd36a603d379"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/xml-types-0.3.8/xml-types-0.3.8.tar.gz",
+      "filename": "xml-types-0.3.8.tar.gz"
+    },
+    {
+      "name": "yaml",
+      "version": "0.11.11.2",
+      "unitIds": [
+        "a8af5b15cd714946d2f915cdcfedd8277b49bb5a765874defa167bfeb8eda688"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/yaml-0.11.11.2/yaml-0.11.11.2.tar.gz",
+      "filename": "yaml-0.11.11.2.tar.gz"
+    },
+    {
+      "name": "zip-archive",
+      "version": "0.4.3.2",
+      "unitIds": [
+        "05ad1d41209f13740222d42a4ab56df3a13a50433537be5ba5834d48c4c8abd1"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/zip-archive-0.4.3.2/zip-archive-0.4.3.2.tar.gz",
+      "filename": "zip-archive-0.4.3.2.tar.gz"
+    },
+    {
+      "name": "zlib",
+      "version": "0.7.1.1",
+      "unitIds": [
+        "ab2aef13b21d77526167e462fee6747c94e922cec5e4af8144d2ca04b8af3eef"
+      ],
+      "kind": "Hackage package version evidence",
+      "source": "https://hackage-content.haskell.org/package/zlib-0.7.1.1/zlib-0.7.1.1.tar.gz",
+      "filename": "zlib-0.7.1.1.tar.gz"
+    }
+  ],
+  "downloads": [
+    {
+      "name": "aeson",
+      "version": "2.2.5.0",
+      "filename": "aeson-2.2.5.0.tar.gz",
+      "status": "downloaded",
+      "length": 341251,
+      "sha256": "e22f9883adce9e02d77de6a1bba36f2f98d322c8a9fa3bc51596d31493d00ac5",
+      "archiveRoot": "aeson-2.2.5.0/"
+    },
+    {
+      "name": "aeson-pretty",
+      "version": "0.8.10",
+      "filename": "aeson-pretty-0.8.10.tar.gz",
+      "status": "downloaded",
+      "length": 5894,
+      "sha256": "2a21f2cd78adcb149ceba770239ed664519552911e7680172b18ff695cfa7ae5",
+      "archiveRoot": "aeson-pretty-0.8.10/"
+    },
+    {
+      "name": "ansi-terminal-types",
+      "version": "1.1.3",
+      "filename": "ansi-terminal-types-1.1.3.tar.gz",
+      "status": "downloaded",
+      "length": 8791,
+      "sha256": "9fc9ce2157f1889bd99a4d22c9f1c64589590be0f797c3efe71c8fa17a11a689",
+      "archiveRoot": "ansi-terminal-types-1.1.3/src/"
+    },
+    {
+      "name": "array",
+      "version": "0.5.8.0",
+      "filename": "array-0.5.8.0.tar.gz",
+      "status": "downloaded",
+      "length": 22990,
+      "sha256": "3a022dd6ac608d678f404db0b44fc9849c67dea19702eb3b82f358744f65e66b",
+      "archiveRoot": "array-0.5.8.0/"
+    },
+    {
+      "name": "asciidoc",
+      "version": "0.1.0.3",
+      "filename": "asciidoc-0.1.0.3.tar.gz",
+      "status": "downloaded",
+      "length": 52781,
+      "sha256": "4995d3c84f6331a1eae67c137a0dda963f5873d6394efb341bfb76b56ac5a818",
+      "archiveRoot": "asciidoc-0.1.0.3/"
+    },
+    {
+      "name": "attoparsec",
+      "version": "0.14.4",
+      "filename": "attoparsec-0.14.4.tar.gz",
+      "status": "downloaded",
+      "length": 160701,
+      "sha256": "3f337fe58624565de12426f607c23e60c7b09c86b4e3adfc827ca188c9979e6c",
+      "archiveRoot": "attoparsec-0.14.4/"
+    },
+    {
+      "name": "base",
+      "version": "4.22.0.0",
+      "filename": "base-4.22.0.0.tar.gz",
+      "status": "downloaded",
+      "length": 221735,
+      "sha256": "4f3ac5ee584ef852fd5214aaeaaf7dc5997d80eb91fc13e567d184f104ed8564",
+      "archiveRoot": "base-4.22.0.0/"
+    },
+    {
+      "name": "base64-bytestring",
+      "version": "1.2.1.0",
+      "filename": "base64-bytestring-1.2.1.0.tar.gz",
+      "status": "downloaded",
+      "length": 13743,
+      "sha256": "fbf8ed30edde271eb605352021431d8f1b055f95a56af31fe2eacf6bdfdc49c9",
+      "archiveRoot": "base64-bytestring-1.2.1.0/"
+    },
+    {
+      "name": "binary",
+      "version": "0.8.9.3",
+      "filename": "binary-0.8.9.3.tar.gz",
+      "status": "downloaded",
+      "length": 57510,
+      "sha256": "977bc800fb22c85b2c257ef48c9a7236581e859dc76c7e6b7743f6ad55647bef",
+      "archiveRoot": "binary-0.8.9.3/"
+    },
+    {
+      "name": "blaze-markup",
+      "version": "0.8.3.0",
+      "filename": "blaze-markup-0.8.3.0.tar.gz",
+      "status": "downloaded",
+      "length": 14647,
+      "sha256": "8606ac8b4a1f7f8f1bbc0770b2752e9b6f88ccc9fbdcbb33aa20577d0e5930e8",
+      "archiveRoot": "blaze-markup-0.8.3.0/"
+    },
+    {
+      "name": "bytestring",
+      "version": "0.12.2.0",
+      "filename": "bytestring-0.12.2.0.tar.gz",
+      "status": "downloaded",
+      "length": 255442,
+      "sha256": "2eda1a7383fc2dba0b2d969fa00320fbf4d418a2e1b20ccbe0a423795d80fba3",
+      "archiveRoot": "bytestring-0.12.2.0/"
+    },
+    {
+      "name": "case-insensitive",
+      "version": "1.2.1.0",
+      "filename": "case-insensitive-1.2.1.0.tar.gz",
+      "status": "downloaded",
+      "length": 53609,
+      "sha256": "296dc17e0c5f3dfb3d82ced83e4c9c44c338ecde749b278b6eae512f1d04e406",
+      "archiveRoot": "case-insensitive-1.2.1.0/"
+    },
+    {
+      "name": "citeproc",
+      "version": "0.13.0.1",
+      "filename": "citeproc-0.13.0.1.tar.gz",
+      "status": "downloaded",
+      "length": 615113,
+      "sha256": "662d2fda9380b5a158211aa0c7aa55a9f516b9d2ad7adc93ce2c7042d43b4df6",
+      "archiveRoot": "citeproc-0.13.0.1/"
+    },
+    {
+      "name": "colour",
+      "version": "2.3.7",
+      "filename": "colour-2.3.7.tar.gz",
+      "status": "downloaded",
+      "length": 22506,
+      "sha256": "1f3b1055675abe4e3362800cc9bf7ab9b92dfdf21a1f6c82b252611270be9680",
+      "archiveRoot": "colour-2.3.7/"
+    },
+    {
+      "name": "commonmark",
+      "version": "0.3",
+      "filename": "commonmark-0.3.tar.gz",
+      "status": "downloaded",
+      "length": 105711,
+      "sha256": "cbc892149a1daa4b8dd8a75b624872361b289a27047b12a49e7f568b7a40eeeb",
+      "archiveRoot": "commonmark-0.3/"
+    },
+    {
+      "name": "commonmark-extensions",
+      "version": "0.2.7",
+      "filename": "commonmark-extensions-0.2.7.tar.gz",
+      "status": "downloaded",
+      "length": 46527,
+      "sha256": "1521c2913319bc855f472b832c09c557fec6ae753fd7caf7f3a8b0e98fe26f51",
+      "archiveRoot": "commonmark-extensions-0.2.7/"
+    },
+    {
+      "name": "commonmark-pandoc",
+      "version": "0.3",
+      "filename": "commonmark-pandoc-0.3.tar.gz",
+      "status": "downloaded",
+      "length": 5499,
+      "sha256": "bc09c363ab9e33e51f410bd7d28a05b14e0b9f906048df648984ba298d82dd75",
+      "archiveRoot": "commonmark-pandoc-0.3/"
+    },
+    {
+      "name": "conduit",
+      "version": "1.3.6.1",
+      "filename": "conduit-1.3.6.1.tar.gz",
+      "status": "downloaded",
+      "length": 89114,
+      "sha256": "69902af03ea7e4cb982fa83da42afe36973b62d0a52ea140ae5362e52854ba3f",
+      "archiveRoot": "conduit-1.3.6.1/benchmarks/"
+    },
+    {
+      "name": "conduit-extra",
+      "version": "1.3.8",
+      "filename": "conduit-extra-1.3.8-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 187575,
+      "sha256": "91e20c64bcc364f701a08635837c46d1e7c3efbb45cc56101ed1c0d1fddb9923",
+      "archiveRoot": "conduit-6b98f070fea09a3bf0a5d0897a2e27e3aa91c8fe/"
+    },
+    {
+      "name": "containers",
+      "version": "0.8",
+      "filename": "containers-0.8.tar.gz",
+      "status": "downloaded",
+      "length": 222196,
+      "sha256": "b1c1127ff57b6f844d0b30cea54a62c01ca146a49ed4953485be1af389a94bd8",
+      "archiveRoot": "containers-0.8/"
+    },
+    {
+      "name": "crypton",
+      "version": "1.1.4",
+      "filename": "crypton-1.1.4.tar.gz",
+      "status": "downloaded",
+      "length": 654390,
+      "sha256": "71029498ab3f83992532861d7e0b45672f5b02ea6e6c3d34b1afcd37e3e0ae67",
+      "archiveRoot": "crypton-1.1.4/"
+    },
+    {
+      "name": "directory",
+      "version": "1.3.10.0",
+      "filename": "directory-1.3.10.0.tar.gz",
+      "status": "downloaded",
+      "length": 98571,
+      "sha256": "80e74f1f9cd8f88f70e230b2b40e965057cca1b66fbe151011c442d0ba73e5f7",
+      "archiveRoot": "directory-1.3.10.0/"
+    },
+    {
+      "name": "djot",
+      "version": "0.1.4",
+      "filename": "djot-0.1.4.tar.gz",
+      "status": "downloaded",
+      "length": 125585,
+      "sha256": "106d138b4fc788ec31b8006fa2451c6f27611f08055dbf96d4d64861329a140f",
+      "archiveRoot": "djot-0.1.4/"
+    },
+    {
+      "name": "dlist",
+      "version": "1.0",
+      "filename": "dlist-1.0.tar.gz",
+      "status": "downloaded",
+      "length": 18667,
+      "sha256": "173d637328bb173fcc365f30d29ff4a94292a1e0e5558aeb3dfc11de81510115",
+      "archiveRoot": "dlist-1.0/"
+    },
+    {
+      "name": "doclayout",
+      "version": "0.5.0.3",
+      "filename": "doclayout-0.5.0.3.tar.gz",
+      "status": "downloaded",
+      "length": 44912,
+      "sha256": "52dfe6278173e4464f4ae6fbafdf18576336a8d8f2b5a51aac95d318537d48e9",
+      "archiveRoot": "doclayout-0.5.0.3/"
+    },
+    {
+      "name": "doctemplates",
+      "version": "0.11.0.1",
+      "filename": "doctemplates-0.11.0.1.tar.gz",
+      "status": "downloaded",
+      "length": 27234,
+      "sha256": "1150451861aa0592122eb43c21166e6620f1b9c3e6a5c88222f08940db6955fb",
+      "archiveRoot": "doctemplates-0.11.0.1/"
+    },
+    {
+      "name": "emojis",
+      "version": "0.1.4.1",
+      "filename": "emojis-0.1.4.1.tar.gz",
+      "status": "downloaded",
+      "length": 52794,
+      "sha256": "8000d6197b1d43b9b3cd0711c34f120420f358d0425167d2fb7e616d65470ae5",
+      "archiveRoot": "emojis-0.1.4.1/"
+    },
+    {
+      "name": "exceptions",
+      "version": "0.10.11",
+      "filename": "exceptions-0.10.11.tar.gz",
+      "status": "downloaded",
+      "length": 17950,
+      "sha256": "51a52f16fdf5dce652755df73af3504a03dfdadbf1a42f0dbc444b3ffcf76fec",
+      "archiveRoot": "exceptions-0.10.11/"
+    },
+    {
+      "name": "file-io",
+      "version": "0.1.5",
+      "filename": "file-io-0.1.5.tar.gz",
+      "status": "downloaded",
+      "length": 11890,
+      "sha256": "310a19e4c792de4d30c912bc71ff3becb40818d7c796b9999bcd0979dab87d5b",
+      "archiveRoot": "file-io-0.1.5/"
+    },
+    {
+      "name": "filepath",
+      "version": "1.5.4.0",
+      "filename": "filepath-1.5.4.0.tar.gz",
+      "status": "downloaded",
+      "length": 77260,
+      "sha256": "54aa86c432f593273d7b9f607c5b5e0a1628c2674c6f4e3b5a54eb0c83db5caf",
+      "archiveRoot": "filepath-1.5.4.0/"
+    },
+    {
+      "name": "Glob",
+      "version": "0.10.2",
+      "filename": "Glob-0.10.2.tar.gz",
+      "status": "downloaded",
+      "length": 30226,
+      "sha256": "6af672ac8427d35cbd42d64142dc288feab266f0be92dae3c696e8860d8173c0",
+      "archiveRoot": "Glob-0.10.2/"
+    },
+    {
+      "name": "gridtables",
+      "version": "0.1.1.0",
+      "filename": "gridtables-0.1.1.0.tar.gz",
+      "status": "downloaded",
+      "length": 12533,
+      "sha256": "e8a16adf5729e2a3ec8428cd432e29c3851462eb32d4287aa86625be26b54c64",
+      "archiveRoot": "gridtables-0.1.1.0/"
+    },
+    {
+      "name": "haddock-library",
+      "version": "1.11.0",
+      "filename": "haddock-library-1.11.0.tar.gz",
+      "status": "downloaded",
+      "length": 32833,
+      "sha256": "7c075ec9a378b0a2d9d605e72135201e6c7ff316564f2c974113582f43bea20a",
+      "archiveRoot": "haddock-library-1.11.0/"
+    },
+    {
+      "name": "haskell-lexer",
+      "version": "1.2.1",
+      "filename": "haskell-lexer-1.2.1.tar.gz",
+      "status": "downloaded",
+      "length": 14602,
+      "sha256": "9d76e1528106b1b32e6e465264e39381ca4b450b72a4b5331e7e5127640a1a41",
+      "archiveRoot": "haskell-lexer-1.2.1/"
+    },
+    {
+      "name": "hslua-core",
+      "version": "2.3.2.1",
+      "filename": "hslua-core-2.3.2.1.tar.gz",
+      "status": "downloaded",
+      "length": 39659,
+      "sha256": "681672f798cd0211c901a038742cb300927b8631f1352c2d3d496c1ee9fd4eab",
+      "archiveRoot": "hslua-core-2.3.2.1/"
+    },
+    {
+      "name": "hslua-marshalling",
+      "version": "2.3.2",
+      "filename": "hslua-marshalling-2.3.2.tar.gz",
+      "status": "downloaded",
+      "length": 17314,
+      "sha256": "1507f5514ac875235c2830796f8c9767d7b27e6e99bf54908a64a038140833ca",
+      "archiveRoot": "hslua-marshalling-2.3.2/"
+    },
+    {
+      "name": "hslua-module-system",
+      "version": "1.3.0",
+      "filename": "hslua-module-system-1.3.0.tar.gz",
+      "status": "downloaded",
+      "length": 15576,
+      "sha256": "ee96e5210c256e8e569b2efb1a2a12f802168ccb86a138cb08a6ac0ee9a48fbb",
+      "archiveRoot": "hslua-module-system-1.3.0/"
+    },
+    {
+      "name": "hslua-objectorientation",
+      "version": "2.5.0",
+      "filename": "hslua-objectorientation-2.5.0.tar.gz",
+      "status": "downloaded",
+      "length": 18183,
+      "sha256": "032fa1fe2f48e33162f6fa436e7c2b1695919864a900b0a75d6589bb7d6442e6",
+      "archiveRoot": "hslua-objectorientation-2.5.0/"
+    },
+    {
+      "name": "hslua-packaging",
+      "version": "2.4.1",
+      "filename": "hslua-packaging-2.4.1.tar.gz",
+      "status": "downloaded",
+      "length": 17839,
+      "sha256": "94769f403866d6c5e062ea9b4b87f5d7612c63252d28b6d42704df0f8e75e6cd",
+      "archiveRoot": "hslua-packaging-2.4.1/"
+    },
+    {
+      "name": "hslua-typing",
+      "version": "0.2.0",
+      "filename": "hslua-typing-0.2.0.tar.gz",
+      "status": "downloaded",
+      "length": 6181,
+      "sha256": "04cefaa91144e5d709b5647d728b125b52f1a8ff39aee44183cc28769bdb5b73",
+      "archiveRoot": "hslua-typing-0.2.0/"
+    },
+    {
+      "name": "integer-conversion",
+      "version": "0.1.1",
+      "filename": "integer-conversion-0.1.1.tar.gz",
+      "status": "downloaded",
+      "length": 6179,
+      "sha256": "c18164a048073310f6353ebc64c9037b52a4b8299963ce05e027bcf60e22155a",
+      "archiveRoot": "integer-conversion-0.1.1/"
+    },
+    {
+      "name": "ipynb",
+      "version": "0.2",
+      "filename": "ipynb-0.2.tar.gz",
+      "status": "downloaded",
+      "length": 632962,
+      "sha256": "9a743d74e95ccccfadca4a734f44c7b3e2a5b838da3f9044231590d7355191c7",
+      "archiveRoot": "ipynb-0.2/src/"
+    },
+    {
+      "name": "jira-wiki-markup",
+      "version": "1.5.1",
+      "filename": "jira-wiki-markup-1.5.1.tar.gz",
+      "status": "downloaded",
+      "length": 25459,
+      "sha256": "9ca23d369c3ccf1b3ffb209dda8e6288a5f5901fb8235113825fa48d3ae8e520",
+      "archiveRoot": "jira-wiki-markup-1.5.1/"
+    },
+    {
+      "name": "JuicyPixels",
+      "version": "3.3.9",
+      "filename": "JuicyPixels-3.3.9.tar.gz",
+      "status": "downloaded",
+      "length": 137971,
+      "sha256": "3e44ac5d3e684b65e9efaf60ca9a907a86edc879dfcf63f86eebc721e542864d",
+      "archiveRoot": "JuicyPixels-3.3.9/docimages/"
+    },
+    {
+      "name": "libyaml",
+      "version": "0.1.4",
+      "filename": "libyaml-0.1.4.tar.gz",
+      "status": "downloaded",
+      "length": 9592,
+      "sha256": "d6297ec9b1ebb4e4b580a4357d840d08a6f53e13a10c0c53ee74b973bba6fa13",
+      "archiveRoot": "libyaml-0.1.4/c/"
+    },
+    {
+      "name": "lua",
+      "version": "2.3.4",
+      "filename": "lua-2.3.4-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 608818,
+      "sha256": "ffa764975b0ce324dcc9fdf0a9293db3b250094e6fd2a9112b0ca79179373542",
+      "archiveRoot": "hslua-lua-2.3.4/"
+    },
+    {
+      "name": "mtl",
+      "version": "2.3.1",
+      "filename": "mtl-2.3.1.tar.gz",
+      "status": "downloaded",
+      "length": 26192,
+      "sha256": "2178f1cb60fe2a4cb780827a2bfbab01b56eed92f7f502dc728fecd9f56cdca7",
+      "archiveRoot": "mtl-2.3.1/"
+    },
+    {
+      "name": "network-uri",
+      "version": "2.6.4.2",
+      "filename": "network-uri-2.6.4.2.tar.gz",
+      "status": "downloaded",
+      "length": 31309,
+      "sha256": "9c188973126e893250b881f20e8811dca06c223c23402b06f7a1f2e995797228",
+      "archiveRoot": "network-uri-2.6.4.2/"
+    },
+    {
+      "name": "ordered-containers",
+      "version": "0.2.4",
+      "filename": "ordered-containers-0.2.4.tar.gz",
+      "status": "downloaded",
+      "length": 7877,
+      "sha256": "3da1673e24e12902c2879ee08b73e6978f6bfa70693b13995ebf48bfb7aee546",
+      "archiveRoot": "ordered-containers-0.2.4/"
+    },
+    {
+      "name": "os-string",
+      "version": "2.0.8",
+      "filename": "os-string-2.0.8.tar.gz",
+      "status": "downloaded",
+      "length": 44896,
+      "sha256": "02794279dd30282e7b0d45a860dda50ee26a92b1461f5da4545f62dab4172686",
+      "archiveRoot": "os-string-2.0.8/"
+    },
+    {
+      "name": "pandoc-lua-marshal",
+      "version": "0.3.2.1",
+      "filename": "pandoc-lua-marshal-0.3.2.1.tar.gz",
+      "status": "downloaded",
+      "length": 43985,
+      "sha256": "2a5cf02d2be53a070d78c846c12c1578b9a9e7d2ce76b29d95b748ecd99bea11",
+      "archiveRoot": "pandoc-lua-marshal-0.3.2.1/"
+    },
+    {
+      "name": "pandoc-types",
+      "version": "1.23.1.2",
+      "filename": "pandoc-types-1.23.1.2.tar.gz",
+      "status": "downloaded",
+      "length": 36524,
+      "sha256": "81ddadbca8c524dce6cc5d94422598e2ccd72e12a67d8bf242fdcc4ab901519b",
+      "archiveRoot": "pandoc-types-1.23.1.2/"
+    },
+    {
+      "name": "parsec",
+      "version": "3.1.18.0",
+      "filename": "parsec-3.1.18.0.tar.gz",
+      "status": "downloaded",
+      "length": 37601,
+      "sha256": "402f9f133a71462678f9c257934f504f55e441d70c54a73ee70582182450d0af",
+      "archiveRoot": "parsec-3.1.18.0/"
+    },
+    {
+      "name": "pretty",
+      "version": "1.1.3.6",
+      "filename": "pretty-1.1.3.6.tar.gz",
+      "status": "downloaded",
+      "length": 35483,
+      "sha256": "eb12cc23cbaf7d3f3e2a5e804e2e0ddb2a2d98d3ad456617d1b87fd3951d66e8",
+      "archiveRoot": "pretty-1.1.3.6/"
+    },
+    {
+      "name": "pretty-show",
+      "version": "1.10",
+      "filename": "pretty-show-1.10.tar.gz",
+      "status": "downloaded",
+      "length": 42233,
+      "sha256": "307f9086e0b063d439dc4f513e36a145e8a57f23de448aefae2a6c00f6da6fd2",
+      "archiveRoot": "pretty-show-1.10/"
+    },
+    {
+      "name": "prettyprinter",
+      "version": "1.7.2",
+      "filename": "prettyprinter-1.7.2.tar.gz",
+      "status": "downloaded",
+      "length": 57434,
+      "sha256": "f04eb6fd865512ad8672da1e8bfcea1c384509fc2f662c41b7ac39d7898706ee",
+      "archiveRoot": "prettyprinter-1.7.2/"
+    },
+    {
+      "name": "primitive",
+      "version": "0.9.1.0",
+      "filename": "primitive-0.9.1.0.tar.gz",
+      "status": "downloaded",
+      "length": 61724,
+      "sha256": "44b4de41813c7bc5db8a57f87c3612a069b65086946268ba165097252ebd3d76",
+      "archiveRoot": "primitive-0.9.1.0/"
+    },
+    {
+      "name": "process",
+      "version": "1.6.26.1",
+      "filename": "process-1.6.26.1.tar.gz",
+      "status": "downloaded",
+      "length": 101414,
+      "sha256": "b431d2ba77607986fa84b42ff3021505b8637b8d638ff664be3292dd44aba8f0",
+      "archiveRoot": "process-1.6.26.1/"
+    },
+    {
+      "name": "ram",
+      "version": "0.21.1",
+      "filename": "ram-0.21.1-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 46946,
+      "sha256": "3451b5b716ff723dc37ecd60b7d68254250ead12ae15b1a702a0e061f68d7e04",
+      "archiveRoot": "ram-6e49475ae7b4b3545923407388690234d838dc45/"
+    },
+    {
+      "name": "regex-base",
+      "version": "0.94.0.3",
+      "filename": "regex-base-0.94.0.3.tar.gz",
+      "status": "downloaded",
+      "length": 10550,
+      "sha256": "e8ca2dee598c790dd1c1c4359bdd1e495d9b881f5aa1f539c22f0dd5563747bf",
+      "archiveRoot": "regex-base-0.94.0.3/"
+    },
+    {
+      "name": "regex-tdfa",
+      "version": "1.3.2.5",
+      "filename": "regex-tdfa-1.3.2.5.tar.gz",
+      "status": "downloaded",
+      "length": 83371,
+      "sha256": "2e3dfb449a548484f7d3b4e2a1b1040b39be26c4f3182a47004dc5eddf028a78",
+      "archiveRoot": "regex-tdfa-1.3.2.5/"
+    },
+    {
+      "name": "resourcet",
+      "version": "1.3.0",
+      "filename": "resourcet-1.3.0.tar.gz",
+      "status": "downloaded",
+      "length": 17620,
+      "sha256": "ec601785ee42a201f32adb205b8685c983f18757b1bd33d2e806d571e0f9996b",
+      "archiveRoot": "resourcet-1.3.0/Control/"
+    },
+    {
+      "name": "safe",
+      "version": "0.3.21",
+      "filename": "safe-0.3.21.tar.gz",
+      "status": "downloaded",
+      "length": 11778,
+      "sha256": "2c81fea42bbe79ec488774043c1ec54f30efba059df9a4f3681ce83d85007f01",
+      "archiveRoot": "safe-0.3.21/"
+    },
+    {
+      "name": "scientific",
+      "version": "0.3.8.1",
+      "filename": "scientific-0.3.8.1.tar.gz",
+      "status": "downloaded",
+      "length": 24338,
+      "sha256": "ad3781be149dfc7936e62eb9c3ad78ded0e9985b4dae16d2f62d9ba957ccdcfe",
+      "archiveRoot": "scientific-0.3.8.1/"
+    },
+    {
+      "name": "skylighting-core",
+      "version": "0.14.7",
+      "filename": "skylighting-core-0.14.7.tar.gz",
+      "status": "downloaded",
+      "length": 933542,
+      "sha256": "e04fbc7b4243b5cb69819ae10f26bd375f94d8986a939cd4e6f6ca555dab7dbd",
+      "archiveRoot": "skylighting-core-0.14.7/"
+    },
+    {
+      "name": "skylighting-format-blaze-html",
+      "version": "0.1.2",
+      "filename": "skylighting-format-blaze-html-0.1.2.tar.gz",
+      "status": "downloaded",
+      "length": 5139,
+      "sha256": "b11ec0e6acfd039cb3939c6636806a89cc4101fc2cc2c7a7e02c89a8db954c8e",
+      "archiveRoot": "skylighting-format-blaze-html-0.1.2/"
+    },
+    {
+      "name": "skylighting-format-context",
+      "version": "0.1.0.2",
+      "filename": "skylighting-format-context-0.1.0.2.tar.gz",
+      "status": "downloaded",
+      "length": 3249,
+      "sha256": "004213e13d89b692ea0912d7ffa6ee98c93146d1a7962a849ad7860697bc88bd",
+      "archiveRoot": "skylighting-format-context-0.1.0.2/"
+    },
+    {
+      "name": "split",
+      "version": "0.2.5",
+      "filename": "split-0.2.5.tar.gz",
+      "status": "downloaded",
+      "length": 16008,
+      "sha256": "52da404e8397c1ab238354c8d4fd9a7e9c5cac8849cc2ce2e45facc85e74a913",
+      "archiveRoot": "split-0.2.5/"
+    },
+    {
+      "name": "splitmix",
+      "version": "0.1.3.2",
+      "filename": "splitmix-0.1.3.2-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 34698,
+      "sha256": "042616ea296815c0fdc694398c8af671eeb454b71c8d64a9e49b227e30c293ec",
+      "archiveRoot": "splitmix-0.1.3.2/"
+    },
+    {
+      "name": "streaming-commons",
+      "version": "0.2.3.1",
+      "filename": "streaming-commons-0.2.3.1-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 39072,
+      "sha256": "fdaca49ce0f54075cde2740851e893cb2a070309a79fda2184bac477c907ab77",
+      "archiveRoot": "streaming-commons-0.2.3.1/"
+    },
+    {
+      "name": "tagsoup",
+      "version": "0.14.8",
+      "filename": "tagsoup-0.14.8.tar.gz",
+      "status": "downloaded",
+      "length": 43894,
+      "sha256": "ba7e5500d853d29f0675b90655b7fdd032a4a7eee82a56e7ee3ef9949fe93ad5",
+      "archiveRoot": "tagsoup-0.14.8/"
+    },
+    {
+      "name": "temporary",
+      "version": "1.3",
+      "filename": "temporary-1.3.tar.gz",
+      "status": "downloaded",
+      "length": 5686,
+      "sha256": "8c442993694b5ffca823ce864af95bd2841fb5264ee511c61cf48cc71d879890",
+      "archiveRoot": "temporary-1.3/System/"
+    },
+    {
+      "name": "texmath",
+      "version": "0.13.1.2",
+      "filename": "texmath-0.13.1.2.tar.gz",
+      "status": "downloaded",
+      "length": 1493077,
+      "sha256": "25660b359021462acb5024c96d45c7e83a50ea1ae1f2a06e89c1941851fe4a10",
+      "archiveRoot": "texmath-0.13.1.2/"
+    },
+    {
+      "name": "text",
+      "version": "2.1.3",
+      "filename": "text-2.1.3.tar.gz",
+      "status": "downloaded",
+      "length": 453086,
+      "sha256": "b1bb1ee43e9dac6417a7d4897316ffc13a7c77ddd737600a3155c3c3d9cef89d",
+      "archiveRoot": "text-2.1.3/"
+    },
+    {
+      "name": "time",
+      "version": "1.15",
+      "filename": "time-1.15.tar.gz",
+      "status": "downloaded",
+      "length": 133724,
+      "sha256": "4fa2138f5c9af96528bedb0e5ba659fe6a0f30331a3a53ce224f5f62c9736218",
+      "archiveRoot": "time-1.15/"
+    },
+    {
+      "name": "toml-parser",
+      "version": "2.0.2.0",
+      "filename": "toml-parser-2.0.2.0.tar.gz",
+      "status": "downloaded",
+      "length": 48583,
+      "sha256": "9e8b5ee5eea9bea2441732347839a8e32e98789055a621f55a72c2df7a8de1a8",
+      "archiveRoot": "toml-parser-2.0.2.0/"
+    },
+    {
+      "name": "transformers",
+      "version": "0.6.1.2",
+      "filename": "transformers-0.6.1.2.tar.gz",
+      "status": "downloaded",
+      "length": 43834,
+      "sha256": "3fd85cfb18c40ee59c4a1ecdca12ea25978707da146f3770892ffcd9487e61b5",
+      "archiveRoot": "transformers-0.6.1.2/"
+    },
+    {
+      "name": "typst",
+      "version": "0.10",
+      "filename": "typst-0.10.tar.gz",
+      "status": "downloaded",
+      "length": 6418668,
+      "sha256": "f369b03c0b796e9e41a4c2de93e853c37d4d10f04d28ac132c0e6d70631b7261",
+      "archiveRoot": "typst-0.10/"
+    },
+    {
+      "name": "typst-symbols",
+      "version": "0.2",
+      "filename": "typst-symbols-0.2.tar.gz",
+      "status": "downloaded",
+      "length": 27300,
+      "sha256": "923ca33ad3ec6209abdcfb14e08faea80da74961b5ced582939b02b9a191d2b8",
+      "archiveRoot": "typst-symbols-0.2/"
+    },
+    {
+      "name": "unicode-collation",
+      "version": "0.1.3.6",
+      "filename": "unicode-collation-0.1.3.6.tar.gz",
+      "status": "downloaded",
+      "length": 2056131,
+      "sha256": "d64163d64cdf8c872d7ec02b49bc0d0192c70875b8c002765c5142cc880d3a30",
+      "archiveRoot": "unicode-collation-0.1.3.6/"
+    },
+    {
+      "name": "unicode-transforms",
+      "version": "0.4.0.1",
+      "filename": "unicode-transforms-0.4.0.1.tar.gz",
+      "status": "downloaded",
+      "length": 648836,
+      "sha256": "3278e1e1d648da4bcd7368658ae091a89080e88a2f44db9df5136711e99649fc",
+      "archiveRoot": "unicode-transforms-0.4.0.1/"
+    },
+    {
+      "name": "uniplate",
+      "version": "1.6.13",
+      "filename": "uniplate-1.6.13.tar.gz",
+      "status": "downloaded",
+      "length": 29787,
+      "sha256": "e777c94628445556a71f135a42cf72d2cfbaccba5849cc42fbfec8b2182e3ad2",
+      "archiveRoot": "uniplate-1.6.13/"
+    },
+    {
+      "name": "unix",
+      "version": "2.8.8.0",
+      "filename": "unix-2.8.8.0.tar.gz",
+      "status": "downloaded",
+      "length": 186813,
+      "sha256": "a128dea3bfeb731a562f22d376fa606e902154d95321363f7ec1ea6b787a5a3e",
+      "archiveRoot": "unix-2.8.8.0/"
+    },
+    {
+      "name": "unliftio-core",
+      "version": "0.2.1.0",
+      "filename": "unliftio-core-0.2.1.0.tar.gz",
+      "status": "downloaded",
+      "length": 3865,
+      "sha256": "99384cba8d56d9d61b85e38a313a93ebcdb78be6566367f0930ef580597fe3e3",
+      "archiveRoot": "unliftio-core-0.2.1.0/src/"
+    },
+    {
+      "name": "unordered-containers",
+      "version": "0.2.21",
+      "filename": "unordered-containers-0.2.21.tar.gz",
+      "status": "downloaded",
+      "length": 68227,
+      "sha256": "3b2ad1522b546e61960153257d1e5d239eeec5e83da847d5cb4d896a5bb7f9c0",
+      "archiveRoot": "unordered-containers-0.2.21/"
+    },
+    {
+      "name": "vector",
+      "version": "0.13.2.0",
+      "filename": "vector-0.13.2.0.tar.gz",
+      "status": "downloaded",
+      "length": 185739,
+      "sha256": "28f203c786cbf8ac6dc3fea3378ec36f34173d505fb4a1dd60fc8418ad91c423",
+      "archiveRoot": "vector-0.13.2.0/"
+    },
+    {
+      "name": "vector-stream",
+      "version": "0.1.0.1",
+      "filename": "vector-stream-0.1.0.1.tar.gz",
+      "status": "downloaded",
+      "length": 12577,
+      "sha256": "d0f507334bdea5431a2f07f525a97f29e76522c32210f5de6d5a2b4f1d42bf7c",
+      "archiveRoot": "vector-stream-0.1.0.1/"
+    },
+    {
+      "name": "xml",
+      "version": "1.3.14",
+      "filename": "xml-1.3.14.tar.gz",
+      "status": "downloaded",
+      "length": 12048,
+      "sha256": "32d1a1a9f21a59176d84697f96ae3a13a0198420e3e4f1c48abbab7d2425013d",
+      "archiveRoot": "xml-1.3.14/"
+    },
+    {
+      "name": "xml-conduit",
+      "version": "1.10.1.0",
+      "filename": "xml-conduit-1.10.1.0-pinned-git.tar.gz",
+      "status": "downloaded",
+      "length": 66499,
+      "sha256": "b665c5ef4974cacc675713476e7c751ff42eb2219c0c8fe0651333912e9a62f8",
+      "archiveRoot": "xml-xml-conduit-1.10.1.0/"
+    },
+    {
+      "name": "xml-types",
+      "version": "0.3.8",
+      "filename": "xml-types-0.3.8.tar.gz",
+      "status": "downloaded",
+      "length": 4054,
+      "sha256": "dad5e4ce602b7d1f4be37c0cfd99a261a4573746bfd80d917dc955b72da84c80",
+      "archiveRoot": "xml-types-0.3.8/"
+    },
+    {
+      "name": "yaml",
+      "version": "0.11.11.2",
+      "filename": "yaml-0.11.11.2.tar.gz",
+      "status": "downloaded",
+      "length": 31926,
+      "sha256": "ee74923ee5b0fef74413c58aaa20ea59baf5d29d256a62fb47cc279570d9dc2f",
+      "archiveRoot": "yaml-0.11.11.2/examples/"
+    },
+    {
+      "name": "zip-archive",
+      "version": "0.4.3.2",
+      "filename": "zip-archive-0.4.3.2.tar.gz",
+      "status": "downloaded",
+      "length": 22806,
+      "sha256": "61dae6b47f1d5411f2a7567fa21dc3c5b587d671981601777149e1f18925cb5c",
+      "archiveRoot": "zip-archive-0.4.3.2/"
+    },
+    {
+      "name": "zlib",
+      "version": "0.7.1.1",
+      "filename": "zlib-0.7.1.1.tar.gz",
+      "status": "downloaded",
+      "length": 29324,
+      "sha256": "bf95ab01ed924be800addea195fba5ca97ec69f378368f6ff466bdc29666c1c1",
+      "archiveRoot": "zlib-0.7.1.1/"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "react-remove-scroll-bar",
+  "version": "2.3.8",
+  "license": "MIT",
+  "repository": "https://github.com/theKashey/react-remove-scroll-bar",
+  "author": "Anton Korzunov <thekashey@gmail.com>",
+  "notice": "No standalone copyright/license text in installed package; exact upstream license still to be confirmed."
+}

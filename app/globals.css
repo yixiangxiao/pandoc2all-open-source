@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/* 暗色模式改为 .dark class 驱动（支持手动切换 + 跟随系统） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ===== Markdown 预览排版 ===== */
+.md-preview {
+  font-size: 15px;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+.md-preview > *:first-child {
+  margin-top: 0;
+}
+.md-preview h1,
+.md-preview h2,
+.md-preview h3,
+.md-preview h4,
+.md-preview h5,
+.md-preview h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.4em 0 0.6em;
+}
+.md-preview h1 {
+  font-size: 1.7em;
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+  padding-bottom: 0.3em;
+}
+.md-preview h2 {
+  font-size: 1.4em;
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  padding-bottom: 0.25em;
+}
+.md-preview h3 {
+  font-size: 1.2em;
+}
+.md-preview p {
+  margin: 0.75em 0;
+}
+.md-preview ul,
+.md-preview ol {
+  margin: 0.75em 0;
+  padding-left: 1.6em;
+}
+.md-preview ul {
+  list-style: disc;
+}
+.md-preview ol {
+  list-style: decimal;
+}
+.md-preview li {
+  margin: 0.25em 0;
+}
+.md-preview blockquote {
+  margin: 0.9em 0;
+  padding: 0.2em 1em;
+  border-left: 4px solid rgb(59 130 246 / 0.5);
+  color: rgb(113 113 122);
+  background: rgb(0 0 0 / 0.02);
+  border-radius: 0 0.4em 0.4em 0;
+}
+.md-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgb(0 0 0 / 0.06);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+}
+.md-preview pre {
+  margin: 0.9em 0;
+  padding: 0.9em 1.1em;
+  background: rgb(0 0 0 / 0.05);
+  border-radius: 0.5em;
+  overflow-x: auto;
+}
+.md-preview pre code {
+  background: none;
+  padding: 0;
+}
+.md-preview table {
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+.md-preview th,
+.md-preview td {
+  border: 1px solid rgb(0 0 0 / 0.15);
+  padding: 0.4em 0.8em;
+  text-align: left;
+}
+.md-preview th {
+  background: rgb(0 0 0 / 0.04);
+  font-weight: 600;
+}
+.md-preview img {
+  max-width: 100%;
+  border-radius: 0.4em;
+}
+.md-preview a {
+  color: rgb(37 99 235);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-preview hr {
+  border: none;
+  border-top: 1px solid rgb(0 0 0 / 0.12);
+  margin: 1.5em 0;
+}
+
+.dark .md-preview h1,
+.dark .md-preview h2 {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.dark .md-preview blockquote {
+  color: rgb(161 161 170);
+  background: rgb(255 255 255 / 0.04);
+}
+.dark .md-preview code {
+  background: rgb(255 255 255 / 0.1);
+}
+.dark .md-preview pre {
+  background: rgb(255 255 255 / 0.06);
+}
+.dark .md-preview th,
+.dark .md-preview td {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.dark .md-preview th {
+  background: rgb(255 255 255 / 0.06);
+}
+.dark .md-preview a {
+  color: rgb(96 165 250);
+}
+.dark .md-preview hr {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+/* ===== Markdown 预览代码高亮（rehype-highlight 产出的 highlight.js 类名） =====
+   配色对齐 pandoc skylighting 的 pygments 浅色主题，保证两条预览路径观感一致。 */
+.md-preview .hljs {
+  color: #1f1c1b;
+}
+.md-preview .hljs-comment,
+.md-preview .hljs-quote {
+  color: #60a0b0;
+  font-style: italic;
+}
+.md-preview .hljs-keyword,
+.md-preview .hljs-built_in,
+.md-preview .hljs-type,
+.md-preview .hljs-literal {
+  color: #007020;
+  font-weight: bold;
+}
+.md-preview .hljs-title,
+.md-preview .hljs-title.function_ {
+  color: #06287e;
+}
+.md-preview .hljs-title.class_ {
+  color: #902000;
+}
+.md-preview .hljs-number {
+  color: #40a070;
+}
+.md-preview .hljs-string,
+.md-preview .hljs-regexp {
+  color: #4070a0;
+}
+.md-preview .hljs-symbol,
+.md-preview .hljs-bullet {
+  color: #bb6688;
+}
+.md-preview .hljs-variable,
+.md-preview .hljs-template-variable {
+  color: #19177c;
+}
+.md-preview .hljs-attr,
+.md-preview .hljs-attribute {
+  color: #7d9029;
+}
+.md-preview .hljs-meta,
+.md-preview .hljs-doctag {
+  color: #bc7a00;
+}
+.md-preview .hljs-section {
+  color: #007020;
+  font-weight: bold;
+}
+.md-preview .hljs-tag,
+.md-preview .hljs-name {
+  color: #007020;
+}
+.md-preview .hljs-operator,
+.md-preview .hljs-punctuation {
+  color: #666666;
+}
+.md-preview .hljs-emphasis {
+  font-style: italic;
+}
+.md-preview .hljs-strong {
+  font-weight: bold;
+}
+
+/* 深色模式下的同一套类名配色（GitHub Dark 风格），仅作用于页面内的 Markdown 预览 */
+.dark .md-preview .hljs {
+  color: #c9d1d9;
+}
+.dark .md-preview .hljs-comment,
+.dark .md-preview .hljs-quote {
+  color: #8b949e;
+}
+.dark .md-preview .hljs-keyword,
+.dark .md-preview .hljs-built_in,
+.dark .md-preview .hljs-type,
+.dark .md-preview .hljs-literal {
+  color: #ff7b72;
+}
+.dark .md-preview .hljs-title,
+.dark .md-preview .hljs-title.function_ {
+  color: #d2a8ff;
+}
+.dark .md-preview .hljs-title.class_ {
+  color: #ffa657;
+}
+.dark .md-preview .hljs-number {
+  color: #79c0ff;
+}
+.dark .md-preview .hljs-string,
+.dark .md-preview .hljs-regexp {
+  color: #a5d6ff;
+}
+.dark .md-preview .hljs-symbol,
+.dark .md-preview .hljs-bullet {
+  color: #ffa657;
+}
+.dark .md-preview .hljs-variable,
+.dark .md-preview .hljs-template-variable {
+  color: #ffa657;
+}
+.dark .md-preview .hljs-attr,
+.dark .md-preview .hljs-attribute {
+  color: #79c0ff;
+}
+.dark .md-preview .hljs-meta,
+.dark .md-preview .hljs-doctag {
+  color: #8b949e;
+}
+.dark .md-preview .hljs-section {
+  color: #ff7b72;
+}
+.dark .md-preview .hljs-tag,
+.dark .md-preview .hljs-name {
+  color: #7ee787;
+}
+.dark .md-preview .hljs-operator,
+.dark .md-preview .hljs-punctuation {
+  color: #c9d1d9;
+}
+
+
+/* Narrow viewports: keep controls and long technical/legal words within the
+   page. Data tables retain their own horizontal scroll area. */
+@media (max-width: 639px) {
+  main h1, main h2, main h3, main p, main li {
+    overflow-wrap: anywhere;
+  }
+  main fieldset, main label {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  main select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .vditor-tip {
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box;
+    left: 12px !important;
+    right: 12px !important;
+    margin-inline: 0 !important;
+    transform: none !important;
+  }
+  .vditor-tip__content {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}

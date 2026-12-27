@@ -1,0 +1,885 @@
+{
+  "id": "rich",
+  "title": "rich",
+  "body": {
+    "dataStream": "富特性测试文档\r红色36号高亮 普通文本 粗斜体双下划线\t制表后文本\r自定义品牌样式段落\r编号一\r编号 1.a\r带脚注的句子￼\r被批注的文字\r修订：新增内容\r页码域：\u001f3\u001e\r外链\r\u001a\u001b\u001c横向合并\r\n\u001d\u000e\u001b\u001c纵向合并\r\n\u001d\u001c普通单元格\r\n\u001d\u000e\u001b\u001c\r\n\u001d\u001c普通单元格二\r\n\u001d\u000e\u000f\b\r分页之前\f分页之后\r\b文本框里的字\r\r\n\u0000",
+    "paragraphs": [
+      {
+        "startIndex": 7,
+        "paragraphId": "p-1",
+        "paragraphStyle": {
+          "spaceAbove": {
+            "v": 16
+          },
+          "spaceBelow": {
+            "v": 8
+          },
+          "keepNext": 1,
+          "outlineLevel": 0,
+          "horizontalAlign": 2,
+          "namedStyleType": 4
+        }
+      },
+      {
+        "startIndex": 34,
+        "paragraphId": "p-2",
+        "paragraphStyle": {
+          "horizontalAlign": 4,
+          "indentFirstLine": {
+            "v": 32
+          },
+          "indentEnd": {
+            "v": 16
+          },
+          "spaceAbove": {
+            "v": 8
+          },
+          "spaceBelow": {
+            "v": 16
+          },
+          "lineSpacing": 1.5,
+          "spacingRule": 0,
+          "tabStops": [
+            {
+              "pos": 96
+            }
+          ]
+        }
+      },
+      {
+        "startIndex": 44,
+        "paragraphId": "p-3",
+        "styleId": "MyBrand",
+        "paragraphStyle": {
+          "indentFirstLine": {
+            "v": 32
+          }
+        }
+      },
+      {
+        "startIndex": 48,
+        "paragraphId": "p-4",
+        "bullet": {
+          "listType": "list-1",
+          "listId": "1",
+          "nestingLevel": 0
+        }
+      },
+      {
+        "startIndex": 55,
+        "paragraphId": "p-5",
+        "bullet": {
+          "listType": "list-1",
+          "listId": "1",
+          "nestingLevel": 1
+        }
+      },
+      {
+        "startIndex": 63,
+        "paragraphId": "p-6"
+      },
+      {
+        "startIndex": 70,
+        "paragraphId": "p-7"
+      },
+      {
+        "startIndex": 78,
+        "paragraphId": "p-8"
+      },
+      {
+        "startIndex": 86,
+        "paragraphId": "p-9"
+      },
+      {
+        "startIndex": 89,
+        "paragraphId": "p-10"
+      },
+      {
+        "startIndex": 97,
+        "paragraphId": "p-11"
+      },
+      {
+        "startIndex": 107,
+        "paragraphId": "p-12"
+      },
+      {
+        "startIndex": 116,
+        "paragraphId": "p-13"
+      },
+      {
+        "startIndex": 122,
+        "paragraphId": "p-14"
+      },
+      {
+        "startIndex": 132,
+        "paragraphId": "p-15"
+      },
+      {
+        "startIndex": 138,
+        "paragraphId": "p-16"
+      },
+      {
+        "startIndex": 148,
+        "paragraphId": "p-17"
+      },
+      {
+        "startIndex": 156,
+        "paragraphId": "p-18"
+      },
+      {
+        "startIndex": 157,
+        "paragraphId": "p-19"
+      }
+    ],
+    "textRuns": [
+      {
+        "st": 0,
+        "ed": 7,
+        "ts": {
+          "ff": "Calibri Light",
+          "eastAsiaFontFamily": "黑体",
+          "fs": 16,
+          "cl": {
+            "rgb": "rgb(31,78,121)"
+          }
+        }
+      },
+      {
+        "st": 8,
+        "ed": 15,
+        "ts": {
+          "ff": "Arial",
+          "eastAsiaFontFamily": "黑体",
+          "cl": {
+            "rgb": "rgb(255,0,0)"
+          },
+          "fs": 18,
+          "bg": {
+            "rgb": "rgb(255,255,0)"
+          }
+        }
+      },
+      {
+        "st": 15,
+        "ed": 21
+      },
+      {
+        "st": 21,
+        "ed": 28,
+        "ts": {
+          "bl": 1,
+          "it": 1,
+          "ul": {
+            "s": 1,
+            "t": 10
+          }
+        }
+      },
+      {
+        "st": 28,
+        "ed": 29
+      },
+      {
+        "st": 29,
+        "ed": 34
+      },
+      {
+        "st": 35,
+        "ed": 44,
+        "ts": {
+          "ff": "Calibri",
+          "eastAsiaFontFamily": "宋体",
+          "fs": 14,
+          "cl": {
+            "rgb": "rgb(192,0,0)"
+          }
+        }
+      },
+      {
+        "st": 45,
+        "ed": 48
+      },
+      {
+        "st": 49,
+        "ed": 55
+      },
+      {
+        "st": 56,
+        "ed": 62
+      },
+      {
+        "st": 64,
+        "ed": 70
+      },
+      {
+        "st": 71,
+        "ed": 74
+      },
+      {
+        "st": 74,
+        "ed": 78
+      },
+      {
+        "st": 79,
+        "ed": 83
+      },
+      {
+        "st": 84,
+        "ed": 85
+      },
+      {
+        "st": 87,
+        "ed": 89,
+        "sId": "Hyperlink",
+        "ts": {
+          "ff": "Calibri",
+          "eastAsiaFontFamily": "宋体",
+          "fs": 11,
+          "ul": {
+            "s": 1,
+            "t": 12
+          },
+          "cl": {
+            "rgb": "rgb(5,99,193)"
+          }
+        }
+      },
+      {
+        "st": 93,
+        "ed": 97
+      },
+      {
+        "st": 103,
+        "ed": 107
+      },
+      {
+        "st": 111,
+        "ed": 116
+      },
+      {
+        "st": 126,
+        "ed": 132
+      },
+      {
+        "st": 139,
+        "ed": 143
+      },
+      {
+        "st": 143,
+        "ed": 144
+      },
+      {
+        "st": 144,
+        "ed": 148
+      },
+      {
+        "st": 150,
+        "ed": 156
+      }
+    ],
+    "sectionBreaks": [
+      {
+        "sectionId": "sect-1",
+        "startIndex": 158,
+        "sectionType": 3,
+        "pageSize": {
+          "width": 794,
+          "height": 1123
+        },
+        "marginTop": 96,
+        "marginBottom": 96,
+        "marginLeft": 120,
+        "marginRight": 120,
+        "marginHeader": 57,
+        "marginFooter": 66,
+        "columnProperties": [
+          {
+            "width": 253,
+            "paddingEnd": 48
+          },
+          {
+            "width": 253,
+            "paddingEnd": 0
+          }
+        ],
+        "defaultHeaderId": "header-1",
+        "defaultFooterId": "footer-1"
+      }
+    ],
+    "tables": [
+      {
+        "startIndex": 90,
+        "endIndex": 137,
+        "tableId": "tbl-1"
+      }
+    ],
+    "customBlocks": [
+      {
+        "startIndex": 137,
+        "blockType": 0,
+        "blockId": "drawing-blk-1"
+      },
+      {
+        "startIndex": 149,
+        "blockType": 1,
+        "blockId": "blk-2",
+        "docxRawXml": "<w:pict><v:shape xmlns:v=\"urn:schemas-microsoft-com:vml\" style=\"width:200pt;height:100pt\"><v:textbox><w:txbxContent><w:p><w:r><w:t>文本框里的字</w:t></w:r></w:p></w:txbxContent></v:textbox></v:shape></w:pict>",
+        "__skipTo": 7
+      }
+    ],
+    "customRanges": [
+      {
+        "startIndex": 62,
+        "endIndex": 62,
+        "rangeId": "range-1",
+        "rangeType": 8,
+        "wholeEntity": true,
+        "properties": {
+          "noteId": "1"
+        }
+      },
+      {
+        "startIndex": 64,
+        "endIndex": 69,
+        "rangeId": "comment-1",
+        "rangeType": 4,
+        "properties": {
+          "commentId": "1",
+          "author": "审阅人",
+          "text": "这里需要修改。"
+        }
+      },
+      {
+        "startIndex": 83,
+        "endIndex": 85,
+        "rangeId": "range-2",
+        "rangeType": 1,
+        "wholeEntity": false,
+        "properties": {
+          "fieldType": "PAGE",
+          "instruction": "PAGE",
+          "cachedResult": "3",
+          "sourceKind": "complex"
+        }
+      },
+      {
+        "startIndex": 87,
+        "endIndex": 88,
+        "rangeId": "range-3",
+        "rangeType": 0,
+        "properties": {
+          "url": "https://example.com"
+        }
+      }
+    ]
+  },
+  "documentStyle": {
+    "documentFlavor": 1,
+    "sectionType": 3,
+    "pageSize": {
+      "width": 794,
+      "height": 1123
+    },
+    "marginTop": 96,
+    "marginBottom": 96,
+    "marginLeft": 120,
+    "marginRight": 120,
+    "marginHeader": 57,
+    "marginFooter": 66,
+    "columnProperties": [
+      {
+        "width": 253,
+        "paddingEnd": 48
+      },
+      {
+        "width": 253,
+        "paddingEnd": 0
+      }
+    ],
+    "defaultHeaderId": "header-1",
+    "defaultFooterId": "footer-1",
+    "textStyle": {
+      "ff": "Calibri",
+      "eastAsiaFontFamily": "宋体",
+      "fs": 11
+    }
+  },
+  "tableSource": {
+    "tbl-1": {
+      "tableRows": [
+        {
+          "tableCells": [
+            {
+              "columnSpan": 2,
+              "backgroundColor": {
+                "rgb": "rgb(217,226,243)"
+              },
+              "borderLeft": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderRight": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderTop": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderBottom": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              }
+            }
+          ],
+          "trHeight": {
+            "val": {
+              "v": 0
+            },
+            "hRule": 0
+          }
+        },
+        {
+          "tableCells": [
+            {
+              "rowSpan": 2,
+              "borderLeft": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderRight": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderTop": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderBottom": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              }
+            },
+            {
+              "borderLeft": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderRight": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderTop": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderBottom": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              }
+            }
+          ],
+          "trHeight": {
+            "val": {
+              "v": 0
+            },
+            "hRule": 0
+          }
+        },
+        {
+          "tableCells": [
+            {
+              "rowSpan": 0
+            },
+            {
+              "borderLeft": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderRight": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderTop": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              },
+              "borderBottom": {
+                "color": {
+                  "rgb": "rgb(0,0,0)"
+                },
+                "width": {
+                  "v": 1
+                }
+              }
+            }
+          ],
+          "trHeight": {
+            "val": {
+              "v": 0
+            },
+            "hRule": 0
+          }
+        }
+      ],
+      "tableColumns": [
+        {
+          "size": {
+            "type": 1,
+            "width": {
+              "v": 127
+            }
+          }
+        },
+        {
+          "size": {
+            "type": 1,
+            "width": {
+              "v": 127
+            }
+          }
+        }
+      ],
+      "align": 0,
+      "indent": {
+        "v": 0
+      },
+      "textWrap": 0,
+      "position": {
+        "positionH": {
+          "relativeFrom": 1
+        },
+        "positionV": {
+          "relativeFrom": 1
+        }
+      },
+      "dist": {
+        "distT": 0,
+        "distB": 0,
+        "distL": 0,
+        "distR": 0
+      },
+      "size": {
+        "type": 1,
+        "width": {
+          "v": 253
+        }
+      },
+      "tableId": "tbl-1"
+    }
+  },
+  "lists": {
+    "list-1": {
+      "listType": "list-1",
+      "nestingLevel": [
+        {
+          "bulletAlignment": 1,
+          "glyphFormat": "%1.",
+          "startNumber": 0,
+          "glyphType": 2,
+          "paragraphProperties": {
+            "indentStart": {
+              "v": 48
+            },
+            "hanging": {
+              "v": 24
+            }
+          }
+        },
+        {
+          "bulletAlignment": 1,
+          "glyphFormat": "%2)",
+          "startNumber": 0,
+          "glyphType": 5,
+          "paragraphProperties": {
+            "indentStart": {
+              "v": 96
+            },
+            "hanging": {
+              "v": 24
+            }
+          }
+        }
+      ]
+    }
+  },
+  "headers": {
+    "header-1": {
+      "headerId": "header-1",
+      "body": {
+        "dataStream": "公司机密 · 页眉\r\n",
+        "paragraphs": [
+          {
+            "startIndex": 9,
+            "paragraphId": "p-1",
+            "paragraphStyle": {
+              "horizontalAlign": 3
+            }
+          }
+        ],
+        "sectionBreaks": [
+          {
+            "sectionId": "part-sect-1",
+            "startIndex": 10
+          }
+        ],
+        "textRuns": [
+          {
+            "st": 0,
+            "ed": 9,
+            "ts": {
+              "cl": {
+                "rgb": "rgb(128,128,128)"
+              },
+              "fs": 9
+            }
+          }
+        ]
+      }
+    }
+  },
+  "footers": {
+    "footer-1": {
+      "footerId": "footer-1",
+      "body": {
+        "dataStream": "\u001f1\u001e\r\n",
+        "paragraphs": [
+          {
+            "startIndex": 3,
+            "paragraphId": "p-1",
+            "paragraphStyle": {
+              "horizontalAlign": 2
+            }
+          }
+        ],
+        "sectionBreaks": [
+          {
+            "sectionId": "part-sect-2",
+            "startIndex": 4
+          }
+        ],
+        "textRuns": [
+          {
+            "st": 1,
+            "ed": 2
+          }
+        ],
+        "customRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 2,
+            "rangeId": "range-1",
+            "rangeType": 1,
+            "wholeEntity": false,
+            "properties": {
+              "fieldType": "PAGE",
+              "instruction": "PAGE",
+              "cachedResult": "1",
+              "sourceKind": "complex"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "notes": {
+    "1": {
+      "noteId": "1",
+      "type": "footnote",
+      "body": {
+        "dataStream": "这是一个脚注。\r\n",
+        "paragraphs": [
+          {
+            "startIndex": 7,
+            "paragraphId": "p-1"
+          }
+        ],
+        "sectionBreaks": [
+          {
+            "sectionId": "part-sect-3",
+            "startIndex": 8
+          }
+        ],
+        "textRuns": [
+          {
+            "st": 0,
+            "ed": 7
+          }
+        ]
+      }
+    }
+  },
+  "drawings": {
+    "drawing-blk-1": {
+      "drawingId": "drawing-blk-1",
+      "title": "",
+      "description": "",
+      "imageSourceType": "BASE64",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "transform": {
+        "width": 2,
+        "height": 2,
+        "left": 0
+      },
+      "docTransform": {
+        "size": {
+          "width": 2,
+          "height": 2
+        },
+        "positionH": {
+          "relativeFrom": 1
+        },
+        "positionV": {
+          "relativeFrom": 1
+        },
+        "angle": 0
+      },
+      "layoutType": 0,
+      "drawingType": 0,
+      "unitId": "rich",
+      "subUnitId": "rich"
+    }
+  },
+  "drawingsOrder": [
+    "drawing-blk-1"
+  ],
+  "resources": [
+    {
+      "name": "image1.png",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    }
+  ],
+  "styles": {
+    "Normal": {
+      "name": "Normal",
+      "type": 1,
+      "textStyle": {
+        "ff": "Calibri",
+        "eastAsiaFontFamily": "宋体",
+        "fs": 11
+      }
+    },
+    "Heading1": {
+      "name": "heading 1",
+      "basedOn": "Normal",
+      "type": 1,
+      "textStyle": {
+        "ff": "Calibri Light",
+        "eastAsiaFontFamily": "黑体",
+        "cl": {
+          "rgb": "rgb(31,78,121)"
+        },
+        "fs": 16
+      },
+      "paragraphStyle": {
+        "spaceAbove": {
+          "v": 16
+        },
+        "spaceBelow": {
+          "v": 8
+        },
+        "keepNext": 1,
+        "outlineLevel": 0
+      }
+    },
+    "MyBrand": {
+      "name": "My Brand Style",
+      "basedOn": "Normal",
+      "type": 1,
+      "textStyle": {
+        "cl": {
+          "rgb": "rgb(192,0,0)"
+        },
+        "fs": 14
+      },
+      "paragraphStyle": {
+        "indentFirstLine": {
+          "v": 32
+        }
+      }
+    },
+    "Hyperlink": {
+      "name": "Hyperlink",
+      "type": 0,
+      "textStyle": {
+        "ul": {
+          "s": 1,
+          "t": 12
+        },
+        "cl": {
+          "rgb": "rgb(5,99,193)"
+        }
+      }
+    }
+  },
+  "_stats": {
+    "del": 1,
+    "softBreak": 0,
+    "textbox": 1,
+    "nestedTable": 0,
+    "vmlImage": 0,
+    "oleObject": 0,
+    "wpsTextbox": 0,
+    "unsupported": 0
+  }
+}

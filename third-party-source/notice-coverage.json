@@ -1,0 +1,248 @@
+{
+  "records": 328,
+  "installed": 287,
+  "noticeFiles": 289,
+  "missingInstalledRootNotices": [
+    {
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "0.1.100",
+      "license": "MIT"
+    },
+    {
+      "name": "@next/env",
+      "version": "16.3.6",
+      "license": "MIT"
+    },
+    {
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.3.6",
+      "license": "MIT"
+    },
+    {
+      "name": "@univerjs/protocol",
+      "version": "1.2.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "client-only",
+      "version": "0.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "franc-min",
+      "version": "6.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "ot-json1",
+      "version": "1.0.2",
+      "license": "ISC"
+    },
+    {
+      "name": "ot-text-unicode",
+      "version": "4.0.0",
+      "license": "ISC"
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.8",
+      "license": "MIT"
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "unicount",
+      "version": "1.1.0",
+      "license": "ISC"
+    }
+  ],
+  "localVersionMismatches": [],
+  "supplemental": [
+    {
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "0.1.100",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/napi-rs__canvas-win32-x64-msvc-0.1.100/upstream-project-license.txt"
+      ],
+      "status": "Project license from installed sibling package of same release",
+      "provenance": [
+        "Shared upstream project license from installed package @napi-rs/canvas/LICENSE"
+      ]
+    },
+    {
+      "name": "@next/env",
+      "version": "16.3.6",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/next__env-16.3.6/upstream-project-license.txt"
+      ],
+      "status": "Project license from installed sibling package of same release",
+      "provenance": [
+        "Shared upstream project license from installed package next/license.md"
+      ]
+    },
+    {
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.3.6",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/next__swc-win32-x64-msvc-16.3.6/upstream-project-license.txt"
+      ],
+      "status": "Project license from installed sibling package of same release",
+      "provenance": [
+        "Shared upstream project license from installed package next/license.md"
+      ]
+    },
+    {
+      "name": "@univerjs/protocol",
+      "version": "1.2.0",
+      "license": "Apache-2.0",
+      "added": [
+        "public/licenses/third-party/univerjs__protocol-1.2.0/upstream-project-license.txt"
+      ],
+      "status": "Project license from installed sibling package of same release",
+      "provenance": [
+        "Shared upstream project license from installed package @univerjs/core/LICENSE"
+      ]
+    },
+    {
+      "name": "client-only",
+      "version": "0.0.1",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/client-only-0.0.1/upstream-project-license.txt"
+      ],
+      "status": "MIT declared; React project license supplied as context, marker package includes no own license document",
+      "provenance": [
+        "Shared upstream project license from installed package react/LICENSE"
+      ]
+    },
+    {
+      "name": "franc-min",
+      "version": "6.2.0",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/franc-min-6.2.0/upstream-license.txt",
+        "public/licenses/third-party/franc-min-6.2.0/README-LICENSE.txt"
+      ],
+      "status": "Upstream license at pinned npm commit or matching version",
+      "provenance": [
+        "https://raw.githubusercontent.com/wooorm/franc/3f9f0b51a96c5df32a407dad865a3011ac0fa2d1/license"
+      ]
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/isarray-1.0.0/README-LICENSE.txt"
+      ],
+      "status": "License embedded in installed README",
+      "provenance": [
+        "Exact installed npm package README containing license notice"
+      ]
+    },
+    {
+      "name": "ot-json1",
+      "version": "1.0.2",
+      "license": "ISC",
+      "added": [
+        "public/licenses/third-party/ot-json1-1.0.2/README-LICENSE.txt"
+      ],
+      "status": "License embedded in installed README",
+      "provenance": [
+        "Exact installed npm package README containing license notice"
+      ]
+    },
+    {
+      "name": "ot-text-unicode",
+      "version": "4.0.0",
+      "license": "ISC",
+      "added": [
+        "public/licenses/third-party/ot-text-unicode-4.0.0/README-LICENSE.txt"
+      ],
+      "status": "Review license metadata ISC versus bundled README MIT; preserved both indications",
+      "provenance": [
+        "Exact installed npm package README containing license notice"
+      ]
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.8",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/react-remove-scroll-bar-2.3.8/package-license-metadata.json",
+        "public/licenses/third-party/react-remove-scroll-bar-2.3.8/README-LICENSE.txt",
+        "public/licenses/third-party/react-remove-scroll-bar-2.3.8/upstream-current-license.txt"
+      ],
+      "status": "Exact release declares MIT and current upstream MIT license supplied; historical exact notice not recovered",
+      "provenance": [
+        "https://api.github.com/repos/theKashey/react-remove-scroll-bar/license"
+      ]
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "license": "MIT",
+      "added": [
+        "public/licenses/third-party/tr46-0.0.3/package-license-metadata.json",
+        "public/licenses/third-party/tr46-0.0.3/upstream-current-license.txt"
+      ],
+      "status": "Current upstream MIT license and exact release metadata included; historical exact notice not recovered",
+      "provenance": [
+        "https://raw.githubusercontent.com/jsdom/tr46/main/LICENSE.md"
+      ]
+    },
+    {
+      "name": "unicount",
+      "version": "1.1.0",
+      "license": "ISC",
+      "added": [
+        "public/licenses/third-party/unicount-1.1.0/README-LICENSE.txt"
+      ],
+      "status": "License embedded in installed README",
+      "provenance": [
+        "Exact installed npm package README containing license notice"
+      ]
+    }
+  ],
+  "knownMissingOrAmbiguous": [
+    {
+      "name": "client-only",
+      "version": "0.0.1",
+      "status": "MIT declared; React project license supplied as context, marker package includes no own license document",
+      "officialNpmGitHead": null,
+      "historicalLookup": "Official npm release lacks repository and gitHead; marker package declares MIT, React project license context provided."
+    },
+    {
+      "name": "ot-text-unicode",
+      "version": "4.0.0",
+      "status": "Review license metadata ISC versus bundled README MIT; preserved both indications",
+      "officialNpmGitHead": "bdcfc545c1a2eda48fe5968ae2ce80cf743b9c08",
+      "historicalLookup": "GitHub contents API exact npm gitHead returned 404; exact installed README MIT and package metadata ISC conflict recorded."
+    },
+    {
+      "name": "react-remove-scroll-bar",
+      "version": "2.3.8",
+      "status": "Exact release declares MIT and current upstream MIT license supplied; historical exact notice not recovered",
+      "officialNpmGitHead": "b3b1287aad81def2e2ae707274b74531b61ddbaf",
+      "historicalLookup": "GitHub contents API for published npm gitHead returned 404; installed package and current upstream MIT notice retained."
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "status": "Current upstream MIT license and exact release metadata included; historical exact notice not recovered",
+      "officialNpmGitHead": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28",
+      "historicalLookup": "GitHub contents API exact npm gitHead returned no root license/README/NOTICE entries; exact package metadata and upstream MIT license retained."
+    }
+  ]
+}

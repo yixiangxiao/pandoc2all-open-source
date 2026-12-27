@@ -1,0 +1,15 @@
+{
+  "project": "Word-to-Markdown / pandoc2all",
+  "sourceBase": "ea780c84291882dcf37e180d3c1a7197822063bb",
+  "candidateOnly": false,
+  "notes": "Reviewed publication snapshot based on original source commit; no private Git history or operator data. Upstream exact-build limitations disclosed.",
+  "includedCount": 167,
+  "excludedCategories": [
+    "Git history, local machine and deployment caches",
+    "private SEO analytics and disavow lists",
+    "existing IndexNow verification file and operator ads.txt",
+    "redundant non-runtime root legacy WASM",
+    "prior test fixture binaries (synthetic generator retained)",
+    "non-runtime screenshot and notes"
+  ]
+}

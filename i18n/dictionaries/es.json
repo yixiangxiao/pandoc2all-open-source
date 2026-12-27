@@ -1,0 +1,2797 @@
+{
+  "meta": {
+    "title": "Convertir Word a Markdown online gratis | DOCX a MD",
+    "description": "Convierte uno o varios archivos DOCX a Markdown, comprueba tablas y encabezados, y descarga el .md o un ZIP con las imágenes. En tu navegador."
+  },
+  "common": {
+    "home": "Inicio",
+    "language": "Idioma",
+    "skipToContent": "Saltar al contenido",
+    "relatedConverters": "Convertidores relacionados",
+    "supportedFormats": "Formatos de entrada admitidos",
+    "otherFormats": "Convertir a otros formatos",
+    "markdownToAny": "Markdown → cualquiera",
+    "clickToStart": "Haz clic para empezar",
+    "startNow": "Empezar ahora",
+    "ctaHintOutput": "Formato de salida preseleccionado: {label}",
+    "ctaHintPrint": "Ir al conversor — pega o suelta tu Markdown y guárdalo como PDF desde el cuadro de diálogo de impresión ({label})",
+    "badgePandoc": "motor Pandoc · en el navegador · privado",
+    "badgePdfInspector": "motor pdf-inspector · en el navegador · privado",
+    "badgeSheetjs": "motor SheetJS · en el navegador · privado",
+    "badgeWasm": "WASM · privado",
+    "tableFormat": "Formato",
+    "tableExtension": "Extensión",
+    "tableNotes": "Notas",
+    "relatedGuides": "Guías relacionadas"
+  },
+  "hero": {
+    "title": "Convertir Word a Markdown",
+    "subtitle": "Añade archivos Word (.docx), revisa el resultado antes de guardarlo y descarga el Markdown junto con las imágenes si las hay. Los documentos no se suben."
+  },
+  "dropzone": {
+    "title": "Suelta archivos de Word aquí",
+    "hint": "o haz clic para explorar · se admiten varios archivos .docx",
+    "pasteHint": "Consejo: copia contenido en Word y presiona Ctrl+V en cualquier lugar de esta página",
+    "dragActive": "Suelta para añadir archivos"
+  },
+  "options": {
+    "title": "Opciones",
+    "outputFormat": "Formato de salida",
+    "outputMarkdown": "Markdown (.md)",
+    "outputHtml": "HTML (.html)",
+    "outputRst": "reStructuredText (.rst)",
+    "outputLatex": "LaTeX (.tex)",
+    "outputDocx": "Word (.docx)",
+    "outputOdt": "OpenDocument (.odt)",
+    "headingStyle": "Estilo de encabezado",
+    "atx": "ATX (# Encabezado)",
+    "setext": "Setext (subrayado)",
+    "gfm": "GitHub Flavored Markdown (tablas, tachado)",
+    "llmOptimize": "Optimizar para LLM/IA (párrafos en una línea, menos tokens)",
+    "imageMode": "Imágenes",
+    "imageZip": "Archivos separados (descargar como ZIP)",
+    "imageBase64": "Incrustar como base64 en Markdown",
+    "frontMatter": "Generar front matter YAML (title / author / date desde las propiedades del documento)",
+    "xlsxSheets": "Hojas de cálculo (Excel)",
+    "xlsxSheetsAll": "Todas las hojas (cada una con su nombre como encabezado)",
+    "xlsxSheetsFirst": "Solo la primera hoja",
+    "advanced": {
+      "title": "Pro: citas, filtro Lua y plantilla",
+      "active": "activo",
+      "characters": "car.",
+      "clear": "Limpiar",
+      "bibTitle": "Bibliografía (.bib / .json / .ris)",
+      "bibHint": "Pega contenido BibTeX, CSL-JSON o RIS, o sube un archivo. Las citas en el texto como [@smith2020] se resuelven completamente en tu navegador — se genera una sección References automáticamente. En archivos RIS, las claves de cita provienen del campo ID.",
+      "bibPlaceholder": "@article{smith2020,\n  author = {Smith, John},\n  title = {A Study},\n  year = {2020}\n}",
+      "uploadBib": "Subir archivo de bibliografía",
+      "cslTitle": "Estilo CSL (.csl) — opcional",
+      "cslHint": "Estilo de cita personalizado. Déjalo vacío para el Chicago author-date predeterminado.",
+      "cslPlaceholder": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<style xmlns=\"http://purl.org/net/xbiblio/csl\" version=\"1.0\">…",
+      "uploadCsl": "Subir .csl",
+      "bibEntries": "entradas",
+      "bibInvalid": "No se encontraron entradas — se esperaba BibTeX, CSL-JSON o RIS",
+      "cslValid": "CSL válido",
+      "cslInvalid": "CSL no válido — falta el elemento <style> o el atributo version",
+      "cslNeedsBib": "El estilo por sí solo no tiene efecto — añade primero una bibliografía arriba.",
+      "browseStyles": "Explorar más de 10.000 estilos en el repositorio de Zotero",
+      "luaTitle": "Filtro Lua",
+      "luaHint": "Pega código Lua o sube un archivo .lua. El filtro se ejecuta en cada elemento durante la conversión — p. ej. reescribir texto, ajustar encabezados, descartar contenido.",
+      "luaPlaceholder": "function Str(el)\n  el.text = el.text:gsub(\"TODO\", \"DONE\")\n  return el\nend",
+      "uploadLua": "Subir .lua",
+      "templateTitle": "Plantilla personalizada",
+      "templateHint": "Pega una plantilla de pandoc o sube una. La salida se convierte en un documento independiente procesado por tu plantilla (html / rst / latex).",
+      "templatePlaceholder": "<!DOCTYPE html>\n<html>\n<head><title>$title$</title></head>\n<body>\n$body$\n</body>\n</html>",
+      "uploadTemplate": "Subir plantilla"
+    }
+  },
+  "files": {
+    "title": "Archivos",
+    "clear": "Limpiar todo",
+    "remove": "Quitar",
+    "retry": "Reintentar",
+    "pasteBadge": "pegado",
+    "status": {
+      "queued": "En cola",
+      "converting": "Convirtiendo…",
+      "done": "Listo",
+      "error": "Falló",
+      "unsupported": "No admitido"
+    }
+  },
+  "result": {
+    "preview": "Vista previa",
+    "source": "Código fuente",
+    "sourceFormat": "Código {format}",
+    "empty": "Convierte un archivo para ver el resultado aquí.",
+    "emptyHint": "Suelta un archivo arriba, pega HTML o consulta la guía de formatos.",
+    "converting": "Convirtiendo…",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "copyFailed": "Error al copiar",
+    "downloadFile": "Descargar archivo",
+    "downloadFormat": "Descargar {ext}",
+    "downloadZip": "Descargar ZIP ({ext} + imágenes)",
+    "downloadAllZip": "Descargar todo como ZIP",
+    "binaryHint": "Esta salida es un documento binario — usa el botón de descarga de arriba para guardarlo. No hay vista previa de texto que editar.",
+    "imageCount": "{n} imagen(es) recopilada(s)",
+    "warningCount": "{n} advertencia(s) de conversión",
+    "pdfQuality": {
+      "title": "Calidad de extracción del PDF",
+      "confidence": "Confianza de la capa de texto",
+      "tables": "Páginas con tablas detectadas (verifica las filas)",
+      "ocr": "Páginas sin capa de texto (necesitan OCR): {pages}",
+      "ocrCta": "Ejecutar OCR en ellas →"
+    },
+    "editHint": "Las ediciones actualizan la vista previa y las descargas. Volver a ejecutar la conversión las sobrescribe."
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": "Formato de archivo no admitido. Pandoc admite: .docx, .odt, .epub, .html, .md, .rst, .tex (LaTeX), .org, .csv, .tsv, .mediawiki, .docbook, .opml, .ipynb, .xlsx, .xls. El .doc binario heredado debe guardarse primero como .docx.",
+    "EMPTY_FILE": "El archivo está vacío.",
+    "INVALID_DOCX": "No se pudo leer este archivo — puede estar corrupto o protegido con contraseña.",
+    "WORKER_ERROR": "La conversión falló inesperadamente. Inténtalo de nuevo.",
+    "PANDOC_FAILED": "Pandoc no pudo convertir este archivo. Puede usar funciones que Pandoc no admite (protección con contraseña, contenido cifrado o construcciones muy oscuras). Prueba a guardar de nuevo el documento en Word/LibreOffice como un formato admitido.",
+    "PANDOC_WASM_LOAD_FAILED": "No se pudo cargar el motor WebAssembly de Pandoc. Comprueba tu conexión de red y recarga la página.",
+    "REVERSE_FAILED": "La conversión inversa falló. Pandoc no pudo producir el formato de salida solicitado a partir de este Markdown.",
+    "PDF_NO_TEXT": "Este PDF no tiene capa de texto extraíble — parece un documento escaneado o solo de imágenes. Ve a la herramienta OCR de Imagen/PDF para reconocerlo y convertirlo en Markdown.",
+    "PDF_ENGINE_LOAD_FAILED": "No se pudo cargar el motor PDF. Comprueba tu conexión de red e inténtalo de nuevo.",
+    "OCR_EMPTY": "No se reconoció ningún texto. Prueba con un escaneo más nítido, una imagen de mayor resolución o un idioma OCR distinto.",
+    "OCR_PDF_LOAD_FAILED": "No se pudo abrir este PDF para el OCR — puede estar dañado o protegido con contraseña.",
+    "OCR_ENGINE_FAILED": "No se pudo cargar el motor OCR. Comprueba tu conexión de red e inténtalo de nuevo.",
+    "OCR_NO_INPUT": "No se proporcionó ninguna imagen ni PDF.",
+    "OCR_FAILED": "El OCR falló.",
+    "CANCELLED": "Cancelado por el usuario.",
+    "CITATIONS_EMPTY_BIBLIOGRAPHY": "La bibliografía no contiene entradas. Comprueba que sea BibTeX, CSL-JSON o RIS — CSL-JSON debe ser un array JSON.",
+    "CITATIONS_INVALID_CSL": "No se pudo analizar el estilo CSL — necesita un elemento raíz <style> con atributo version (p. ej. version=\"1.0\").",
+    "GENERIC": "La conversión falló.",
+    "OCR_PDF_RENDER_FAILED": "No se han podido renderizar todas las páginas del PDF. No se ha generado una salida OCR incompleta. Guarda una copia del PDF o reconoce las páginas como imágenes individuales."
+  },
+  "privacy": {
+    "badge": "100% del lado del cliente · sin subidas",
+    "note": "Todo se ejecuta localmente en tu navegador. Desconecta la red y seguirá funcionando."
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Tema del sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "features": {
+    "title": "¿Por qué usar este convertidor de Word a Markdown?",
+    "items": [
+      {
+        "title": "Privado por diseño",
+        "desc": "La conversión se realiza completamente dentro de tu navegador. Tus documentos nunca tocan un servidor — ideal para contratos, manuscritos y notas confidenciales."
+      },
+      {
+        "title": "Salida Markdown limpia",
+        "desc": "Encabezados, listas, tablas, enlaces, imágenes y citas se asignan a Markdown estándar, con soporte de GitHub Flavored Markdown (tablas, tachado)."
+      },
+      {
+        "title": "Conversión por lotes e imágenes",
+        "desc": "Suelta varios archivos .docx a la vez. Las imágenes extraídas se empaquetan en un ZIP junto con los archivos .md, listas para tu blog o pipeline de docs."
+      },
+      {
+        "title": "Gratis, sin registro",
+        "desc": "Sin cuenta, sin marca de agua, sin cuota de tamaño de archivo más allá de la memoria de tu dispositivo."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Se suben mis archivos a un servidor?",
+        "a": "No. El convertidor se ejecuta 100% en tu navegador usando JavaScript. Tus archivos .docx nunca salen de tu dispositivo, y el sitio funciona incluso con la red desconectada después de cargar."
+      },
+      {
+        "q": "¿Qué formatos de archivo se admiten?",
+        "a": "Archivos .docx de Microsoft Word (Word 2007 y posteriores). El formato binario heredado .doc no se admite — ábrelo en Word y guárdalo como .docx primero. Los archivos de Google Docs, LibreOffice y Pages exportados como .docx también funcionan."
+      },
+      {
+        "q": "¿Cómo se gestionan las imágenes de mi documento?",
+        "a": "Por defecto, las imágenes se extraen como archivos separados y se referencian como media/image1.png en el Markdown; descarga el ZIP para obtener el .md más una carpeta media/. También puedes cambiar a la incrustación base64 para mantener todo en un único archivo."
+      },
+      {
+        "q": "¿Qué sintaxis Markdown usa la salida?",
+        "a": "Markdown compatible con CommonMark con GitHub Flavored Markdown opcional: tablas pipe, tachado y listas de tareas. Puedes elegir estilos de encabezado ATX (# Encabezado) o Setext (subrayado) y el carácter de viñeta."
+      },
+      {
+        "q": "¿Puedo convertir varios documentos a la vez?",
+        "a": "Sí. Suelta varios archivos .docx en la página y se convierten uno por uno. Usa “Descargar todo como ZIP” para obtener cada resultado, cada uno en su propia carpeta con sus imágenes."
+      },
+      {
+        "q": "¿Por qué elementos complejos como cuadros de texto o fórmulas se ven mal?",
+        "a": "Markdown no tiene equivalente para los cuadros de texto de Word, las ecuaciones, los comentarios ni el control de cambios. Ese contenido se simplifica o se descarta. Para mejores resultados, usa los estilos de encabezado integrados de Word para estructurar tu documento."
+      },
+      {
+        "q": "¿Puedo usar esto para preparar documentos para herramientas de IA y pipelines RAG?",
+        "a": "Sí. El Markdown limpio es el formato ideal para alimentar LLM y sistemas de generación aumentada por recuperación. Activa la opción optimizada para LLM para producir párrafos de una sola línea que ahorran tokens, y usa la conversión por lotes para procesar bibliotecas enteras de documentos en un ZIP de archivos .md listos para fragmentar e incrustar."
+      },
+      {
+        "q": "¿Hay un límite de tamaño de archivo o de conversiones diarias?",
+        "a": "No hay un cupo diario en el servidor. Las conversiones grandes dependen de la memoria del navegador; prueba con un archivo y divide los documentos con muchas imágenes si es necesario."
+      },
+      {
+        "q": "¿Cómo convierto Word a Markdown sin perder tablas ni formato?",
+        "a": "Mantén activado GitHub Flavored Markdown: los encabezados, listas, enlaces, notas al pie, tablas de tubería y bloques de código se escriben como Markdown estándar. Los elementos exclusivos de Word —cuadros de texto, SmartArt, control de cambios y ecuaciones— no tienen equivalente en Markdown y se simplifican o se descartan; vuelve a crearlos a mano si son importantes."
+      },
+      {
+        "q": "¿Es mejor que Pandoc CLI o que conversores en línea como CloudConvert?",
+        "a": "Ejecuta el mismo motor Pandoc que la CLI, compilado a WebAssembly, así que la salida coincide con pandoc -f docx -t gfm. A diferencia de los conversores en la nube, el archivo nunca sale de tu navegador, no hay cuota y la página sigue funcionando sin conexión una vez cargada. La CLI sigue siendo superior para procesos con scripts sobre carpetas y para PDF mediante LaTeX."
+      },
+      {
+        "q": "¿Puedo convertir Google Docs a Markdown?",
+        "a": "Sí. En Google Docs elige Archivo → Descargar → Microsoft Word (.docx) y suelta ese archivo aquí. Los encabezados, las tablas y las listas se conservan; exportar como .odt o .html también funciona."
+      }
+    ]
+  },
+  "vs": {
+    "back": "Volver al convertidor",
+    "linksTitle": "Comparativas",
+    "pandoc": {
+      "linkTitle": "Pandoc en el navegador vs Pandoc CLI",
+      "metaTitle": "Pandoc en tu navegador vs Pandoc CLI — ¿cuál deberías usar?",
+      "metaDescription": "Ambos ejecutan el mismo motor Pandoc. Compara Pandoc en el navegador por WebAssembly (sin instalación, privado, citas Pro y Lua) vs Pandoc CLI (scripting, PDF vía LaTeX, integración con shell).",
+      "h1": "Pandoc en tu navegador vs Pandoc CLI",
+      "intro": [
+        "Ambos ejecutan el mismo motor Pandoc — el estándar de oro de la conversión de documentos, mantenido durante dos décadas. La diferencia está en dónde se ejecuta y qué puedes hacer con él.",
+        "Este sitio ejecuta Pandoc vía WebAssembly en tu navegador — mismo motor que la CLI, misma capacidad de citeproc y filtros Lua vía opciones Pro. Sin instalación, sin servidor, sin subida. La versión CLI vive en tu disco y añade scripting de shell, PDF vía LaTeX e integración profunda con el sistema de archivos."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Pandoc en el navegador (este sitio)",
+          "Pandoc CLI"
+        ],
+        "rows": [
+          [
+            "Instalación",
+            "Ninguna — abre la página",
+            "Instalar binario (brew, apt, chocolatey, etc.)"
+          ],
+          [
+            "Privacidad",
+            "Los archivos nunca salen de tu dispositivo",
+            "Local y privado"
+          ],
+          [
+            "Fidelidad",
+            "Mismo motor Pandoc — notas al pie, matemáticas, citas, tablas, control de cambios todo preservado",
+            "Mismo motor — más PDF vía LaTeX, sistema de archivos real, scriptabilidad completa"
+          ],
+          [
+            "Lotes",
+            "Arrastrar y soltar una carpeta",
+            "Lo scriptas tú mismo (bash, PowerShell, Make)"
+          ],
+          [
+            "Sin conexión",
+            "No",
+            "Sí (instalación local)"
+          ],
+          [
+            "Citas CSL",
+            "Admitido vía opciones Pro — montaje de archivo virtual (.bib + .csl opcional)",
+            "Sí — archivo de citas + estilo CSL en disco"
+          ],
+          [
+            "Filtros Lua",
+            "Admitido vía opciones Pro — sube un archivo .lua o pega el código",
+            "Sí — encadenar varios filtros, transformaciones de documento personalizadas"
+          ],
+          [
+            "Precio",
+            "Gratis, sin cuota",
+            "Gratis, de código abierto"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Cuándo Pandoc en el navegador es la opción correcta",
+          "body": [
+            "Necesitas la fidelidad de Pandoc pero no puedes instalar software — portátiles de trabajo bloqueados, Chromebooks de escuela, máquinas prestadas.",
+            "Contenido sensible a la privacidad: contratos, manuscritos inéditos, documentos legales que nunca deben tocar un servidor.",
+            "Conversión rápida por lotes: arrastra una carpeta de archivos Word u ODT y obtén Markdown de una sola vez."
+          ]
+        },
+        {
+          "h2": "Cuándo Pandoc CLI es la herramienta mejor",
+          "body": [
+            "Salida PDF: la CLI puede enrutar a través de pdflatex, xelatex, lualatex o ConTeXt para producir PDFs listos para publicación. La compilación WASM del navegador no tiene motor LaTeX, así que el trabajo con PDF empieza en otro sitio.",
+            "Automatización y scripting: canaliza Pandoc hacia scripts de shell, Makefiles o CI/CD. La CLI también acepta varios filtros Lua encadenados, y cada ruta de archivo se asigna de forma natural a tu sistema de archivos sin un paso de subida.",
+            "Entrada/salida personalizada: la CLI admite formatos que la interfaz del navegador no expone (ZimWiki, Muse, Jira y más), más flags como --reference-doc, --include-in-header y --highlight-style."
+          ]
+        },
+        {
+          "h2": "Cómo se comparan en fidelidad",
+          "body": [
+            "El motor de conversión principal es idéntico — ambos usan el modelo de documento interno de Pandoc. Notas al pie, citas, matemáticas LaTeX, tablas anidadas, control de cambios — todos sobreviven el viaje igual de bien en cualquiera de las versiones.",
+            "Donde divergen es en las herramientas circundantes. Las opciones Pro del navegador montan .bib, .csl y .lua como archivos virtuales — resultado idéntico a la CLI, pero los subes a través de la interfaz. La verdadera ventaja de la CLI es el PDF vía LaTeX (no existe motor LaTeX WASM) y la integración con el shell: pipes, concatenación multi-archivo con `pandoc file1.md file2.md -o out.docx` y el encadenamiento de Pandoc con otras herramientas de línea de comandos."
+          ]
+        }
+      ],
+      "cta": "Probar Pandoc en el navegador"
+    },
+    "cloudconvert": {
+      "linkTitle": "vs CloudConvert",
+      "metaTitle": "Conversión de documentos: Pandoc en el navegador vs CloudConvert",
+      "metaDescription": "CloudConvert sube tus archivos a sus servidores. Este sitio ejecuta Pandoc vía WebAssembly en tu navegador — 14 entradas × 4 salidas, cero subidas, sin cuota.",
+      "h1": "Conversión de documentos: Pandoc en el navegador vs CloudConvert",
+      "intro": [
+        "CloudConvert es un servicio de conversión del lado del servidor pulido que admite más de mil pares de formatos. Su calidad es buena y la experiencia es fluida — sin embargo, cada archivo que conviertes pasa por su infraestructura.",
+        "Este sitio ejecuta Pandoc vía WebAssembly dentro de tu navegador. 14 formatos de entrada × 4 formatos de salida. Nada se sube, nada se encola, nada se almacena — y no hay cuota gratuita diaria."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Pandoc en el navegador (este sitio)",
+          "CloudConvert"
+        ],
+        "rows": [
+          [
+            "Ubicación del archivo",
+            "Se queda en tu dispositivo",
+            "Se sube a servidores para procesarlo"
+          ],
+          [
+            "Cuenta / cuota",
+            "Ninguna, ilimitada",
+            "Plan gratuito: conversiones limitadas por día"
+          ],
+          [
+            "Sin conexión",
+            "Solo en una pestaña ya abierta",
+            "Requiere red"
+          ],
+          [
+            "Lotes",
+            "Ilimitado, del lado del cliente",
+            "Limitado por el plan"
+          ],
+          [
+            "Amplitud de formatos",
+            "14 entradas × 4 salidas (docx, odt, epub, html, csv, rst, latex, org, ipynb, …)",
+            "Más de 1000 pares de formatos"
+          ],
+          [
+            "Fidelidad",
+            "Pandoc WASM — mismo motor que la CLI",
+            "Varía según la ruta de conversión"
+          ],
+          [
+            "Precio",
+            "Gratis",
+            "Plan gratuito, luego de pago"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "La diferencia de privacidad, concretamente",
+          "body": [
+            "Los convertidores del lado del servidor deben recibir tu documento para convertirlo. Para el borrador de un blog público está bien; para una especificación bajo NDA o datos internos sensibles es una cuestión de política que preferirías no plantear.",
+            "La conversión en el navegador elimina la cuestión: la pestaña de red se mantiene vacía mientras tu archivo se analiza, convierte y empaqueta localmente."
+          ]
+        },
+        {
+          "h2": "Cuándo gana CloudConvert",
+          "body": [
+            "Formatos binarios heredados: .doc, .xls, .ppt, Pages — Pandoc no lee estos, y tampoco ningún convertidor puramente WASM. Necesitas LibreOffice o Microsoft Word para abrirlos primero.",
+            "Archivos muy grandes o dañados: los pipelines del lado del servidor basados en LibreOffice pueden recuperar documentos que los analizadores estrictos rechazan."
+          ]
+        },
+        {
+          "h2": "Un camino intermedio",
+          "body": [
+            "Para archivos .doc heredados, ábrelos en Word o LibreOffice y guárdalos como .docx primero — luego suéltalos aquí para una conversión privada con Pandoc. Si un archivo está demasiado dañado para el análisis del lado del cliente, una conversión puntual en un servidor es una alternativa razonable — solo sabe adónde va el archivo."
+          ]
+        }
+      ],
+      "cta": "Probar Pandoc en el navegador"
+    }
+  },
+  "guide": {
+    "linkTitle": "Guía",
+    "metaTitle": "Cómo convertir Word a Markdown: guía completa (imágenes, lotes, Obsidian)",
+    "metaDescription": "Guía paso a paso: convierte .docx a Markdown en el navegador, conserva imágenes vía ZIP, conversión por lotes, pegar desde Word, añadir front matter YAML para Obsidian y solucionar .doc y fórmulas.",
+    "h1": "Cómo convertir Word a Markdown: la guía completa",
+    "intro": [
+      "Esta guía recorre cada función del convertidor, desde un simple arrastrar y soltar hasta Markdown listo para publicar con imágenes y front matter."
+    ],
+    "sections": [
+      {
+        "h2": "1. Convierte un único documento",
+        "body": [
+          "Arrastra un .docx a la zona de soltar (o haz clic para explorar). La conversión empieza de inmediato y se ejecuta en un hilo en segundo plano, así que la página se mantiene responsiva incluso con archivos grandes.",
+          "Cambia entre las pestañas de Vista previa y código Markdown para comprobar el resultado, luego cópialo o descarga el archivo .md."
+        ]
+      },
+      {
+        "h2": "2. Conserva imágenes con la descarga ZIP",
+        "body": [
+          "Por defecto, las imágenes se extraen como archivos separados y se referencian como media/image1.png dentro del Markdown — el esquema que la mayoría de generadores de sitios estáticos y las bóvedas de Obsidian esperan.",
+          "“Descargar ZIP” te da el .md más una carpeta media/ en un único archivo. Si necesitas un único archivo autocontenido, cambia Imágenes a incrustación base64 (el tamaño del archivo crece)."
+        ]
+      },
+      {
+        "h2": "3. Conversión por lotes",
+        "body": [
+          "Suelta varios archivos .docx a la vez: se ponen en cola y se convierten uno por uno, cada uno con su propio estado y tiempo transcurrido. “Descargar todo como ZIP” empaqueta cada resultado en su propia carpeta, así que las imágenes de documentos distintos nunca colisionan."
+        ]
+      },
+      {
+        "h2": "4. Pegar directamente desde Word",
+        "body": [
+          "Selecciona contenido en Word, cópialo, luego presiona Ctrl+V en cualquier lugar de esta página (fuera de los campos de entrada). El texto enriquecido del portapapeles se convierte al instante — ideal para extractos y tablas que no quieres guardar como archivo primero."
+        ]
+      },
+      {
+        "h2": "5. Salida lista para publicar",
+        "body": [
+          "Activa el front matter YAML para anteponer title, author y date leídos de las propiedades del documento — listos para Obsidian, Hugo o Jekyll.",
+          "GitHub Flavored Markdown (activado por defecto) produce tablas pipe, tachado y listas de tareas; desactívalo para CommonMark estricto."
+        ]
+      },
+      {
+        "h2": "6. Solución de problemas",
+        "body": [
+          "Los archivos .doc heredados se rechazan con un aviso: ábrelos en Word o LibreOffice y guárdalos como .docx primero.",
+          "Los archivos corruptos o protegidos con contraseña fallan con un error legible y un botón de reintentar.",
+          "Las fórmulas de Word, los cuadros de texto, los comentarios y el control de cambios no tienen equivalente en Markdown y se simplifican — consulta la comparativa de Pandoc para necesidades de alta fidelidad."
+        ]
+      },
+      {
+        "h2": "7. Privacidad",
+        "body": [
+          "Todo se ejecuta en tu navegador: sin subidas, sin cuentas, sin copia del lado del servidor de tu contenido."
+        ]
+      }
+    ],
+    "cta": "Volver al convertidor"
+  },
+  "articles": {
+    "linkTitle": "Artículos",
+    "back": "Volver a artículos",
+    "relatedTitle": "Sigue leyendo",
+    "indexTitle": "Artículos y guías",
+    "metaTitle": "Artículos — guías de Word, Markdown y Pandoc | Word→MD",
+    "metaDescription": "Guías detalladas: migración de Word a Markdown, flujos de imágenes en Obsidian, citas Pandoc y filtros Lua, privacidad de conversión en el navegador y comparativas de formatos.",
+    "indexH1": "Artículos y guías de Word→MD",
+    "indexIntro": "Artículos prácticos y detallados sobre conversión de documentos — escritos para escritores, desarrolladores, investigadores y equipos de documentación. Todo lo descrito aquí se puede hacer con las herramientas gratuitas del navegador de este sitio.",
+    "readArticle": "Leer artículo",
+    "relatedToolsTitle": "Prueba la herramienta"
+  },
+  "pandocConverter": {
+    "meta": {
+      "title": "Convertidor Pandoc online — 14 formatos en tu navegador",
+      "description": "Ejecuta el motor real de Pandoc en tu navegador mediante WebAssembly. Convierte 14 formatos de entrada a Markdown, HTML, RST o LaTeX: privado, sin subir archivos y sin API key."
+    },
+    "hero": {
+      "title": "Convertidor Universal de Documentos Pandoc",
+      "subtitle": "Se ejecuta de forma privada en tu navegador · 14 formatos de entrada · motor Pandoc WASM · Los archivos nunca salen de tu dispositivo",
+      "badge": "Motor Pandoc · máxima fidelidad"
+    },
+    "loadingEngine": "Cargando motor Pandoc…",
+    "compilingEngine": "Inicializando motor (configuración única, ~10-60s)…",
+    "cachedEngine": "Carga rápida del motor (en caché, listo en segundos)…",
+    "preparingEngine": "Preparando el motor Pandoc…",
+    "engineConversionHint": "La conversión estará disponible cuando termine la inicialización del motor. Espera un momento.",
+    "engineLoadFailed": "No se pudo cargar el motor Pandoc. Comprueba tu conexión e inténtalo de nuevo.",
+    "retryEngine": "Reintentar carga del motor",
+    "cancelConversion": "Cancelar conversión",
+    "dropzone": {
+      "title": "Suelta documentos aquí",
+      "hint": "o haz clic para explorar · docx, odt, epub, html, md, rst, latex, org, csv, tsv, mediawiki, docbook, opml, ipynb, pdf, xlsx, xls"
+    },
+    "errors": {
+      "unsupportedFormat": "Formato no admitido. Entradas admitidas: .docx, .odt, .epub, .html, .md, .rst, .tex (LaTeX), .org, .csv, .tsv, .mediawiki, .docbook, .opml, .ipynb, .xlsx, .xls y .pdf basado en texto. El .doc binario heredado debe guardarse primero como .docx."
+    },
+    "guide": [
+      {
+        "h2": "Cómo funciona la conversión con el motor Pandoc",
+        "body": [
+          "La primera conversión en esta página descarga el compilador Pandoc compilado a WebAssembly (unos 58 MB) y lo almacena en caché en tu navegador — las conversiones posteriores lo reutilizan al instante. El archivo que sueltas lo analiza un lector genuino de Pandoc en un AST de documento, luego un escritor lo procesa en el formato de salida que elegiste.",
+          "El análisis y la renderización se ejecutan en un hilo worker en segundo plano, así que la página se mantiene responsiva incluso con documentos grandes. Observa el panel de red durante una conversión: una vez cargado el motor, no hay tráfico — los documentos nunca salen de tu dispositivo.",
+          "Como los lectores y escritores son independientes, el mismo motor cubre 14 formatos de entrada y 4 formatos de salida — más la dirección inversa de Markdown a Word, ODT, HTML, RST y LaTeX."
+        ]
+      },
+      {
+        "h2": "Cómo obtener los mejores resultados de conversión",
+        "body": [
+          "Activa GitHub Flavored Markdown para tablas pipe, tachado y listas de tareas — la mayoría de destinos de publicación lo esperan. Procesa varios documentos a la vez: la descarga ZIP da a cada documento su propia subcarpeta, así que las carpetas multimedia nunca colisionan.",
+          "Activa el front matter YAML para emitir title, author y date leídos de las propiedades del documento — los generadores de sitios estáticos los recogen automáticamente.",
+          "Las opciones Pro desbloquean el procesamiento de citas (.bib más un estilo .csl), filtros Lua personalizados y una plantilla de referencia para la salida Word/ODT — todo aplicado localmente dentro del mismo worker."
+        ]
+      },
+      {
+        "h2": "Privacidad",
+        "body": [
+          "No hay cuenta, ni punto final de subida ni telemetría sobre tus archivos. Una vez cargada la página, incluso puedes apagar la red y seguir convirtiendo: el motor se ejecuta por completo en tu dispositivo."
+        ]
+      },
+      {
+        "h2": "Prueba un archivo antes de convertir el lote",
+        "body": [
+          "Este Pandoc online usa los formatos de documento de Pandoc y lectores separados para PDF de texto y Excel. Elige HTML para web o Markdown para un repositorio. Para automatizar carpetas, scripts o paquetes TeX externos, utiliza Pandoc por terminal."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes del motor Pandoc",
+      "items": [
+        {
+          "q": "¿Por qué usar el motor Pandoc?",
+          "a": "Pandoc es el estándar de facto para la conversión de documentos. Preserva notas al pie, citas y matemáticas estilo LaTeX mucho mejor que los pipelines basados en HTML — y ahora se ejecuta completamente en tu navegador vía WebAssembly, así que los archivos siguen sin salir de tu dispositivo."
+        },
+        {
+          "q": "¿Por qué la primera conversión tarda un momento?",
+          "a": "El binario WebAssembly de Pandoc (~58 MB) solo se obtiene cuando activas por primera vez una conversión en esta página. Una vez cargado, permanece en caché en el worker para todas las conversiones posteriores de la misma sesión."
+        },
+        {
+          "q": "¿En qué se diferencia del convertidor principal?",
+          "a": "Ambas páginas usan el mismo motor Pandoc WASM. La página de inicio lo presenta como una herramienta universal multiformato, mientras que esta página se centra en opciones específicas de Pandoc y casos de uso avanzados. La fidelidad y la privacidad son idénticas."
+        },
+        {
+          "q": "¿Se suben mis archivos?",
+          "a": "No. Todo se ejecuta en tu navegador: el .docx lo analiza el worker WebAssembly de Pandoc en tu dispositivo, y el panel de red se mantiene vacío durante la conversión."
+        }
+      ]
+    },
+    "entryLink": "Probar el motor Pandoc (mayor fidelidad)",
+    "cta": "Todos los conversores",
+    "formatListTitle": "Convertir otros formatos con Pandoc",
+    "relatedTitle": "Convertir a otros formatos con Pandoc",
+    "reverseOutputLabel": "Convertir Markdown a",
+    "reverseCitationsTitle": "Citas (opcional)",
+    "reverseDropzoneTitle": "Suelta archivos Markdown",
+    "reverseDropzoneHint": ".md, .markdown, .txt — convertidos al formato seleccionado en tu navegador",
+    "reversePreview": "Vista previa de salida",
+    "reversePasteLabel": "…o pega Markdown",
+    "reversePastePlaceholder": "# Tu Markdown\n\nPega contenido aquí, luego haz clic en Convertir.",
+    "reversePasteButton": "Convertir",
+    "reversePasteEmpty": "Escribe o pega algo de Markdown primero.",
+    "pasteHtmlLabel": "…o pega HTML",
+    "pasteHtmlPlaceholder": "Pega HTML aquí — copiado de una página web o de Word servirá.",
+    "pasteHtmlHint": "El HTML copiado de una página web o de Word también sirve",
+    "pasteHtmlButton": "Convertir",
+    "pasteHtmlNudge": "¿Tienes Markdown para convertir a Word?",
+    "pasteHtmlNudgeLink": "Markdown → Word/ODT",
+    "reverseQueued": "En cola…",
+    "reverseConverting": "Convirtiendo…",
+    "reverseDownloadButton": "↓ Descargar",
+    "reverseBinaryReady": "Archivo binario listo. Haz clic en descargar para guardar.",
+    "reversePrintButton": "Guardar como PDF",
+    "reversePrintHint": "Se abrirá el cuadro de diálogo de impresión de tu navegador — elige \"Guardar como PDF\" como destino. El texto sigue siendo seleccionable y se puede buscar.",
+    "reverseLoadingEngine": "Cargando motor Pandoc",
+    "reverseCompilingEngine": "Compilando motor Pandoc…",
+    "reverseCachedEngine": "Cargando motor Pandoc desde la caché…",
+    "reverseInitializing": "Inicializando…"
+  },
+  "targetPages": {
+    "markdown": {
+      "slug": "to-markdown",
+      "label": "Markdown",
+      "ext": ".md",
+      "meta": {
+        "title": "Convertidor DOCX a Markdown — Lotes, tablas e imágenes",
+        "description": "Convierte Word DOCX a Markdown por lotes con Pandoc. Conserva tablas GFM, notas al pie e imágenes; descarga el .md y los medios en un ZIP. Todo en tu navegador, sin subir archivos."
+      },
+      "hero": {
+        "title": "Convertir DOCX a Markdown",
+        "subtitle": "Convierte documentos Word a Markdown con encabezados, enlaces y tablas GFM. Descarga el archivo .md por separado o junto con las imágenes extraídas en un ZIP."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "Encabezados, tablas, notas al pie, imágenes, control de cambios"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "Estilos de párrafo, páginas maestras, multimedia incrustada"
+        },
+        {
+          "ext": ".epub",
+          "label": "Libro electrónico (epub)",
+          "note": "Estructura de capítulos, metadatos del libro, imágenes"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "Encabezados, listas, tablas, enlaces — lector HTML genuino"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "Matemáticas, entornos, citas"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "Directivas, roles, tablas"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "Titulares, propiedades, cajones"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc renderiza como tablas pipe GFM"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "Separado por tabuladores, renderizado como tablas pipe"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "Plantillas, enlaces, tablas"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "Artículos, secciones, objetos multimedia"
+        },
+        {
+          "ext": ".opml",
+          "label": "Esquemas OPML",
+          "note": "Esquemas anidados → jerarquía de encabezados"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Cuaderno Jupyter",
+          "note": "Celdas de código, salidas, celdas markdown"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo funciona la conversión",
+          "body": [
+            "Bajo el capó, esta página ejecuta el compilador Pandoc real, compilado a WebAssembly. Cuando sueltas un .docx, el lector docx de Pandoc asigna los estilos de Word a la semántica del documento — Heading 1 se convierte en un encabezado de nivel 1, los párrafos de lista se convierten en listas, y las rejillas de tablas se convierten en nodos de tabla en un árbol de sintaxis abstracta intermedio.",
+            "El escritor Markdown luego recorre ese árbol y emite GitHub Flavored Markdown: tablas pipe, bloques de código cercados, notas al pie y listas de tareas. Como el mapeo pasa por un árbol semántico en lugar de heurísticas HTML, las estructuras anidadas sobreviven mucho más limpiamente que con los convertidores de copiar y pegar.",
+            "Todo ocurre dentro de tu pestaña del navegador en un worker en segundo plano. El documento nunca se sube — puedes observar cómo el panel de red se mantiene vacío mientras un informe de 50 MB se convierte."
+          ]
+        },
+        {
+          "h2": "Problemas comunes y cómo solucionarlos",
+          "body": [
+            "Los archivos .doc binarios heredados no se aceptan — ábrelos en Word o LibreOffice y guárdalos como .docx primero. Los archivos protegidos con contraseña deben desbloquearse antes de la conversión.",
+            "Las imágenes se extraen en una carpeta media/ junto al archivo .md. Usa la descarga ZIP para obtener ambos juntos, o cambia el modo de imagen a incrustación base64 cuando necesites un único archivo autocontenido para Obsidian o un CMS que no admite activos externos.",
+            "Los comentarios y el control de cambios no tienen equivalente en Markdown y se resuelven como texto sin formato. Acepta o rechaza las revisiones en Word primero si quieres un resultado limpio. Las ecuaciones se simplifican a texto — para documentos con muchas matemáticas, conviértelos a LaTeX en su lugar.",
+            "¿Convirtiendo CSV o TSV? Pandoc trata la primera fila como encabezado y renderiza una tabla pipe, que es exactamente lo que GitHub renderiza. Mantén GFM activado en el panel de opciones para esto."
+          ]
+        },
+        {
+          "h2": "Quién usa esta página",
+          "body": [
+            "Personas que toman notas moviendo archivos de Word a bóvedas de Obsidian o Logseq, donde la convención media/image1.png mantiene las referencias válidas cuando los archivos llegan a la bóveda.",
+            "Equipos de documentación que migran especificaciones heredadas a MkDocs, Docusaurus o wikis de GitHub, y blogueros que exportan borradores desde Word para publicar en generadores de sitios estáticos como Hugo, Jekyll o Astro."
+          ]
+        },
+        {
+          "h2": "Conversión por lotes para pipelines de IA y documentación",
+          "body": [
+            "Suelta varios archivos DOCX a la vez y cada uno se encola y convierte de forma independiente. La descarga ZIP mantiene cada documento en su propia carpeta con sus archivos multimedia, así que un lote de informes Word llega listo para indexar.",
+            "Para flujos de recuperación o LLM, activa la opción optimizada para LLM y así obtendrás párrafos de una línea, y activa el front matter para llevar título, autor y fecha desde las propiedades del documento. Mantén GFM activado para que las tablas sobrevivan como tablas de tuberías; la salida se puede dividir por encabezados sin reparar antes los saltos de línea."
+          ]
+        },
+        {
+          "h2": "Citas, referencias y estilos CSL",
+          "body": [
+            "Si tu documento de Word incluye citas de Zotero, EndNote o Mendeley, Pandoc las lee como campos de cita y puede convertirlas en una lista de referencias formateada. Abre la sección Pro del panel de opciones y añade tu bibliografía — BibTeX (.bib), CSL-JSON (.json) o RIS (.ris) — y, opcionalmente, un estilo CSL (.csl). Las marcas como [@smith2020] se cruzan con esa biblioteca y se genera una sección References automáticamente.",
+            "El procesamiento de citas se ejecuta con citeproc dentro del mismo motor WebAssembly, así que los archivos de bibliografía y estilo también permanecen en tu navegador. Puedes cargar un estilo CSL del repositorio de Zotero para ajustarte al formato de una revista; si lo dejas vacío se usa Chicago author-date. Si una clave no se puede resolver, el convertidor ahora muestra un error en lugar de escribir “smith2020?” en silencio."
+          ]
+        },
+        {
+          "h2": "Prueba un archivo Word antes de convertir muchos",
+          "body": [
+            "Revisa encabezados, listas anidadas y valores de una tabla de ejemplo. Si contiene imágenes, descarga el ZIP. Comprueba en Word los cambios controlados, cuadros de texto u otros elementos que Markdown no representa."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes de convertir a Markdown",
+        "items": [
+          {
+            "q": "¿Qué formatos puedo convertir a Markdown?",
+            "a": "14 formatos: docx, odt, epub, html, latex, rst, org, csv, tsv, mediawiki, docbook, opml, ipynb y el propio Markdown. Todos gestionados por el motor Pandoc — el estándar de facto para la conversión de documentos."
+          },
+          {
+            "q": "¿Por qué usar Pandoc en lugar de Turndown o Mammoth?",
+            "a": "Pandoc tiene lectores genuinos para cada formato — no heurísticas basadas en HTML. Entiende entornos de matemáticas LaTeX, árboles de capítulos EPUB, propiedades de Org-mode y semántica de DocBook directamente. El resultado es Markdown más limpio, especialmente para documentos complejos."
+          },
+          {
+            "q": "¿Se suben mis archivos a un servidor?",
+            "a": "Nunca. Pandoc se ejecuta como un binario WebAssembly en tu navegador. La pestaña de red se mantiene vacía durante la conversión — tus documentos nunca salen de tu dispositivo."
+          },
+          {
+            "q": "¿Conserva las imágenes?",
+            "a": "Sí. Para docx, odt, epub e ipynb, las imágenes se extraen a una carpeta media/ y se referencian en el Markdown. Puedes descargar todo como un ZIP, o cambiar a incrustación base64 para un único archivo autocontenido."
+          },
+          {
+            "q": "¿Puedo convertir varios archivos a la vez?",
+            "a": "Sí. Suelta varios archivos a la vez — se ponen en cola y se convierten uno por uno, cada uno con su propio estado. Descarga todos los resultados como un ZIP."
+          },
+          {
+            "q": "¿Gestiona GFM (GitHub Flavored Markdown)?",
+            "a": "Sí, GFM está activado por defecto — tablas pipe, tachado, listas de tareas y bloques de código cercados. Desactívalo para salida CommonMark estricta."
+          },
+          {
+            "q": "¿Puedo convertir un documento de Word con citas y obtener una lista de referencias?",
+            "a": "Sí. En la sección Pro, añade la bibliografía que corresponda a las claves de cita (BibTeX, CSL-JSON o RIS) y, si quieres, un estilo CSL. El citeproc de Pandoc resuelve las citas y añade una sección References, todo en tu navegador y sin subir la bibliografía."
+          },
+          {
+            "q": "¿Qué bibliografías y estilos de cita se admiten?",
+            "a": "Bibliografías BibTeX (.bib), CSL-JSON (.json) y RIS (.ris), además de cualquier estilo CSL 1.0 (.csl), como APA, MLA, Chicago o el de una revista concreta del repositorio de Zotero. En los archivos RIS, las claves de cita provienen del campo ID."
+          }
+        ]
+      }
+    },
+    "html": {
+      "slug": "to-html",
+      "label": "HTML",
+      "ext": ".html",
+      "meta": {
+        "title": "Convertir Word a HTML — Gratis, sin subir archivos",
+        "description": "Convierte Word .docx a HTML limpio online. Conserva títulos, tablas, enlaces y notas; descarga HTML e imágenes en ZIP. Procesamiento local en el navegador."
+      },
+      "hero": {
+        "title": "Convertir Word a HTML",
+        "subtitle": "Convierte un documento Word (.docx) a HTML con encabezados, enlaces, tablas y notas al pie. Revisa la vista previa y descarga el HTML con las imágenes extraídas."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "Encabezados, tablas, notas al pie, imágenes, control de cambios"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "Estilos de párrafo, páginas maestras, multimedia incrustada"
+        },
+        {
+          "ext": ".epub",
+          "label": "Libro electrónico (epub)",
+          "note": "Estructura de capítulos, metadatos del libro, imágenes"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "Encabezados, listas, tablas, enlaces — lector HTML genuino"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "Matemáticas, entornos, citas"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "Directivas, roles, tablas"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "Titulares, propiedades, cajones"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc renderiza como tablas pipe GFM"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "Separado por tabuladores, renderizado como tablas pipe"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "Plantillas, enlaces, tablas"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "Artículos, secciones, objetos multimedia"
+        },
+        {
+          "ext": ".opml",
+          "label": "Esquemas OPML",
+          "note": "Esquemas anidados → jerarquía de encabezados"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Cuaderno Jupyter",
+          "note": "Celdas de código, salidas, celdas markdown"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo funciona la conversión",
+          "body": [
+            "Los lectores de Pandoc analizan tu documento en un árbol semántico, y el escritor HTML lo serializa con marcado limpio y estándar: encabezados h1–h6 reales, elementos de tabla, elementos figure para imágenes con título y énfasis adecuado en lugar de sopa de estilos.",
+            "El resultado contiene el contenido del documento en HTML. Puedes abrir el archivo .html en un navegador o insertar el código en una página existente.",
+            "Como cualquier conversión en este sitio, se ejecuta en un worker WebAssembly dentro de tu navegador. Los archivos se quedan en tu dispositivo."
+          ]
+        },
+        {
+          "h2": "Problemas comunes y cómo solucionarlos",
+          "body": [
+            "El HTML es intencionadamente sin estilos — marcado semántico sin CSS. Pégalo en tu CMS o envuélvelo en tu propia hoja de estilos, y aplica tus propias clases después de la conversión si necesitas estilos inline.",
+            "Las matemáticas LaTeX se pueden renderizar con MathJax, KaTeX o MathML — elige el método en el panel de opciones antes de convertir, o déjalo sin formato si tu sistema destino renderiza las matemáticas por sí mismo.",
+            "Los bloques de código cercados se resaltan sintácticamente por Pandoc usando el tema que selecciones. Las imágenes se referencian por ruta relativa; usa la descarga ZIP al convertir docx para que la carpeta media/ viaje con el archivo HTML."
+          ]
+        },
+        {
+          "h2": "Quién usa esta página",
+          "body": [
+            "Escritores que pegan contenido formateado de Word en editores de CMS que aceptan HTML, equipos de soporte que convierten manuales en artículos de centro de ayuda, y desarrolladores que incrustan fragmentos de documentación generada en aplicaciones web o boletines por correo."
+          ]
+        },
+        {
+          "h2": "Comprueba el HTML antes de pegarlo en tu web",
+          "body": [
+            "Un título de nivel 1 de Word debería convertirse en un encabezado HTML. Comprueba enlaces, listas y filas de tablas en la vista previa. Descarga un ZIP si necesitas conservar las imágenes extraídas. La maquetación y todos los estilos de Word no se reproducen exactamente."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes de convertir a HTML",
+        "items": [
+          {
+            "q": "¿Qué incluye la descarga en HTML?",
+            "a": "La descarga incluye el código HTML del documento. Puedes insertarlo en una página web o pegarlo en tu CMS. Si el archivo Word contiene imágenes, descarga el ZIP para obtener el HTML y las imágenes juntos."
+          },
+          {
+            "q": "¿Puedo convertir documentos de Word a HTML?",
+            "a": "Sí. Suelta un .docx y selecciona salida HTML. Encabezados, tablas, notas al pie e imágenes se preservan. El resultado es HTML semántico limpio, no el desastre de exportación de Word."
+          },
+          {
+            "q": "¿Qué pasa con las matemáticas LaTeX?",
+            "a": "Pandoc puede renderizar matemáticas LaTeX como MathJax, KaTeX, MathML o texto sin formato. Elige el método de renderizado en el panel de opciones."
+          },
+          {
+            "q": "¿Admite resaltado de sintaxis?",
+            "a": "Sí. Pandoc resalta los bloques de código cercados usando un tema de sintaxis que puedes seleccionar — pygments, kate, monochrome y más."
+          }
+        ]
+      }
+    },
+    "rst": {
+      "slug": "to-rst",
+      "label": "reStructuredText",
+      "ext": ".rst",
+      "meta": {
+        "title": "Convertir Word a reStructuredText — Conversor (14 formatos)",
+        "description": "Convierte docx, odt, epub, html, latex y más a reStructuredText limpio en tu navegador. Motor Pandoc WASM, 100% privado, sin subidas."
+      },
+      "hero": {
+        "title": "Convertir a reStructuredText",
+        "subtitle": "Convierte 14 formatos de documento en reStructuredText listo para Sphinx. El escritor RST de Pandoc gestiona directivas, roles y tablas — ideal para proyectos de documentación Python."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "Encabezados, tablas, notas al pie, imágenes, control de cambios"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "Estilos de párrafo, páginas maestras, multimedia incrustada"
+        },
+        {
+          "ext": ".epub",
+          "label": "Libro electrónico (epub)",
+          "note": "Estructura de capítulos, metadatos del libro, imágenes"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "Encabezados, listas, tablas, enlaces — lector HTML genuino"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "Matemáticas, entornos, citas"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "Directivas, roles, tablas"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "Titulares, propiedades, cajones"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc renderiza como tablas pipe GFM"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "Separado por tabuladores, renderizado como tablas pipe"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "Plantillas, enlaces, tablas"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "Artículos, secciones, objetos multimedia"
+        },
+        {
+          "ext": ".opml",
+          "label": "Esquemas OPML",
+          "note": "Esquemas anidados → jerarquía de encabezados"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Cuaderno Jupyter",
+          "note": "Celdas de código, salidas, celdas markdown"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo funciona la conversión",
+          "body": [
+            "El escritor RST de Pandoc asigna el árbol del documento a las convenciones de reStructuredText: los niveles de encabezado se convierten en estilos de subrayado consistentes, las listas de viñetas se convierten en guiones, las listas de definición conservan su estructura, y las tablas se emiten en sintaxis grid o simple según su complejidad.",
+            "Como el escritor se dirige a RST estándar, la salida entra directamente en proyectos Sphinx — toctrees, directivas code-block y notas se procesan sin arreglos manuales. Esta es la ruta más rápida de una especificación de Word a una página de Read the Docs.",
+            "La conversión se ejecuta completamente en tu navegador vía WebAssembly. Nada se sube."
+          ]
+        },
+        {
+          "h2": "Problemas comunes y cómo solucionarlos",
+          "body": [
+            "RST es más estricto que Markdown con los subrayados de encabezado, pero Pandoc los genera de forma consistente — si reestructuras los niveles de encabezado a mano después, mantén las longitudes de subrayado al menos tan largas como el texto del título.",
+            "El contenido de Word no lleva semántica de referencia cruzada, así que roles como :ref: o :doc: no se inventan para ti — añádelos después de la conversión. Los bloques de código pueden necesitar un lenguaje explícito tras la directiva code-block para que Pygments los resalte.",
+            "Las tablas de Word muy anchas pueden exceder la anchura de cuadrícula legible de RST; considera dividirlas o convertir la sección en una list-table después."
+          ]
+        },
+        {
+          "h2": "Quién usa esta página",
+          "body": [
+            "Equipos Python que migran documentos de requisitos y diseños a Sphinx, mantenedores que mueven exportaciones de wiki a Read the Docs, y redactores técnicos que preparan reStructuredText para proyectos que se estandarizan en docutils en lugar de Markdown."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes de convertir a RST",
+        "items": [
+          {
+            "q": "¿Es la salida compatible con Sphinx?",
+            "a": "Sí. El escritor RST de Pandoc produce reStructuredText estándar que Sphinx procesa directamente — directivas, roles y bloques de código funcionan."
+          },
+          {
+            "q": "¿Puedo convertir documentos de Word a RST?",
+            "a": "Sí. Suelta un .docx, selecciona salida reStructuredText y obtén archivos .rst listos para Sphinx. Encabezados, tablas y notas al pie se preservan."
+          },
+          {
+            "q": "¿Por qué querría RST en lugar de Markdown?",
+            "a": "RST admite directivas (.. note::, .. code-block::), roles (:ref:, :doc:) y tablas extendidas — funciones que Markdown no tiene. Es el estándar para documentación Python y científica."
+          }
+        ]
+      }
+    },
+    "latex": {
+      "slug": "to-latex",
+      "label": "LaTeX",
+      "ext": ".tex",
+      "meta": {
+        "title": "Convertir Word a LaTeX y descargar el archivo .tex",
+        "description": "Convierte Word (.docx), Markdown y otros formatos a LaTeX en tu navegador. Descarga el código .tex para usarlo en Overleaf o en tu editor TeX."
+      },
+      "hero": {
+        "title": "Convertir Word a LaTeX",
+        "subtitle": "Obtén código .tex editable a partir de un documento Word. Pandoc convierte encabezados, tablas, notas al pie y ecuaciones. Revisa el código antes de compilarlo."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "Encabezados, tablas, notas al pie, imágenes, control de cambios"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "Estilos de párrafo, páginas maestras, multimedia incrustada"
+        },
+        {
+          "ext": ".epub",
+          "label": "Libro electrónico (epub)",
+          "note": "Estructura de capítulos, metadatos del libro, imágenes"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "Encabezados, listas, tablas, enlaces — lector HTML genuino"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "Matemáticas, entornos, citas"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "Directivas, roles, tablas"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "Titulares, propiedades, cajones"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc renderiza como tablas pipe GFM"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "Separado por tabuladores, renderizado como tablas pipe"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "Plantillas, enlaces, tablas"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "Artículos, secciones, objetos multimedia"
+        },
+        {
+          "ext": ".opml",
+          "label": "Esquemas OPML",
+          "note": "Esquemas anidados → jerarquía de encabezados"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Cuaderno Jupyter",
+          "note": "Celdas de código, salidas, celdas markdown"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo funciona la conversión",
+          "body": [
+            "El escritor LaTeX de Pandoc convierte el árbol del documento en fuente compilable: los encabezados de Word se convierten en comandos section y subsection, las tablas en entornos tabular, las notas al pie en comandos footnote, y el texto enfatizado en una llamada emph.",
+            "El title, author y date leídos de las propiedades del documento se emiten como comandos title, author y date, así que añadir una línea maketitle en tu preámbulo basta para una página de título.",
+            "La conversión se ejecuta en tu navegador — la fuente LaTeX la genera localmente el motor WebAssembly y nunca toca un servidor."
+          ]
+        },
+        {
+          "h2": "Problemas comunes y cómo solucionarlos",
+          "body": [
+            "Compila con xelatex o lualatex en lugar de pdflatex si tu documento contiene scripts no latinos o texto CJK — la salida de pandoc es UTF-8 y espera un motor compatible con Unicode.",
+            "Las imágenes se referencian con rutas relativas e includegraphics, así que mantén la carpeta media/ extraída junto al archivo .tex al compilar, o usa la descarga ZIP que empaqueta ambos.",
+            "Las tablas muy largas se emiten como longtable para que se dividan entre páginas. Si una tabla desborda la anchura de columna, añade una anulación basada en tabularx o reduce el tamaño de fuente en tu plantilla.",
+            "Para citas, pasa el mismo references.bib a través de la opción de cita en la sección Pro para que los comandos cite se resuelvan en una bibliografía."
+          ]
+        },
+        {
+          "h2": "Quién usa esta página",
+          "body": [
+            "Investigadores que redactan manuscritos en Word y necesitan un esqueleto LaTeX listo para arXiv o revistas, estudiantes que convierten apuntes de clase en capítulos de tesis, e ingenieros que generan informes LaTeX desde herramientas basadas en Word."
+          ]
+        },
+        {
+          "h2": "Revisa el archivo TEX antes de compilar",
+          "body": [
+            "Comprueba los caracteres especiales, citas, fórmulas y rutas de las imágenes. La herramienta genera código LaTeX, no un entorno TeX completo. Guarda las imágenes extraídas en las carpetas indicadas antes de compilar en local."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes de convertir a LaTeX",
+        "items": [
+          {
+            "q": "¿Puedo convertir documentos de Word a LaTeX?",
+            "a": "Sí. Suelta un .docx, selecciona salida LaTeX. Los encabezados se convierten en \\section{}, las tablas en tabular, y las notas al pie en \\footnote{}. El resultado compila con pdflatex o xelatex."
+          },
+          {
+            "q": "¿Gestiona matemáticas?",
+            "a": "Perfectamente. Si tu fuente tiene matemáticas LaTeX (p. ej. un archivo HTML con MathJax), Pandoc preserva los entornos matemáticos. El editor de ecuaciones de Word se asigna al modo matemático LaTeX."
+          },
+          {
+            "q": "¿Puedo usar esto para artículos académicos?",
+            "a": "Sí. El escritor LaTeX de Pandoc produce LaTeX limpio y compilable con estructura de documento adecuada. Añade tu propio preámbulo y bibliografía para una salida lista para publicar."
+          }
+        ]
+      }
+    }
+  },
+  "pdfPage": {
+    "slug": "pdf-to-markdown",
+    "label": "PDF a Markdown",
+    "ext": ".pdf",
+    "meta": {
+      "title": "Convertir PDF a Markdown con tablas y encabezados",
+      "description": "Extrae texto, encabezados, listas y tablas de un PDF a un archivo .md en tu navegador. Para un PDF escaneado, usa la herramienta OCR."
+    },
+    "hero": {
+      "title": "Convertir PDF a Markdown",
+      "subtitle": "Añade un PDF con texto seleccionable y descarga un archivo Markdown. Revisa las tablas y el orden de lectura de las columnas en la vista previa. Si el PDF es un escaneo, usa el reconocimiento de texto (OCR)."
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "PDF basado en texto",
+        "note": "PDFs digitales nativos — informes, artículos, especificaciones, facturas"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF mixto",
+        "note": "Las páginas de texto se convierten; las páginas solo de imágenes se marcan para OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF escaneado",
+        "note": "Sin capa de texto extraíble: usa el OCR de imágenes y PDF."
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF multicolumna",
+        "note": "Orden de lectura reconstruido a través de columnas estilo periódico"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Cómo funciona la conversión de PDF a Markdown",
+        "body": [
+          "PDF es un formato de impresión, no un formato de documento — almacena glifos pintados en coordenadas, sin concepto de encabezados, párrafos o tablas. Un convertidor tiene que reconstruir la semántica desde la geometría: los tamaños de fuente se convierten en niveles de encabezado, los rectángulos alineados se convierten en celdas de tabla, las posiciones de columna se convierten en orden de lectura.",
+          "Esta página ejecuta el motor pdf-inspector, un analizador Rust compilado a WebAssembly. Clasifica primero tu PDF (basado en texto, escaneado o mixto), decodifica fuentes incrustadas a través de ToUnicode CMaps (CJK incluido), reconstruye el orden de lectura para diseños multicolumna, y recupera la estructura de tablas a partir de rejillas de rectángulos y líneas — luego emite GitHub Flavored Markdown.",
+          "Todo se ejecuta localmente en tu pestaña del navegador. El PDF nunca sale de tu dispositivo — sin subidas, sin cuentas, sin procesamiento en servidor."
+        ]
+      },
+      {
+        "h2": "Cómo obtener los mejores resultados de conversión",
+        "body": [
+          "Prueba a seleccionar y copiar una frase en tu lector de PDF. Si es un escaneo, abre el OCR de imágenes y PDF y elige el idioma del documento. Si el PDF mezcla texto y escaneos, revisa las páginas indicadas; es posible que solo obtengas parte del documento.",
+          "Activa la opción \"Optimizar para LLM/IA\" para cambiar la salida al perfil compacto: menos tokens de relleno, párrafos de una sola línea y marcadores de página que puedes usar para citas. Esta es la configuración recomendada al alimentar documentos a ChatGPT, Claude o un pipeline RAG.",
+          "En un PDF de prueba, una tabla sencilla con Item / Qty produjo una tabla Markdown con Paper | 3. La línea a. Check totals, que estaba debajo de 1. Review con sangría, salió sin una jerarquía fiable. Compara la sangría de las listas y las filas de las tablas con el original."
+        ]
+      },
+      {
+        "h2": "Quién usa PDF a Markdown",
+        "body": [
+          "Ingenieros de IA que preparan contexto para pipelines RAG — la estructura Markdown da a los fragmentadores límites naturales, y el perfil compacto reduce el coste de tokens en cada solicitud.",
+          "Investigadores y analistas que mueven artículos, informes financieros y facturas a Obsidian, Notion o repositorios docs-as-code versionados, donde Markdown hace diffs limpios y se renderiza en todas partes."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes de PDF a Markdown",
+      "items": [
+        {
+          "q": "¿Se sube mi PDF a un servidor?",
+          "a": "La primera vez se pueden descargar los motores y los datos de idioma del OCR. Son recursos de la aplicación; el documento se procesa en tu dispositivo, sin subirlo."
+        },
+        {
+          "q": "¿Conserva las tablas?",
+          "a": "Las tablas con cuadrículas claras suelen convertirse en tablas Markdown. Las celdas combinadas, los cambios de página y las sangrías son aproximaciones; comprueba la salida."
+        },
+        {
+          "q": "¿Puede convertir PDFs escaneados?",
+          "a": "Para un escaneo usa el OCR de imágenes y PDF del sitio, que reconoce las páginas en tu navegador. El conversor de texto no ejecuta OCR automáticamente y señala las páginas que pueden necesitarlo."
+        },
+        {
+          "q": "¿Gestiona diseños multicolumna?",
+          "a": "Sí. El analizador de diseño reconstruye el orden lógico de lectura a partir de las coordenadas de texto, así que los artículos académicos a dos columnas y los PDFs estilo boletín salen en la secuencia correcta."
+        },
+        {
+          "q": "¿Qué pasa con PDFs en chino y otros CJK?",
+          "a": "El motor incrusta mapas de caracteres CJK (ToUnicode CMaps), así que el texto chino, japonés y coreano se decodifica correctamente sin fuentes del sistema."
+        },
+        {
+          "q": "¿Puedo convertir PDF a HTML, RST o LaTeX?",
+          "a": "Sí. Elige el formato de salida en el convertidor — el PDF se convierte primero a Markdown, luego se canaliza a través del motor Pandoc a tu formato destino, todo en tu navegador."
+        },
+        {
+          "q": "¿Conserva las listas anidadas?",
+          "a": "Puede recuperar el texto, pero la sangría de una página PDF no garantiza la jerarquía de la lista. Revisa el Markdown y la vista previa antes de publicarlo."
+        }
+      ]
+    }
+  },
+  "xlsxPage": {
+    "slug": "excel-to-markdown",
+    "label": "Excel a Markdown",
+    "ext": ".xlsx .xls",
+    "meta": {
+      "title": "Excel a Markdown — Conversor gratis para todas las hojas",
+      "description": "Convierte hojas xlsx y xls en tablas Markdown limpias en tu navegador — todas las hojas, celdas combinadas expandidas, sin subidas. Motor SheetJS."
+    },
+    "hero": {
+      "title": "Conversor de Excel a Markdown",
+      "subtitle": "Suelta un libro .xlsx o .xls y obtén tablas Markdown estilo GitHub — cada hoja exportada con su nombre como encabezado, celdas combinadas expandidas, fechas y números exactamente como los muestra Excel. Con el motor SheetJS que se ejecuta completamente en tu navegador."
+    },
+    "supportedFormats": [
+      {
+        "ext": ".xlsx",
+        "label": "Libro de Excel (xlsx)",
+        "note": "Formato Excel 2007+ — todas las hojas convertidas en una pasada"
+      },
+      {
+        "ext": ".xls",
+        "label": "Excel heredado (xls)",
+        "note": "Formato binario Excel 97–2003, totalmente compatible"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "Celdas combinadas",
+        "note": "Expandidas en valores repetidos — las tablas Markdown no tienen sintaxis de combinación"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "Fórmulas",
+        "note": "Convertidas a su último valor calculado, tal como se muestra en Excel"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Cómo funciona la conversión de Excel a Markdown",
+        "body": [
+          "Los libros de Excel son paquetes binarios o XML ricos: varias hojas de cálculo, rangos de celdas combinadas, fórmulas, números de serie de fechas y formatos de visualización. Las tablas Markdown son deliberadamente simples: filas y columnas de texto plano. Un buen conversor debe salvar esa brecha con fidelidad.",
+          "Esta página usa el motor SheetJS Community Edition para leer el libro: cada hoja se convierte en una cuadrícula de filas usando el texto que el propio Excel muestra (fechas como 15/1/26, moneda, porcentajes), los rangos combinados se expanden para que cada celda lleve el valor combinado y las hojas vacías se omiten. La cuadrícula se convierte después en tablas de tubería GitHub Flavored Markdown por el motor Pandoc, todo en una pasada.",
+          "Todo se ejecuta localmente en la pestaña de tu navegador. El libro nunca sale de tu dispositivo: sin subidas, sin cuentas, sin procesamiento en servidor. La propia biblioteca SheetJS solo se descarga cuando realmente sueltas un archivo Excel."
+        ]
+      },
+      {
+        "h2": "Varias hojas, celdas combinadas y fechas",
+        "body": [
+          "Por defecto se exportan todas las hojas, cada una precedida por su nombre como encabezado. Si solo necesitas la primera hoja, cambia la opción «Hojas de cálculo (Excel)» en el panel del conversor.",
+          "Las celdas combinadas no tienen equivalente en la sintaxis de tablas Markdown, así que el conversor copia el valor combinado en cada celda del rango: un encabezado combinado «Ventas 2026» que abarca tres columnas aparece en las tres. Así la tabla se mantiene rectangular y lista para pegar en GitHub, Notion y Obsidian.",
+          "Las fechas, horas y números se exportan exactamente como los muestra Excel, no como valores de serie sin procesar: lo que ves en la hoja de cálculo es lo que cae en la celda Markdown."
+        ]
+      },
+      {
+        "h2": "Quién usa Excel a Markdown",
+        "body": [
+          "Desarrolladores y redactores técnicos que mueven tablas de especificaciones, matrices de precios y comparativas de funciones desde hojas de cálculo a repositorios docs-as-code, donde Markdown genera diffs limpios en git.",
+          "Ingenieros de IA que alimentan datos tabulares a ChatGPT, Claude o una pipeline RAG: las tablas de tubería son el formato que los LLM analizan con más fiabilidad. Activa la opción «Optimizar para LLM / IA» para obtener el perfil de salida compacto."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes sobre Excel a Markdown",
+      "items": [
+        {
+          "q": "¿Se sube mi archivo Excel a un servidor?",
+          "a": "Nunca. El motor SheetJS se ejecuta en la pestaña de tu navegador y el libro se analiza localmente. El panel de red no muestra tráfico de subida durante la conversión: la única descarga es el código de la biblioteca."
+        },
+        {
+          "q": "¿Qué pasa con las celdas combinadas?",
+          "a": "Las tablas Markdown no pueden expresar celdas combinadas, así que el conversor las expande: cada celda de un rango combinado recibe el valor combinado. La tabla resultante se mantiene rectangular y se renderiza correctamente en GitHub, Notion y Obsidian."
+        },
+        {
+          "q": "¿Se convierten las fórmulas?",
+          "a": "Las fórmulas se exportan como su último valor calculado, el mismo texto que Excel muestra en la celda. La fórmula en sí (=SUMA(A1:A10)) no se conserva, porque Markdown no tiene sintaxis de fórmulas."
+        },
+        {
+          "q": "¿Qué pasa con varias hojas de cálculo?",
+          "a": "Todas las hojas se convierten en una pasada, cada una precedida por su nombre como encabezado; las hojas vacías se omiten. Usa la opción «Hojas de cálculo (Excel)» en el panel del conversor si solo quieres la primera hoja."
+        },
+        {
+          "q": "¿Cómo se tratan las fechas y los números?",
+          "a": "Exactamente como los muestra Excel: una celda que muestra 15/1/26 o 1.234,00 € cae en la tabla Markdown como ese mismo texto, no como un número de serie sin procesar."
+        },
+        {
+          "q": "¿Puedo convertir Excel a HTML, RST o LaTeX?",
+          "a": "Sí. Elige el formato de salida en el conversor: el libro se convierte primero en una cuadrícula de tabla Markdown y luego el motor Pandoc lo renderiza a tu formato de destino, todo en tu navegador."
+        }
+      ]
+    }
+  },
+  "ocrTool": {
+    "languageLabel": "Idioma del OCR",
+    "dropTitle": "Suelta imágenes o un PDF escaneado",
+    "dropHint": "PNG, JPG, WebP, BMP, GIF, TIFF o PDF — se admiten PDF de varias páginas",
+    "queued": "En cola…",
+    "loadingOcrEngine": "Cargando motor OCR",
+    "renderingPage": "Renderizando página {n} de {total}…",
+    "recognizingPage": "Reconociendo página {n} de {total}…",
+    "converting": "Convirtiendo la salida…",
+    "downloadButton": "↓ Descargar",
+    "preview": "Vista previa del texto reconocido",
+    "structureLabel": "Disposición de salida",
+    "structureOn": "Estructurada: reconstruir tablas",
+    "structureOff": "Solo texto plano",
+    "structureHint": "En el modo estructurado, las filas separadas por huecos de columna claros se reconstruyen como tablas Markdown. Las disposiciones dudosas se mantienen como líneas de texto, así que vuelve al modo simple si la detección falla.",
+    "preprocessLabel": "Preprocesado de imagen",
+    "preprocessHint": "Escala de grises + estirado de contraste elimina los colores del resaltado de sintaxis y mejora el reconocimiento de texto en código y escaneos en color, sin destruir el anti-aliasing.",
+    "note": "La primera vez se descargan los datos de idioma del OCR (unos 2–15 MB) desde un CDN; tu navegador los guarda en caché después. Las imágenes y los PDFs en sí nunca se suben."
+  },
+  "ocrPage": {
+    "slug": "image-to-markdown",
+    "label": "OCR de Imagen y PDF a Markdown",
+    "ext": ".png .jpg .pdf",
+    "meta": {
+      "title": "Convertir imágenes y PDF escaneados a Markdown con OCR",
+      "description": "Extrae texto de imágenes y PDF escaneados a Markdown con OCR gratuito en tu navegador. Elige el idioma del documento y descarga el archivo .md."
+    },
+    "hero": {
+      "title": "Convertir imágenes y PDF escaneados a Markdown",
+      "subtitle": "Añade una imagen o un PDF escaneado y elige el idioma del texto. Ejecuta el reconocimiento de texto (OCR) y revisa el resultado antes de descargarlo. Tus archivos se quedan en tu dispositivo.",
+      "badge": "OCR · tesseract.js · en el navegador · privado"
+    },
+    "guide": [
+      {
+        "h2": "Cómo funciona el OCR en el navegador",
+        "body": [
+          "El OCR — reconocimiento óptico de caracteres — convierte píxeles en texto. La calidad del resultado depende de lo limpia que sea la fuente: las páginas escaneadas, las fotos de documentos hechas con el móvil y las capturas de pantalla tienen distintas cantidades de ruido, inclinación y desenfoque.",
+          "Esta página ejecuta dos motores de forma local. Los PDFs escaneados se renderizan página a página en un lienzo con pdf.js; después, cada página — o cada imagen que sueltes — la reconoce Tesseract compilado a WebAssembly. Ambos se ejecutan dentro de la pestaña de tu navegador, así que el archivo que elijas nunca se sube.",
+          "Las páginas reconocidas se combinan en un único documento Markdown. Si eliges HTML, RST o LaTeX como salida, el Markdown se canaliza a través del motor Pandoc hasta tu formato destino — todo sigue en tu dispositivo."
+        ]
+      },
+      {
+        "h2": "Cómo obtener resultados de OCR precisos",
+        "body": [
+          "Escanea a 300 DPI o más y mantén la página recta. La baja resolución y la inclinación pronunciada son las dos mayores causas de caracteres mal leídos; el motor renderiza cada página hasta 2200 px en su lado más largo para dar al reconocedor suficiente detalle.",
+          "Elige el idioma que coincida con el documento. El reconocedor carga un modelo de idioma cada vez, y pedir el script equivocado (inglés en un escaneo en alemán, por ejemplo) aumenta tanto la tasa de error como el tiempo de procesamiento.",
+          "El modo estructurado intenta reconstruir tablas sencillas, encabezados y listas a partir de las posiciones de las palabras. Si hay formularios complejos o columnas dudosas, cambia a texto plano y reorganiza el resultado; revisa cifras, nombres y referencias."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes sobre el OCR de Imagen y PDF",
+      "items": [
+        {
+          "q": "¿Se suben mis imágenes a un servidor?",
+          "a": "La primera vez se pueden descargar los motores y los datos de idioma del OCR. Son recursos de la aplicación; el documento se procesa en tu dispositivo, sin subirlo."
+        },
+        {
+          "q": "¿Qué idiomas puede reconocer?",
+          "a": "Inglés, alemán, francés, español, italiano, portugués, chino simplificado y japonés. Elegir el idioma propio del documento en el desplegable de idioma del OCR da la mejor precisión."
+        },
+        {
+          "q": "¿Puede leer PDFs escaneados?",
+          "a": "Sí. Los PDFs de varias páginas se renderizan página a página y se reconocen en orden — justo el caso que la página de PDF a Markdown señala como necesitado de OCR."
+        },
+        {
+          "q": "¿Conserva el diseño original?",
+          "a": "No conserva la maqueta exacta. El modo estructurado puede recuperar tablas claras y listas simples; el modo texto plano no reconstruye la disposición. Hay que revisar celdas combinadas y documentos de varias columnas."
+        },
+        {
+          "q": "¿Qué precisión tiene?",
+          "a": "Depende de la fuente. Un escaneo nítido a 300 DPI suele ser excelente; una foto borrosa hecha con el móvil o una página inclinada necesitarán correcciones. Una mayor resolución y el idioma correcto dan las mayores mejoras."
+        }
+      ]
+    }
+  },
+  "pdfOutPage": {
+    "slug": "markdown-to-pdf",
+    "label": "Markdown a PDF",
+    "ext": ".pdf",
+    "meta": {
+      "title": "Convertir Markdown a PDF con texto o un archivo .md",
+      "description": "Pega Markdown o añade un archivo .md. Revisa los encabezados, las tablas y el código antes de guardar un PDF con texto seleccionable."
+    },
+    "hero": {
+      "title": "Convertir Markdown a PDF",
+      "subtitle": "Pega Markdown o añade un archivo .md. Convierte el contenido, revisa el resultado y guarda un PDF desde el cuadro de impresión del navegador.",
+      "badge": "Imprimir a PDF · texto seleccionable · en el navegador · privado"
+    },
+    "guide": [
+      {
+        "h2": "Cómo guardar el PDF",
+        "body": [
+          "Pega Markdown aquí abajo o añade un archivo .md, .markdown o .txt.",
+          "Después de pegar el texto, pulsa «Convertir». Abre «Vista previa de salida» debajo del resultado y revisa los encabezados, las tablas y los bloques de código.",
+          "Pulsa «Guardar como PDF» junto al resultado. Elige el destino PDF en el cuadro de impresión y comprueba los saltos de página."
+        ]
+      },
+      {
+        "h2": "Revisar el diseño antes de guardar",
+        "body": [
+          "Deja una línea en blanco antes y después de los encabezados, las tablas y los bloques de código para que se interpreten como Markdown.",
+          "Revisa las tablas anchas y las líneas largas de código en la vista previa de impresión. Prueba la orientación horizontal si necesitas más espacio.",
+          "El navegador puede cargar las imágenes enlazadas a direcciones externas en el texto pegado."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes sobre Markdown a PDF",
+      "items": [
+        {
+          "q": "¿El PDF tiene de verdad texto seleccionable?",
+          "a": "Sí. El PDF lo produce el motor de impresión de tu navegador a partir de HTML con estilo, así que el texto sigue siendo seleccionable, se puede buscar y copiar — no es una captura de pantalla."
+        },
+        {
+          "q": "¿A dónde va el archivo PDF?",
+          "a": "Tu navegador abre su cuadro de diálogo de impresión. Elige \"Guardar como PDF\" como destino y selecciona una carpeta — el archivo se escribe ahí directamente. No se almacena nada en un servidor."
+        },
+        {
+          "q": "¿Puedo controlar el tamaño de página y los márgenes?",
+          "a": "Sí, desde el cuadro de diálogo de impresión — configura ahí el Tamaño del papel (A4, Carta…) y los Márgenes. El convertidor ya aplica los valores predeterminados de A4 y reglas de salto de página para encabezados, tablas y bloques de código."
+        },
+        {
+          "q": "¿Se sube mi Markdown?",
+          "a": "La conversión se hace en tu navegador y el archivo Markdown se queda en tu dispositivo. El navegador puede cargar imágenes enlazadas a direcciones externas."
+        },
+        {
+          "q": "¿Aparecen en el PDF las imágenes de mi Markdown?",
+          "a": "Las imágenes remotas (URLs https) las carga el navegador y normalmente aparecen; las rutas locales relativas pueden faltar porque no hay servidor. Las URLs de imagen absolutas dan los resultados más fiables."
+        }
+      ]
+    }
+  },
+  "pdfDocxPage": {
+    "slug": "pdf-to-docx",
+    "label": "PDF a Word (docx)",
+    "ext": ".pdf",
+    "meta": {
+      "title": "Convertir PDF a Word editable (DOCX)",
+      "description": "Convierte un PDF con texto seleccionable en un archivo .docx editable en tu navegador. Revisa el formato y las tablas en Word o LibreOffice."
+    },
+    "hero": {
+      "title": "Convertir PDF a Word (DOCX)",
+      "subtitle": "Obtén un documento Word editable con encabezados, listas y tablas a partir de un PDF con texto seleccionable. Revisa el formato al abrir el .docx. El archivo se queda en tu navegador."
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "PDF basado en texto",
+        "note": "PDFs digitales nativos con una capa de texto real — informes, contratos, artículos"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF mixto",
+        "note": "Las páginas de texto se convierten; las páginas solo de imágenes se marcan para OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF escaneado",
+        "note": "Sin capa de texto — detectado y marcado; usa la página de OCR en su lugar"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF multicolumna",
+        "note": "El orden de lectura se reconstruye a partir de las coordenadas antes de exportar"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Cómo convertir un PDF a Word",
+        "body": [
+          "Abre el conversor de arriba y añade un PDF. Si puedes seleccionar palabras en tu lector de PDF, el archivo tiene una capa de texto.",
+          "Selecciona Word (.docx) como formato de salida, convierte el archivo y descarga el resultado.",
+          "Abre el .docx en Word, LibreOffice o Google Docs. Compara los saltos de página y las tablas complejas con el PDF original."
+        ]
+      },
+      {
+        "h2": "Cómo funciona la conversión de PDF a Word",
+        "body": [
+          "Un PDF almacena glifos dibujados en coordenadas fijas — no tiene ni idea de qué es un párrafo, un encabezado o una tabla. Por eso, convertir a Word significa recuperar la estructura a partir de la geometría: los tamaños de fuente se convierten en niveles de encabezado, las cajas alineadas se convierten en celdas de tabla y las posiciones de las columnas deciden el orden de lectura.",
+          "Dos motores se ejecutan en secuencia. El analizador pdf-inspector (Rust compilado a WebAssembly) extrae la capa de texto y emite Markdown estructurado; después, el escritor de docx de Pandoc convierte ese Markdown en un archivo Word auténtico con estilos de encabezado, listas numeradas y con viñetas, y objetos de tabla.",
+          "Todo ocurre en la pestaña de tu navegador. El PDF y el .docx resultante nunca pasan por un servidor — sin subidas, sin cuentas y sin trabajos en cola."
+        ]
+      },
+      {
+        "h2": "Cómo obtener la mejor salida en Word",
+        "body": [
+          "Los encabezados, los párrafos, las listas, los enlaces, los tramos en negrita y cursiva y las tablas pipe sencillas llegan todos como estilos reales de Word, así que el documento es editable de inmediato y coherente con el propio tema de Word.",
+          "El diseño de página idéntico al píxel no sobrevive, y nunca podrá: Word reajusta el texto con sus propias fuentes, tamaño de papel y márgenes. Espera que el contenido sea correcto y que la paginación difiera del PDF original.",
+          "Las tablas complejas con celdas combinadas se recuperan mediante heurísticas, así que revisa las filas después de la conversión. Los PDFs escaneados no tienen ninguna capa de texto — el motor los detecta y te remite a la página de OCR en lugar de producir un documento vacío."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes sobre PDF a Word",
+      "items": [
+        {
+          "q": "¿Se sube mi PDF a un servidor?",
+          "a": "La primera vez se pueden descargar los motores y los datos de idioma del OCR. Son recursos de la aplicación; el documento se procesa en tu dispositivo, sin subirlo."
+        },
+        {
+          "q": "¿El archivo .docx es realmente editable?",
+          "a": "Sí. Pandoc escribe un documento estándar de Office Open XML con estilos de encabezado y lista reales, así que Word, Google Docs y LibreOffice pueden editarlo de inmediato — no es una imagen envuelta en un archivo Word."
+        },
+        {
+          "q": "¿El diseño se verá exactamente como el del PDF?",
+          "a": "No. El texto y la estructura se conservan, pero Word reajusta el contenido con sus propias fuentes y márgenes, así que la paginación y las posiciones exactas difieren. Ese es el precio de obtener un archivo editable."
+        },
+        {
+          "q": "¿Funciona con PDFs escaneados?",
+          "a": "No directamente — no llevan capa de texto. El motor los detecta y sugiere la página de OCR, que reconoce las imágenes de las páginas en lugar de fallar en silencio."
+        },
+        {
+          "q": "¿Puedo obtener HTML o Markdown en su lugar?",
+          "a": "Sí. La misma canalización impulsa las páginas PDF a Markdown y PDF a HTML — el PDF siempre se analiza primero a Markdown y luego se escribe en el formato que elijas."
+        }
+      ]
+    }
+  },
+  "pdfHtmlPage": {
+    "slug": "pdf-to-html",
+    "label": "PDF a HTML",
+    "ext": ".pdf",
+    "meta": {
+      "title": "Convertir PDF a HTML — Gratis online, sin subir archivos",
+      "description": "Convierte PDF de texto a HTML5 gratis online. Reconstruye títulos, listas y tablas localmente en tu navegador. Los PDF escaneados necesitan OCR."
+    },
+    "hero": {
+      "title": "Convertir PDF a HTML",
+      "subtitle": "Convierte un PDF con texto seleccionable en una página HTML con encabezados, listas y tablas. Descarga la página y revisa el orden de lectura en tu navegador."
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "PDF basado en texto",
+        "note": "PDFs digitales — artículos web, informes, documentación, especificaciones"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF mixto",
+        "note": "Las páginas de texto se convierten; las páginas solo de imágenes se marcan para OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF escaneado",
+        "note": "Sin capa de texto — detectado y marcado; usa la página de OCR en su lugar"
+      },
+      {
+        "ext": ".pdf",
+        "label": "PDF multicolumna",
+        "note": "El orden de lectura se reconstruye para que el HTML fluya en una única columna lineal"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Cómo convertir PDF a HTML online",
+        "body": [
+          "1. Abre el convertidor de arriba, añade un archivo .pdf basado en texto y selecciona HTML como salida. Prueba a seleccionar texto en tu lector de PDF; un escaneo que solo contiene imágenes necesita OCR.",
+          "2. Convierte el archivo localmente en el navegador. Comprueba en la vista previa el orden de los títulos, las celdas de las tablas y el orden de lectura de las columnas frente al PDF original.",
+          "3. Descarga el archivo HTML y ábrelo en un navegador o utiliza su contenido en tu CMS. La salida es HTML5 semántico que se adapta al flujo del texto; no conserva la posición original ni las imágenes incrustadas."
+        ]
+      },
+      {
+        "h2": "Cómo funciona la conversión de PDF a HTML",
+        "body": [
+          "El convertidor nunca copia los comandos de dibujo internos del PDF. En su lugar, reconstruye el significado: el analizador pdf-inspector lee la capa de texto, infiere los encabezados a partir de los tamaños de fuente, reconstruye las cuadrículas de las tablas a partir de las líneas divisorias y emite Markdown estructurado.",
+          "Después, el escritor de HTML de Pandoc convierte ese Markdown en HTML5 semántico — encabezados de h1 a h6, párrafos, listas ordenadas y desordenadas, citas en bloque, bloques de código y tablas — así que el resultado es una página web real y no un muro de cajas posicionadas.",
+          "La salida es HTML independiente que puedes guardar, alojar o pegar en un CMS. Como el análisis se realiza en WebAssembly dentro de tu pestaña, el PDF nunca se sube."
+        ]
+      },
+      {
+        "h2": "Cuándo usar PDF a HTML",
+        "body": [
+          "La estructura es lo primero: la jerarquía de encabezados, las listas, los enlaces, las citas en bloque y las tablas están todos etiquetados correctamente, que es justo lo que necesitan los motores de búsqueda y los lectores de pantalla.",
+          "Los editores que trasladan a la web un artículo que solo existe en PDF, y los equipos de documentación que extraen contenido de una especificación para poblar un sitio de documentación, obtienen una página indexable, enlazable y adaptable en lugar de un archivo estático.",
+          "El contenido de texto está completo y es seleccionable, pero las imágenes incrustadas en el PDF no se extraen — esta página prioriza el texto, así que combínala con la página de OCR para documentos con muchas imágenes o escaneados."
+        ]
+      },
+      {
+        "h2": "Comprueba un párrafo y una tabla",
+        "body": [
+          "Usa un PDF con texto seleccionable y compara el orden de encabezados y las celdas. En el ejemplo probado, la cuadrícula Item/Qty se convirtió primero a Markdown. No se mantienen todas las coordenadas del PDF ni se extraen las imágenes originales."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes sobre PDF a HTML",
+      "items": [
+        {
+          "q": "¿El HTML es semántico o solo una tabla de texto?",
+          "a": "Semántico. Pandoc escribe elementos HTML5 genuinos — encabezados, párrafos, listas, tablas y bloques de código — no divs con posicionamiento absoluto, así que el marcado es significativo para los navegadores, los rastreadores y las tecnologías de asistencia."
+        },
+        {
+          "q": "¿Se incluyen las imágenes del PDF?",
+          "a": "El OCR reconoce texto en las imágenes; no extrae las imágenes originales incrustadas. Para páginas escaneadas utiliza el OCR y comprueba el resultado."
+        },
+        {
+          "q": "¿Se sube el archivo a algún sitio?",
+          "a": "La primera vez se pueden descargar los motores y los datos de idioma del OCR. Son recursos de la aplicación; el documento se procesa en tu dispositivo, sin subirlo."
+        },
+        {
+          "q": "¿Puedo obtener Word o Markdown en su lugar?",
+          "a": "Sí. Las páginas PDF a Word y PDF a Markdown ejecutan exactamente la misma canalización — analizar primero a Markdown y luego escribir el formato que elijas."
+        },
+        {
+          "q": "¿Funciona con PDFs escaneados?",
+          "a": "No — no llevan capa de texto, así que no hay nada que etiquetar. El motor los detecta y te dirige a la ruta de OCR."
+        }
+      ]
+    }
+  },
+  "scenarioPages": {
+    "chatgpt-to-pdf": {
+      "slug": "chatgpt-to-pdf",
+      "label": "ChatGPT → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Guardar una conversación de ChatGPT en PDF",
+        "description": "Guarda una respuesta de ChatGPT o varios mensajes en PDF con texto seleccionable. Copia el texto y revisa la vista previa antes de guardarlo."
+      },
+      "hero": {
+        "title": "Guardar respuestas y conversaciones de ChatGPT en PDF",
+        "subtitle": "Guarda una respuesta o reúne varios mensajes en un PDF. Pégalos en el orden de la conversación y añade quién escribió cada mensaje si lo necesitas."
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "Markdown pegado",
+          "note": "Pega el texto directamente en el conversor."
+        },
+        {
+          "ext": ".md",
+          "label": "Archivo Markdown",
+          "note": "Añade un archivo .md o .markdown existente."
+        },
+        {
+          "ext": ".txt",
+          "label": "Archivo de texto",
+          "note": "Añade un archivo .txt con los mensajes o las notas que quieras guardar."
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo guardar el PDF",
+          "body": [
+            "Copia una respuesta o los mensajes que quieras conservar. Pégalos en orden y deja una línea en blanco entre mensajes.",
+            "Después de pegar el texto, pulsa «Convertir». Abre «Vista previa de salida» debajo del resultado y revisa los encabezados, las tablas y los bloques de código.",
+            "Pulsa «Guardar como PDF» junto al resultado. Elige el destino PDF en el cuadro de impresión y comprueba los saltos de página."
+          ]
+        },
+        {
+          "h2": "Revisar el diseño antes de guardar",
+          "body": [
+            "Deja una línea en blanco antes y después de los encabezados, las tablas y los bloques de código para que se interpreten como Markdown.",
+            "Revisa las tablas anchas y las líneas largas de código en la vista previa de impresión. Prueba la orientación horizontal si necesitas más espacio.",
+            "El navegador puede cargar las imágenes enlazadas a direcciones externas en el texto pegado."
+          ]
+        },
+        {
+          "h2": "Elige qué contenido incluyes en el PDF",
+          "body": [
+            "Copia la respuesta o el artefacto concreto, pégalo en el conversor Markdown y comprueba la vista previa. Ajusta las tablas muy anchas y el código o selecciona otro tamaño de papel. La herramienta no inicia sesión ni obtiene el historial privado de conversaciones."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes sobre ChatGPT a PDF",
+        "items": [
+          {
+            "q": "¿Se guarda todo mi historial de ChatGPT?",
+            "a": "El PDF incluye los mensajes que pegues. Para conservar una conversación, copia el fragmento que quieras y comprueba el orden antes de convertirlo."
+          },
+          {
+            "q": "¿Se conservan los encabezados, las tablas y el código?",
+            "a": "Los encabezados, las tablas y los bloques de código se conservan si el texto pegado contiene la sintaxis Markdown correspondiente."
+          },
+          {
+            "q": "¿Se envía mi contenido a un servidor?",
+            "a": "La conversión se hace en tu navegador y el archivo Markdown se queda en tu dispositivo. El navegador puede cargar imágenes enlazadas a direcciones externas."
+          },
+          {
+            "q": "¿El PDF tiene de verdad texto seleccionable?",
+            "a": "Sí. El PDF lo produce el motor de impresión de tu navegador a partir de HTML con estilo, así que el texto sigue siendo seleccionable, se puede buscar y copiar — no es una captura de pantalla."
+          }
+        ]
+      }
+    },
+    "claude-to-pdf": {
+      "slug": "claude-to-pdf",
+      "label": "Claude → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Guardar respuestas y artefactos de Claude en PDF",
+        "description": "Guarda una respuesta de Claude o un artefacto Markdown en PDF. Pega el texto o añade un archivo .md y revisa el resultado antes de guardarlo."
+      },
+      "hero": {
+        "title": "Guardar una respuesta o un artefacto de Claude en PDF",
+        "subtitle": "Copia una respuesta de Claude o el texto de un artefacto para crear un PDF en el que puedas buscar y copiar texto."
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "Markdown pegado",
+          "note": "Pega el texto directamente en el conversor."
+        },
+        {
+          "ext": ".md",
+          "label": "Archivo Markdown",
+          "note": "Añade un archivo .md o .markdown existente."
+        },
+        {
+          "ext": ".txt",
+          "label": "Archivo de texto",
+          "note": "Añade un archivo .txt con los mensajes o las notas que quieras guardar."
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Cómo guardar el PDF",
+          "body": [
+            "Copia la respuesta o el texto del artefacto. Si ya tienes un archivo Markdown, añádelo directamente al conversor.",
+            "Después de pegar el texto, pulsa «Convertir». Abre «Vista previa de salida» debajo del resultado y revisa los encabezados, las tablas y los bloques de código.",
+            "Pulsa «Guardar como PDF» junto al resultado. Elige el destino PDF en el cuadro de impresión y comprueba los saltos de página."
+          ]
+        },
+        {
+          "h2": "Revisar el diseño antes de guardar",
+          "body": [
+            "Deja una línea en blanco antes y después de los encabezados, las tablas y los bloques de código para que se interpreten como Markdown.",
+            "Revisa las tablas anchas y las líneas largas de código en la vista previa de impresión. Prueba la orientación horizontal si necesitas más espacio.",
+            "El navegador puede cargar las imágenes enlazadas a direcciones externas en el texto pegado."
+          ]
+        },
+        {
+          "h2": "Elige qué contenido incluyes en el PDF",
+          "body": [
+            "Copia la respuesta o el artefacto concreto, pégalo en el conversor Markdown y comprueba la vista previa. Ajusta las tablas muy anchas y el código o selecciona otro tamaño de papel. La herramienta no inicia sesión ni obtiene el historial privado de conversaciones."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes sobre Claude a PDF",
+        "items": [
+          {
+            "q": "¿Qué artefactos de Claude se pueden guardar así?",
+            "a": "Usa artefactos de texto o Markdown. Si el artefacto es interactivo, puedes usar su texto o código fuente como contenido del PDF."
+          },
+          {
+            "q": "¿Se conservan los encabezados, las tablas y el código?",
+            "a": "Los encabezados, las tablas y los bloques de código se conservan si el texto pegado contiene la sintaxis Markdown correspondiente."
+          },
+          {
+            "q": "¿Se envía mi contenido a un servidor?",
+            "a": "La conversión se hace en tu navegador y el archivo Markdown se queda en tu dispositivo. El navegador puede cargar imágenes enlazadas a direcciones externas."
+          },
+          {
+            "q": "¿Puedo controlar el tamaño de página y los márgenes?",
+            "a": "Sí, desde el cuadro de diálogo de impresión — configura ahí el Tamaño del papel (A4, Carta…) y los Márgenes. El convertidor ya aplica los valores predeterminados de A4 y reglas de salto de página para encabezados, tablas y bloques de código."
+          }
+        ]
+      }
+    },
+    "resume-to-pdf": {
+      "slug": "resume-to-pdf",
+      "label": "Currículum → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Currículum a PDF — Convierte un CV en Markdown a un PDF limpio",
+        "description": "Convierte un currículum en Markdown o en texto sin formato en un PDF A4 profesional en tu navegador. Encabezados claros, espaciado coherente y salida con texto seleccionable — sin subidas ni registro."
+      },
+      "hero": {
+        "title": "Currículum a PDF",
+        "subtitle": "Convierte un currículum en Markdown en un PDF limpio y compatible con los ATS. Los encabezados se corresponden con las secciones, las listas quedan ordenadas y el diseño de impresión ya está configurado en A4 — todo hecho localmente."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Currículum en Markdown",
+          "note": "Encabezados para las secciones, viñetas para los logros y negrita para el énfasis"
+        },
+        {
+          "ext": ".txt",
+          "label": "CV en texto sin formato",
+          "note": "Pega el texto existente; añade líneas de encabezado para introducir los títulos de las secciones"
+        },
+        {
+          "ext": ".md",
+          "label": "CV de varias páginas",
+          "note": "Los historiales más largos se paginan automáticamente, manteniendo los encabezados junto a su contenido"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Crear un PDF de currículum limpio",
+          "body": [
+            "Escribe el currículum en Markdown: usa encabezados para Experiencia, Formación y Aptitudes, una lista con viñetas para los logros y negrita para los puestos y las métricas. Markdown te mantiene centrado en el texto en lugar de pelearte con el diseño de un procesador de textos.",
+            "Pégalo en el conversor y comprueba la vista previa. Los encabezados, el espaciado y la alineación de las viñetas se mantienen coherentes, y puedes ajustar el texto hasta que el número de páginas te parezca adecuado.",
+            "Imprime a PDF con A4 vertical — el estándar para las solicitudes de empleo. La salida es texto real, así que los sistemas de seguimiento de candidatos pueden analizar tu nombre, tus puestos y tus fechas."
+          ]
+        },
+        {
+          "h2": "Por qué el texto sin formato supera aquí a una herramienta de diseño",
+          "body": [
+            "Muchos creadores de currículums exportan imágenes o diseños multicolumna que a los sistemas de seguimiento de candidatos les cuesta leer. Un PDF basado en texto y de una sola columna se analiza de forma fiable, que es lo que te mete en la lista de preseleccionados.",
+            "Mantener la fuente en Markdown hace que la siguiente solicitud sea una edición de cinco minutos en lugar de un rediseño completo — cambia el resumen, ajusta una viñeta y vuelve a imprimir.",
+            "Sin cuenta, sin subidas y sin marca de agua. Tu currículum permanece en tu dispositivo en todo momento."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes sobre Currículum a PDF",
+        "items": [
+          {
+            "q": "¿Será el PDF legible para los sistemas de seguimiento de candidatos?",
+            "a": "Sí. El PDF se genera a partir de texto real en una sola columna, que es el diseño que el software ATS analiza de forma más fiable — a diferencia de las exportaciones tipo captura de pantalla."
+          },
+          {
+            "q": "¿Se sube mi currículum?",
+            "a": "No. La conversión y la impresión ocurren por completo en tu navegador; el archivo nunca sale de tu dispositivo."
+          },
+          {
+            "q": "¿Cómo controlo el espaciado y el número de páginas?",
+            "a": "Escribe Markdown compacto y comprueba la vista previa. El tamaño de papel y los márgenes son ajustables en el cuadro de diálogo de impresión, así que puedes equilibrar el espacio en blanco con mantenerte en una sola página."
+          },
+          {
+            "q": "¿Puedo incluir una foto o iconos?",
+            "a": "Las imágenes remotas referenciadas en el Markdown las carga el navegador y normalmente aparecen; las rutas locales relativas pueden faltar porque no hay servidor. De todos modos, la mayoría de los currículums compatibles con ATS prescinden de la foto."
+          }
+        ]
+      }
+    },
+    "report-to-pdf": {
+      "slug": "report-to-pdf",
+      "label": "Informe → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Informe a PDF — Convierte informes en Markdown a PDF listos para imprimir",
+        "description": "Convierte un informe en Markdown en un PDF listo para imprimir y con texto seleccionable en tu navegador. Las tablas, los encabezados y el código se mantienen intactos — exportado localmente, sin subidas ni registro."
+      },
+      "hero": {
+        "title": "Informe a PDF",
+        "subtitle": "Convierte informes, análisis y documentación en Markdown en un PDF listo para imprimir con tablas reales, encabezados navegables y texto seleccionable — generado localmente en tu navegador."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Informe en Markdown",
+          "note": "Los encabezados se convierten en entradas del índice del PDF; las tablas pipe se convierten en tablas con bordes"
+        },
+        {
+          "ext": ".md",
+          "label": "Análisis generado por IA",
+          "note": "Pega un informe generado por ChatGPT o Claude — ya está en Markdown"
+        },
+        {
+          "ext": ".txt",
+          "label": "Notas preliminares",
+          "note": "Pega texto sin pulir y añade encabezados de sección para darle estructura de informe"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "De un informe en Markdown a PDF",
+          "body": [
+            "La estructura decide lo legible que será el PDF final: usa encabezados anidados para las secciones y subsecciones para que los lectores tengan un índice adecuado, y tablas pipe para cualquier cifra o comparación.",
+            "Pega el Markdown en el conversor y revisa la vista previa — los bordes de las tablas, los bloques de código y el espaciado de los encabezados se renderizan tal como se imprimirán.",
+            "Guarda como PDF desde el cuadro de diálogo de impresión. Los encabezados se mantienen junto al párrafo que les sigue, y las tablas y los bloques de código se mantienen fuera de las páginas divididas, así que el documento se lee con claridad."
+          ]
+        },
+        {
+          "h2": "Listo para imprimir sin una cadena de herramientas editoriales",
+          "body": [
+            "No necesitas LaTeX, un navegador sin interfaz ni una canalización de compilación para obtener un PDF profesional: la página aplica una hoja de estilos de impresión A4 y el propio motor de tu navegador hace la renderización.",
+            "Como la salida es texto, el informe sigue siendo buscable y los revisores pueden citarlo o anotarlo — contenido que de otro modo quedaría atrapado dentro de una captura de pantalla.",
+            "Las tablas anchas se ven mejor en horizontal o con márgenes más pequeños, y ambas cosas son un único ajuste en el cuadro de diálogo de impresión."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Preguntas frecuentes sobre Informe a PDF",
+        "items": [
+          {
+            "q": "¿Se conservan las tablas y las figuras?",
+            "a": "Las tablas pipe de Markdown se convierten en tablas con bordes y se mantienen en una página, y los bloques de código permanecen monoespaciados. Las imágenes de gráficos referenciadas por URL absoluta normalmente aparecen, mientras que las rutas locales relativas pueden faltar."
+          },
+          {
+            "q": "¿Obtengo un índice o marcadores?",
+            "a": "En la mayoría de los lectores de PDF, los encabezados se convierten en entradas del índice entre las que puedes saltar — que es exactamente por lo que un Markdown estructurado vale la pena en un informe largo."
+          },
+          {
+            "q": "¿Se sube mi informe a un servidor?",
+            "a": "No. Pandoc se ejecuta como WebAssembly en tu navegador y el paso de impresión es local; ningún dato sale de tu dispositivo."
+          },
+          {
+            "q": "¿Puedo publicar el informe como página web en su lugar?",
+            "a": "Sí — usa el conversor de Markdown a HTML para obtener HTML semántico limpio, o conserva ambas salidas a partir del mismo archivo fuente."
+          }
+        ]
+      }
+    },
+    "word-to-obsidian": {
+      "slug": "word-to-obsidian",
+      "label": "Word → Obsidian",
+      "ext": ".md",
+      "meta": {
+        "title": "Convertir Word a Markdown para Obsidian — gratis, privado, sin subir archivos",
+        "description": "Convierte archivos .docx de Word en Markdown listo para Obsidian: rutas de imagen relativas, encabezados ATX y front matter YAML opcional. Se ejecuta en tu navegador, sin subir nada."
+      },
+      "hero": {
+        "title": "Convertidor de Word a Markdown para Obsidian",
+        "subtitle": "Convierte archivos .docx en notas limpias para tu bóveda: rutas de imagen relativas, encabezados ATX para el panel de esquema y front matter YAML opcional a partir de las propiedades del documento."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Documento de Word",
+          "note": "Encabezados, listas, tablas, enlaces y formato en línea se convierten en Markdown estándar"
+        },
+        {
+          "ext": ".docx",
+          "label": "Biblioteca completa de notas",
+          "note": "Suelta varios archivos a la vez: cada uno genera su .md y una carpeta media/ en un ZIP"
+        },
+        {
+          "ext": ".odt",
+          "label": "Exportación de LibreOffice o Google Docs",
+          "note": "Guarda como .docx o .odt: ambos pasan por el mismo motor Pandoc"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Qué hace que el Markdown esté listo para Obsidian",
+          "body": [
+            "Obsidian lee archivos Markdown estándar, así que las diferencias son prácticas: mantén las imágenes junto a la nota con rutas relativas, usa encabezados ATX para que funcione el panel de esquema y añade front matter YAML si quieres etiquetas, alias o fechas al inicio de la nota.",
+            "En el panel de opciones elige imágenes → archivos separados, estilo de encabezado ATX y activa el front matter YAML para copiar el título, el autor y la fecha de creación desde las propiedades del .docx. Las tablas, las listas de tareas y los bloques de código se mantienen como GitHub Flavored Markdown, que es lo que renderiza la vista de lectura.",
+            "Los elementos exclusivos de Word —cuadros de texto, SmartArt, control de cambios y ecuaciones— no tienen equivalente en Markdown y se simplifican o se descartan. Traslada esos fragmentos a mano si son importantes."
+          ]
+        },
+        {
+          "h2": "Mover una biblioteca de Word a la bóveda",
+          "body": [
+            "Convierte primero un documento, ábrelo en Obsidian y comprueba que las imágenes se resuelven y que los encabezados aparecen en el esquema. Después suelta el resto en un solo lote: la descarga mantiene una carpeta por documento con su propio directorio media/, así que los nombres nunca chocan.",
+            "Define la carpeta de la bóveda antes de convertir o mueve las notas terminadas después: ambas opciones funcionan, porque las referencias a imágenes son relativas a la nota y no a una ruta absoluta.",
+            "Los enlaces Markdown estándar siguen siendo estándar. Convertirlos en [[wikilinks]] es tarea del comando propio de Obsidian o de un buscar y reemplazar; un conversor no puede adivinar qué frases merecen un enlace."
+          ]
+        },
+        {
+          "h2": "Las notas confidenciales no salen de tu equipo",
+          "body": [
+            "Pandoc se ejecuta como WebAssembly dentro de la pestaña del navegador. No hay endpoint de subida, ni cuenta, ni política de retención que leer, porque el archivo nunca sale del equipo.",
+            "Puedes comprobarlo: abre el panel de red, convierte un documento y observa la lista de peticiones. El motor se carga una vez; la conversión en sí no genera ninguna petición con tu contenido.",
+            "Como no se sube nada, la misma página funciona en un equipo restringido o sin conexión una vez cargado el motor."
+          ]
+        },
+        {
+          "h2": "Antes de llevarlo a Obsidian",
+          "body": [
+            "Descomprime el .md y media juntos en una carpeta de prueba de la bóveda. Si el enlace es media/photo.png, conserva esa ruta o edítala. Abre la nota en modo lectura y verifica las imágenes tras moverla. Guarda el DOCX si contiene cuadros de texto."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word a Obsidian: preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿Se seguirán viendo mis imágenes en Obsidian?",
+            "a": "Sí, siempre que la nota conserve su carpeta media. Elige archivos separados en las opciones, descomprime la descarga y coloca el .md y el directorio media/ en la misma carpeta de la bóveda para que las rutas relativas se resuelvan."
+          },
+          {
+            "q": "¿Crea [[wikilinks]] automáticamente?",
+            "a": "No. Los enlaces existentes se convierten en enlaces Markdown estándar. Usa el comando de conversión de Obsidian o un buscar y reemplazar para transformarlos en wikilinks."
+          },
+          {
+            "q": "¿Puedo obtener front matter YAML para etiquetas y fechas?",
+            "a": "El conversor puede escribir un bloque YAML con el título, el autor y la fecha de creación tomados de las propiedades del documento. Añade etiquetas y alias después en Obsidian: dependen de cada bóveda."
+          },
+          {
+            "q": "¿Hay un límite de tamaño de la bóveda?",
+            "a": "Sin cuota y sin límite de número de archivos: la conversión se ejecuta en tu navegador, así que la única limitación es la memoria del equipo. Los documentos muy grandes se convierten más rápido en lotes pequeños."
+          },
+          {
+            "q": "¿Funciona sin conexión?",
+            "a": "Sí. Una vez cargados la página y su motor WebAssembly, la conversión funciona con la red desconectada."
+          }
+        ]
+      }
+    },
+    "word-to-notion": {
+      "slug": "word-to-notion",
+      "label": "Word → Notion",
+      "ext": ".md",
+      "meta": {
+        "title": "Convertir Word a Markdown para Notion — gratis, privado, sin registro",
+        "description": "Convierte archivos .docx de Word en Markdown que puedes pegar directamente en Notion. Los encabezados, las tablas y los bloques de código se mantienen — conversión local en tu navegador."
+      },
+      "hero": {
+        "title": "Convertidor de Word a Markdown para Notion",
+        "subtitle": "Los archivos de Word rara vez se pegan bien en Notion. Convierte primero el .docx a Markdown y pega el resultado: encabezados, tablas, listas y código se convierten en bloques nativos de Notion."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Documento de Word",
+          "note": "Los encabezados se convierten en bloques de encabezado de Notion; las tablas de tubería, en tablas de Notion"
+        },
+        {
+          "ext": ".docx",
+          "label": "Varios documentos",
+          "note": "La conversión por lotes devuelve un ZIP con un .md por archivo y sus imágenes"
+        },
+        {
+          "ext": ".odt",
+          "label": "Exportación de LibreOffice o Google Docs",
+          "note": ".docx y .odt pasan por el mismo motor Pandoc"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Por qué convertir antes de pegar en Notion",
+          "body": [
+            "Pegar texto con formato desde Word suele arrastrar pilas de fuentes, colores en línea y tablas rotas. Markdown es más pequeño y predecible: Notion analiza su sintaxis y la convierte en bloques nativos, así que un encabezado llega como bloque de encabezado y no como texto con estilo.",
+            "Mantén GitHub Flavored Markdown activado para que las tablas, las tachaduras y las listas de tareas se asignen a sus equivalentes en Notion, y usa encabezados ATX para que la jerarquía se deduzca correctamente.",
+            "En documentos largos, pega por secciones. El editor de Notion gestiona unos cientos de bloques mucho mejor que un libro entero de una vez."
+          ]
+        },
+        {
+          "h2": "Imágenes, anidamiento y bloques de código",
+          "body": [
+            "Notion no puede leer rutas locales del texto pegado, así que las imágenes deben volver a adjuntarse después de pegar. La carpeta media/ del ZIP conserva los originales en orden, lo que agiliza ese paso.",
+            "El código entre vallas se convierte en un bloque de código de Notion y la etiqueta de lenguaje se conserva, así que el resaltado sigue funcionando. Las listas anidadas se importan como bloques anidados; un esquema de Word muy profundo puede aplanarse un nivel, revisa las primeras secciones.",
+            "Las tablas necesitan una fila de encabezado para convertirse en tablas reales de Notion; las tablas de Word convertidas conservan la suya, y por eso la vía Markdown es más fiable que la importación directa de .docx."
+          ]
+        },
+        {
+          "h2": "Privado por defecto",
+          "body": [
+            "Todo se ejecuta en tu navegador con Pandoc compilado a WebAssembly. No se sube nada, así que borradores, notas de clientes y documentos internos permanecen en tu equipo.",
+            "Una vez cargado el motor, la conversión también funciona sin conexión, algo útil en redes restringidas."
+          ]
+        },
+        {
+          "h2": "Antes de importar en Notion",
+          "body": [
+            "Prueba un Word con título, lista de tareas y tabla de dos columnas. Convierte a Markdown e impórtalo en Notion; comprueba los bloques y celdas. Si no se importan las rutas relativas de imágenes, copia los archivos por separado. Los márgenes y comentarios de Word no se convierten por sí solos en propiedades de Notion."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word a Notion: preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿Puedo importar un .docx directamente en Notion?",
+            "a": "Notion tiene su propio importador de .docx, pero el formato complejo suele llegar como texto con estilo. Markdown es un formato más pequeño y predecible que puedes revisar antes de que entre en tu espacio de trabajo."
+          },
+          {
+            "q": "¿Se conservan las tablas?",
+            "a": "Las tablas de tubería se convierten en tablas de Notion cuando son tablas Markdown reales con fila de encabezado. Las celdas combinadas no existen en Markdown y se aplanan."
+          },
+          {
+            "q": "¿Qué pasa con las imágenes?",
+            "a": "Elige archivos de imagen separados: el ZIP contiene una carpeta media/ por documento. Notion no lee rutas locales, así que vuelve a adjuntar las imágenes después de pegar."
+          },
+          {
+            "q": "¿Se sube mi documento a algún sitio?",
+            "a": "No. La conversión ocurre en tu navegador con el motor Pandoc en WebAssembly. No hay servidor ni cuenta."
+          },
+          {
+            "q": "¿Funciona con el plan gratuito de Notion?",
+            "a": "Sí. La salida es Markdown puro, así que funciona con cualquier plan de Notion y con otros editores Markdown."
+          }
+        ]
+      }
+    },
+    "word-to-github-readme": {
+      "slug": "word-to-github-readme",
+      "label": "Word → README",
+      "ext": ".md",
+      "meta": {
+        "title": "Word a Markdown para README de GitHub — conversor .docx gratis",
+        "description": "Convierte documentos de Word en GitHub Flavored Markdown para archivos README: tablas de tubería, listas de tareas, bloques de código y anclas de encabezado. Sin subir archivos — se ejecuta en tu navegador."
+      },
+      "hero": {
+        "title": "Convertidor de Word a Markdown para README de GitHub",
+        "subtitle": "Convierte una especificación, un manual o notas de versión en .docx en un archivo Markdown listo para README, con tablas, listas de tareas y bloques de código que funcionan."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Especificación o manual",
+          "note": "Encabezados, listas, tablas y código se convierten en GitHub Flavored Markdown"
+        },
+        {
+          "ext": ".docx",
+          "label": "Varios archivos",
+          "note": "La conversión por lotes devuelve un ZIP con un .md por documento y sus imágenes"
+        },
+        {
+          "ext": ".odt",
+          "label": "Exportación de LibreOffice o Google Docs",
+          "note": ".docx y .odt se convierten con el mismo motor Pandoc"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "El Markdown de un README es GitHub Flavored Markdown",
+          "body": [
+            "GitHub renderiza GFM: tablas de tubería, listas de tareas, tachaduras, bloques de código con resaltado por lenguaje y anclas de encabezado automáticas. Activa GFM en el panel de opciones: sin él, el escritor Markdown simple puede recurrir a maquetaciones de tabla que GitHub muestra como texto plano.",
+            "Usa encabezados ATX para que GitHub genere anclas predecibles para una tabla de contenidos y mantén un solo H1 arriba. En el README de un repositorio el nombre del repositorio suele hacer de título, así que empieza directamente con una descripción breve y el primer H2.",
+            "Las rutas relativas de las imágenes importan: confirma la carpeta media/ extraída junto a README.md o GitHub mostrará una imagen rota."
+          ]
+        },
+        {
+          "h2": "De manual de Word a README mantenible",
+          "body": [
+            "Los documentos largos de Word incluyen portadas, tablas de revisiones y un índice manual que no funcionan bien en un README. Convierte primero y borra después lo que el repositorio no necesita: editar Markdown es más rápido que formatear Word dos veces.",
+            "Las muestras de código en Word suelen ser texto con estilo, no bloques de código. Tras la conversión llegan como párrafos: envuélvelos en tres comillas invertidas y añade una etiqueta de lenguaje para que GitHub los resalte.",
+            "Los enlaces internos necesitan el formato de ancla de GitHub: minúsculas y palabras unidas por guiones. El texto del encabezado se conserva tal cual, pero el ancla la genera GitHub, así que revisa los pocos enlaces que mantengas."
+          ]
+        },
+        {
+          "h2": "Seguro para documentación no publicada",
+          "body": [
+            "La conversión se ejecuta por completo en tu navegador. Los archivos nunca se suben, algo importante cuando el documento describe funciones sin publicar, API internas o trabajo de seguridad.",
+            "El motor es el mismo Pandoc de la línea de comandos, así que el Markdown coincide con lo que produciría pandoc -f docx -t gfm en local."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word a README: preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿Genera GFM o Markdown simple?",
+            "a": "Ambos están disponibles. Para archivos README mantén GFM activado: tablas de tubería, listas de tareas y bloques de código son lo que GitHub renderiza."
+          },
+          {
+            "q": "¿Se verán las tablas en GitHub?",
+            "a": "Sí, cuando GFM está activo y la tabla tiene fila de encabezado. Las tablas de Word convertidas conservan su fila de encabezado y se renderizan como tablas de GitHub."
+          },
+          {
+            "q": "¿Puedo convertir varios documentos a la vez?",
+            "a": "Sí. Suelta varios archivos .docx y descarga un ZIP con un .md por documento y sus imágenes."
+          },
+          {
+            "q": "¿Se incluyen las imágenes?",
+            "a": "Elige archivos separados y el ZIP contendrá una carpeta media/ por documento. Confírmala junto a README.md para que las rutas relativas funcionen."
+          },
+          {
+            "q": "¿Se sube el documento a un servidor?",
+            "a": "No. Todo se ejecuta localmente en tu navegador con Pandoc compilado a WebAssembly."
+          }
+        ]
+      }
+    },
+    "word-to-hugo": {
+      "slug": "word-to-hugo",
+      "label": "Word → Hugo",
+      "ext": ".md",
+      "meta": {
+        "title": "Convertir Word a Markdown para Hugo — front matter para sitios estáticos",
+        "description": "Convierte archivos .docx de Word a Markdown con front matter YAML para Hugo, Jekyll y Docusaurus. Encabezados, tablas e imágenes listos para confirmar — sin subir archivos."
+      },
+      "hero": {
+        "title": "Word a Markdown para Hugo, Jekyll y Docusaurus",
+        "subtitle": "Lleva borradores de Word a un sitio estático: Markdown limpio más front matter YAML opcional (título, autor, fecha) que Hugo, Jekyll y Docusaurus pueden leer."
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Borrador de Word",
+          "note": "Se convierte en Markdown con front matter YAML tomado de las propiedades del documento"
+        },
+        {
+          "ext": ".docx",
+          "label": "Lote de contenido",
+          "note": "Un .md por archivo, imágenes extraídas a una carpeta media/"
+        },
+        {
+          "ext": ".odt",
+          "label": "Exportación de LibreOffice o Google Docs",
+          "note": "Convertido por el mismo motor Pandoc"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Front matter sin escribirlo dos veces",
+          "body": [
+            "Los generadores de sitios estáticos esperan metadatos al inicio de cada archivo. Activa el front matter YAML y el conversor copia el título, el autor y la fecha de creación desde las propiedades del .docx en lugar de que los reescribas en cada archivo.",
+            "Añade los campos que necesite tu tema —draft, etiquetas, descripción, slug— después de convertir. Son dos líneas en cualquier editor o una pasada con script por la carpeta.",
+            "Hugo lee front matter TOML, YAML o JSON; Jekyll y Docusaurus leen YAML. El bloque YAML que escribe este conversor funciona en los tres."
+          ]
+        },
+        {
+          "h2": "Rutas, imágenes y shortcodes",
+          "body": [
+            "El contenido vive en content/ para Hugo y en posts/ o una carpeta de colección para Jekyll. Mantén la carpeta media/ extraída junto al archivo .md, o muévela a static/ y ajusta las rutas una vez.",
+            "Ningún conversor puede inventar shortcodes, parciales o componentes JSX. Convierte primero y luego sustituye los pocos bloques que necesiten un shortcode de Hugo o un componente de Docusaurus: suelen ser muchos menos de los esperados.",
+            "Los bloques de código conservan su etiqueta de lenguaje, así que el resaltado del tema se aplica sin marcado adicional."
+          ]
+        },
+        {
+          "h2": "Los borradores siguen siendo privados",
+          "body": [
+            "Las entradas sin publicar y la documentación interna no deberían subirse a un conversor de terceros. Aquí el motor Pandoc se ejecuta en tu navegador y ningún archivo sale de tu equipo.",
+            "La salida es Markdown normal más un bloque YAML, así que puedes revisar el diff antes de confirmar nada."
+          ]
+        },
+        {
+          "h2": "Antes de publicar en Hugo",
+          "body": [
+            "Crea una entrada de prueba con front matter YAML válido y guarda las imágenes según la ruta del page bundle. Revisa título, código, imágenes y tablas en local. Si el renderizador oculta HTML sin procesar, ajusta la configuración solo para contenido de confianza o usa Markdown."
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word a Hugo: preguntas frecuentes",
+        "items": [
+          {
+            "q": "¿La salida incluye front matter?",
+            "a": "Activa el front matter YAML en el panel de opciones. El título, el autor y la fecha vienen de las propiedades del documento; campos como draft y etiquetas los añades tú."
+          },
+          {
+            "q": "Hugo usa TOML por defecto, ¿vale YAML?",
+            "a": "Sí. Hugo también lee front matter YAML; solo necesitas TOML si tu tema o tus herramientas lo exigen."
+          },
+          {
+            "q": "¿Se romperán las imágenes si muevo los archivos?",
+            "a": "Mantén la carpeta media/ junto al archivo .md, o muévela a static/ y ajusta las rutas. Las rutas relativas se resuelven desde el archivo de contenido."
+          },
+          {
+            "q": "¿Puedo convertir una carpeta de contenido entera?",
+            "a": "No hay servidor ni cuota, así que la conversión por lotes funciona: suelta muchos .docx y obtén un ZIP de archivos .md con sus imágenes."
+          },
+          {
+            "q": "¿Es seguro para borradores sin publicar?",
+            "a": "Sí. La conversión se ejecuta por completo en tu navegador; el archivo nunca sale de tu equipo."
+          }
+        ]
+      }
+    }
+  },
+  "reversePage": {
+    "slug": "from-markdown",
+    "label": "Markdown a Word, HTML, ODT, LaTeX, RST",
+    "ext": ".md",
+    "relatedTitle": "Convierte cualquier formato a estos en su lugar",
+    "meta": {
+      "title": "Markdown a Word, HTML y LaTeX — Convertidor Gratis",
+      "description": "Convierte Markdown a .docx, .odt, .html, .rst o .latex en tu navegador con Pandoc. Sin instalación, sin subida, sin cuenta — gratis para siempre."
+    },
+    "hero": {
+      "title": "Markdown a Cualquier Formato",
+      "subtitle": "Convierte archivos .md en documentos de Word, páginas HTML, artículos LaTeX, documentos RST u archivos ODT — todo en tu navegador, impulsado por Pandoc WebAssembly."
+    },
+    "guide": [
+      {
+        "h2": "Cómo funciona la conversión de Markdown a Word",
+        "body": [
+          "El escritor docx de Pandoc construye un documento de Word real desde tu Markdown: los encabezados se asignan a los estilos Heading 1–6 integrados de Word, las tablas pipe GFM se convierten en tablas nativas de Word, las notas al pie se convierten en notas al pie reales, y el código cercado se convierte en párrafos monoespaciados.",
+          "La salida predeterminada es un documento limpio basado en la plantilla de referencia de Pandoc. Proporciona tu propio reference.docx a través de la opción de plantilla y cada estilo — fuentes, márgenes, colores de encabezado, marca corporativa — proviene de tu archivo.",
+          "Como todo en este sitio, la conversión se ejecuta en tu navegador vía WebAssembly. Tu Markdown nunca se sube."
+        ]
+      },
+      {
+        "h2": "Problemas comunes y cómo solucionarlos",
+        "body": [
+          "Si los encabezados o los títulos salen con el aspecto equivocado, no los reestilices a mano — modifica los estilos en tu reference.docx una vez, y cada conversión futura los hereda.",
+          "El front matter YAML al inicio de tu archivo (title, author, date) se escribe en las propiedades del documento en lugar de imprimirse como texto — Word lo muestra bajo File → Info.",
+          "Las matemáticas escritas en notación de signo de dólar se convierten en ecuaciones de Word, y las imágenes referenciadas por rutas relativas se incrustan en el .docx — asegúrate de que los archivos de imagen estén presentes al convertir."
+        ]
+      },
+      {
+        "h2": "Quién usa esta página",
+        "body": [
+          "Autores que entregan manuscritos a editores y editores que requieren Word, consultores que entregan informes a clientes en plantillas corporativas, y desarrolladores que generan exportaciones .docx desde pipelines de documentación basados en Markdown."
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes de conversión de Markdown",
+      "items": [
+        {
+          "q": "¿Qué formatos de salida se admiten?",
+          "a": "Cinco: .docx (Microsoft Word), .odt (LibreOffice), .html (página web independiente), .rst (reStructuredText para Sphinx) y .tex (LaTeX). Todos producidos por los escritores de Pandoc — calidad de publicación."
+        },
+        {
+          "q": "¿Usa el Pandoc real?",
+          "a": "Sí. Pandoc se ejecuta completamente en tu navegador vía WebAssembly — el mismo motor que obtendrías con la CLI de Pandoc. La calidad de salida es idéntica."
+        },
+        {
+          "q": "¿Se suben mis archivos a un servidor?",
+          "a": "Nunca. Todo se ejecuta localmente en tu navegador. La pestaña de red se mantiene vacía durante la conversión."
+        },
+        {
+          "q": "¿Puede gestionar tablas, bloques de código, notas al pie?",
+          "a": "Sí — Pandoc preserva tablas GFM, bloques de código cercados, notas al pie, citas y matemáticas LaTeX en todos los formatos de salida."
+        }
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "linkTitle": "Política de Privacidad",
+      "metaTitle": "Política de Privacidad — Tus Documentos Nunca Salen de tu Navegador | Word→MD",
+      "metaDescription": "Política de privacidad de Word→MD: toda la conversión de documentos se ejecuta localmente en tu navegador vía WebAssembly. Sin subidas, sin cuentas, sin rastreo de tus archivos.",
+      "h1": "Política de Privacidad",
+      "intro": [
+        "Word→MD está construido con privacidad primero. Cada conversión de documentos en este sitio se ejecuta completamente dentro de tu navegador web usando WebAssembly — tus archivos nunca se suben a ningún servidor.",
+        "Esta política explica qué datos gestionamos, qué no recopilamos nunca y cómo los servicios de terceros (como la publicidad) pueden interactuar con este sitio."
+      ],
+      "sections": [
+        {
+          "h2": "1. Tus documentos nunca salen de tu dispositivo",
+          "body": [
+            "El motor de conversión es el compilador Pandoc real, compilado a WebAssembly y descargado a tu navegador una vez. Cuando sueltas un archivo, se lee y convierte localmente en un hilo en segundo plano en tu propio equipo.",
+            "Puedes verificarlo tú mismo: abre las herramientas de desarrollador de tu navegador, observa la pestaña de red mientras conviertes, y no verás transferencias de archivos."
+          ]
+        },
+        {
+          "h2": "2. Datos que no recopilamos",
+          "body": [
+            "No requerimos cuentas y no recopilamos: tus documentos ni su contenido, la salida convertida, nombres, direcciones de correo electrónico (a menos que nos escribas voluntariamente), información de pago ni ningún dato biográfico.",
+            "No vendemos, alquilamos ni compartimos ningún dato relacionado con documentos — simplemente no hay mecanismo por el cual tus archivos pudieran llegar a nosotros."
+          ]
+        },
+        {
+          "h2": "3. Cookies y publicidad de terceros",
+          "body": [
+            "Este sitio puede mostrar anuncios servidos por socios publicitarios externos, que pueden incluir Google AdSense. Cuando la publicidad está activada, las cookies publicitarias de Google — como __gads, __gpi y test_cookie — pueden establecerse en tu navegador para servir anuncios, limitar la frecuencia con la que ves un anuncio y ayudar a detectar fraude, basándose en parte en tus visitas anteriores a este u otros sitios web.",
+            "El uso que hace Google de las cookies publicitarias le permite a él y a sus socios servirte anuncios basados en tu visita a este sitio y/o otros sitios en Internet. Puedes excluirte de la publicidad personalizada visitando Google Ads Settings (adssettings.google.com) o excluirte de las cookies de proveedores externos en aboutads.info.",
+            "Cuando lo exija la ley (por ejemplo, en la UE/EEE), un banner de consentimiento te permitirá aceptar o rechazar las cookies no esenciales antes de que se cargue ningún script publicitario."
+          ]
+        },
+        {
+          "h2": "4. Almacenamiento local y caché",
+          "body": [
+            "Para mantener rápidas las visitas repetidas, el binario del motor de conversión (~58 MB) se almacena en la Cache API de tu navegador. Son solo datos de aplicación — no contienen información personal y se pueden borrar en cualquier momento desde la configuración de tu navegador.",
+            "Tu preferencia de tema (claro/oscuro) se almacena en localStorage en tu dispositivo."
+          ]
+        },
+        {
+          "h2": "5. Privacidad infantil",
+          "body": [
+            "Este sitio no está dirigido a menores de 13 años, y no recopilamos conscientemente ninguna información personal de niños."
+          ]
+        },
+        {
+          "h2": "6. Cambios en esta política",
+          "body": [
+            "Si cambiamos esta política — por ejemplo, si alguna vez introducimos analítica o nuevos socios publicitarios — publicaremos la versión actualizada en esta página con una fecha de entrada en vigor revisada.",
+            "¿Preguntas? Consulta la página de Contacto para ver cómo comunicarte con nosotros."
+          ]
+        }
+      ],
+      "cta": "Volver al convertidor"
+    },
+    "terms": {
+      "linkTitle": "Términos del Servicio",
+      "metaTitle": "Términos del Servicio | Word→MD",
+      "metaDescription": "Términos del servicio de Word→MD: conversión de documentos gratuita basada en navegador, uso aceptable, propiedad intelectual, garantías y limitación de responsabilidad.",
+      "h1": "Términos del Servicio",
+      "intro": [
+        "Al usar Word→MD aceptas estos términos. Son intencionadamente cortos y están redactados en lenguaje llano.",
+        "Si no estás de acuerdo con alguna parte, por favor no uses el sitio."
+      ],
+      "sections": [
+        {
+          "h2": "1. El servicio",
+          "body": [
+            "Word→MD es una herramienta gratuita de conversión de documentos basada en navegador. Convierte entre formatos como Word (.docx), OpenDocument (.odt), EPUB, Markdown, HTML, reStructuredText y LaTeX usando el motor Pandoc compilado a WebAssembly.",
+            "El servicio se proporciona de forma gratuita y no requiere registro."
+          ]
+        },
+        {
+          "h2": "2. Uso aceptable",
+          "body": [
+            "Aceptas no usar el sitio para ningún fin ilícito, no intentar interrumpir, sobrecargar o interferir con el funcionamiento del sitio, y no usar medios automatizados para extraer o duplicar las páginas del sitio.",
+            "Eres responsable de asegurarte de que tienes derecho a convertir los documentos que procesas con la herramienta."
+          ]
+        },
+        {
+          "h2": "3. Tu contenido y tus derechos",
+          "body": [
+            "Tus documentos se procesan localmente en tu navegador y nunca se nos transmiten. No reclamamos propiedad ni licencia sobre tu contenido.",
+            "Conservas todos los derechos sobre los documentos que conviertes y sobre los archivos de salida que creas."
+          ]
+        },
+        {
+          "h2": "4. Sin garantía",
+          "body": [
+            "El servicio se proporciona \"tal cual\" y \"según disponibilidad\", sin garantías de ningún tipo, expresas o implícitas, incluidas comerciabilidad, idoneidad para un propósito particular y no infracción.",
+            "La conversión de documentos es inherentemente con pérdidas entre formatos. Revisa siempre la salida convertida antes de depender de ella; los diseños complejos, el control de cambios y el formato exótico pueden no sobrevivir la conversión perfectamente."
+          ]
+        },
+        {
+          "h2": "5. Limitación de responsabilidad",
+          "body": [
+            "En la medida máxima permitida por la ley, Word→MD y sus maintainers no serán responsables de ningún daño indirecto, incidental, especial o consecuente, incluida la pérdida de datos o beneficios, derivados de tu uso o incapacidad de usar el servicio.",
+            "Haz tus propias copias de seguridad. El sitio nunca recibe tus archivos, así que no puede perderlos — pero tampoco puede recuperarlos."
+          ]
+        },
+        {
+          "h2": "6. Cambios en estos términos",
+          "body": [
+            "Podemos actualizar estos términos de vez en cuando. El uso continuado del sitio después de que se publiquen cambios constituye la aceptación de los términos revisados."
+          ]
+        },
+        {
+          "h2": "7. Licencias de código abierto",
+          "body": [
+            "El motor de conversión es Pandoc, software libre copyright © John MacFarlane y colaboradores, publicado bajo la GNU General Public License versión 2 o posterior. Texto de la licencia: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html — código fuente correspondiente: https://github.com/jgm/pandoc",
+            "Pandoc 3.10 WebAssembly tiene licencia GPL-2.0-or-later y el código JavaScript de pandoc-wasm 1.1.0 tiene licencia MIT. La aplicación combinada distribuida tiene licencia GPL-3.0-only. El enlace del pie de página ofrece el código fuente correspondiente, los textos de licencia y las instrucciones de compilación.",
+            "La entrada PDF está impulsada por pdf-inspector-wasm, copyright © Firecrawl Team, publicado bajo la MIT License. Texto de la licencia: https://opensource.org/license/mit — código fuente correspondiente: https://github.com/firecrawl/pdf-inspector",
+            "La entrada de hojas de cálculo Excel (xlsx, xls) funciona con SheetJS Community Edition, copyright © SheetJS LLC, publicado bajo la Apache License 2.0. Texto de la licencia: https://www.apache.org/licenses/LICENSE-2.0 — código fuente correspondiente: https://git.sheetjs.com/sheetjs/sheetjs",
+            "Este sitio es un proyecto independiente y no está afiliado ni respaldado por el proyecto Pandoc.",
+            "Estos términos no restringen los derechos otorgados por las licencias de código abierto aplicables."
+          ]
+        }
+      ],
+      "cta": "Volver al convertidor"
+    },
+    "about": {
+      "linkTitle": "Acerca de",
+      "metaTitle": "Acerca de Word→MD — Pandoc Real en tu Navegador, Cero Subidas",
+      "metaDescription": "Descubre cómo Word→MD convierte documentos con el motor Pandoc real compilado a WebAssembly, por qué todo se ejecuta localmente y los principios detrás del proyecto.",
+      "h1": "Acerca de Word→MD",
+      "intro": [
+        "Word→MD es un convertidor de documentos con privacidad primero. Trae todo el poder de Pandoc — el convertidor universal de documentos de código abierto usado por académicos, escritores y desarrolladores — al navegador, con cero subidas y cero cuentas.",
+        "Existe porque convertir documentos no debería requerir confiar tu archivos al servidor de un desconocido."
+      ],
+      "sections": [
+        {
+          "h2": "Por qué construimos esto",
+          "body": [
+            "La mayoría de los convertidores online funcionan igual: subes tu documento a un servidor, un script lo convierte, y te descargas el resultado. Tus archivos — que pueden contener investigación inédita, planes de negocio o notas personales — se quedan en la máquina de otra persona.",
+            "Queríamos la alternativa: exactamente la misma calidad de conversión con los archivos sin salir nunca de tus manos."
+          ]
+        },
+        {
+          "h2": "Cómo funciona",
+          "body": [
+            "Bajo el capó, el sitio ejecuta Pandoc (el convertidor estándar de la industria) compilado a WebAssembly. En tu primera visita el motor (~58 MB) se descarga una vez y se almacena en caché; después, cada conversión se ejecuta localmente en un hilo Web Worker.",
+            "Como es el Pandoc real — no una reimplementación parcial — citas, notas al pie, tablas, matemáticas y metadatos se comportan exactamente igual que en la línea de comandos. El sitio admite 14 formatos de entrada y también puede resolver citas CSL, ejecutar filtros Lua y aplicar plantillas personalizadas, completamente en el navegador."
+          ]
+        },
+        {
+          "h2": "Principios",
+          "body": [
+            "Privacidad primero: tus documentos nunca salen de tu dispositivo — ni como subidas, ni como telemetría, ni como logs.",
+            "Gratis y rápido: el convertidor principal es gratuito, no requiere cuenta y se ejecuta por completo en tu navegador. El sitio en sí es intencionadamente ligero — sobre todo páginas estáticas, sin frameworks pesados en el cliente."
+          ]
+        },
+        {
+          "h2": "Quién construye Word→MD",
+          "body": [
+            "Word→MD es un proyecto independiente, construido y mantenido por un desarrollador de herramientas de documentación con más de una década de experiencia en flujos de contenido. El sitio no está afiliado con el proyecto Pandoc, no tiene inversores, ni anunciantes en el equipo, ni objetivos de ingresos más allá de cubrir los costes de hosting.",
+            "Las decisiones fluyen de lo que los autores de documentos, investigadores y redactores técnicos realmente necesitan — no de lo que paga las facturas o satisface a los stakeholders. Si encuentras un bug o quieres una función, escríbenos a través de la página de Contacto. Los comentarios dan forma directamente a la hoja de ruta."
+          ]
+        }
+      ],
+      "cta": "Probar el convertidor"
+    },
+    "contact": {
+      "linkTitle": "Contacto",
+      "metaTitle": "Contacto Word→MD — Soporte, Reportes de Bugs y Comentarios",
+      "metaDescription": "Ponte en contacto con el equipo de Word→MD: correo para soporte, reportes de bugs, peticiones de funciones y consultas de colaboración.",
+      "h1": "Contáctanos",
+      "intro": [
+        "Preguntas, reportes de bugs, ideas de funciones o consultas de colaboración — lo leemos todo y los comentarios dan forma directamente a la hoja de ruta.",
+        "La forma más rápida de contactarnos es el correo electrónico."
+      ],
+      "sections": [
+        {
+          "h2": "Correo electrónico",
+          "body": [
+            "Escribe a support@wordtomarkdown.com y te responderemos, normalmente en unos días hábiles.",
+            "Al reportar un problema, incluye: qué estabas convirtiendo (formatos de entrada y salida), tu navegador y versión, y qué esperabas vs. qué ocurrió."
+          ]
+        },
+        {
+          "h2": "Una nota sobre los adjuntos",
+          "body": [
+            "Como el convertidor es completamente del lado del cliente, no podemos reproducir la mayoría de los problemas solo desde tu documento — pero por favor no envíes por correo documentos confidenciales o inéditos. Describe la estructura en su lugar (p. ej. \"un .docx con encabezados de 3 niveles, tablas y notas al pie\").",
+            "Para bugs, los errores de la consola del navegador (F12 → Console) son extremadamente útiles."
+          ]
+        },
+        {
+          "h2": "Peticiones de funciones",
+          "body": [
+            "¿Quieres otro formato de salida, más estilos de cita o herramientas de lotes? Dínoslo — el motor de conversión ya admite mucho más de lo que expone la interfaz, y la hoja de ruta la dirigen lo que los usuarios realmente necesitan."
+          ]
+        }
+      ],
+      "cta": "Escríbenos"
+    }
+  },
+  "verify": {
+    "linkTitle": "Verificar que es local",
+    "metaTitle": "¿Es realmente local? Verifica tú mismo cada petición de red | Word→MD",
+    "metaDescription": "Ejecuta el conversor sin conexión, observa la pestaña Red de DevTools y lee la lista completa de peticiones del sitio — incluidas las excepciones. Sin API key, sin cuenta, sin endpoint de subida.",
+    "h1": "Verifícalo tú mismo: lo que arrastras aquí no se sube",
+    "intro": [
+      "No deberías tener que creernos. Cada afirmación de este sitio sobre el procesamiento local puede comprobarse en menos de un minuto con herramientas que tu navegador ya incluye.",
+      "Aquí: cómo verificar el motor tú mismo, la lista completa de peticiones de red de este sitio (incluidas las que salen de este dominio), los motores de código abierto de cada función y las limitaciones que reconocemos."
+    ],
+    "meter": {
+      "title": "Comprobación en vivo: de dónde vienen los recursos de esta página",
+      "sameOrigin": "Peticiones al mismo origen",
+      "crossOrigin": "Peticiones entre orígenes",
+      "listTitle": "Orígenes vistos",
+      "none": "Ningún recurso de esta página se cargó desde otro dominio.",
+      "scopeCumulative": "Desde la carga de esta página",
+      "scopeSinceReset": "Desde que reiniciaste el contador",
+      "cumulative": "Total de esta página",
+      "reset": "Reiniciar y volver a contar",
+      "note": "Solo se cuentan las del hilo principal (PerformanceResourceTiming). Las peticiones que hace un Web Worker no están incluidas — para la lista completa, usa la pestaña Red de DevTools mientras conviertes."
+    },
+    "sections": [
+      {
+        "h2": "1. Tres formas de verificarlo tú mismo",
+        "body": [
+          "Prueba sin conexión: carga una vez una página de conversión, activa el modo avión — o marca «Offline» en DevTools → Red — y convierte igualmente un .docx. Sigue funcionando, porque el motor ya se ejecuta en tu equipo. Una herramienta que dependiera de nuestros servidores fallaría al instante.",
+          "Pestaña Red: abre DevTools → Red, vacía la lista y convierte un archivo. Verás las descargas del motor desde este mismo dominio (/pandoc.wasm, /pdf-inspector.wasm, /pdf.worker.min.mjs) y nada más. Filtra por Fetch/XHR: una subida aparecería ahí como un POST a un dominio ajeno. No hay ninguna.",
+          "No existe ningún backend al que enviar nada: este sitio es un paquete estático de archivos HTML, JavaScript y WebAssembly. Busca en el código fuente un endpoint de subida o una API key: no hay ninguno de los dos. Si alguna vez encuentras una petición que transporte tu documento, la discusión estaría resuelta contra nosotros."
+        ]
+      },
+      {
+        "h2": "2. Todas las peticiones que hace este sitio",
+        "body": [
+          "Preferimos listar las excepciones antes que dejar que las descubras. Los binarios del motor se sirven desde este dominio y luego tu navegador los guarda en caché: /pandoc.wasm (unos 56 MB, el compilador real de Pandoc, se descarga una vez), /pdf-inspector.wasm (unos 6 MB, el motor de PDF) y /pdf.worker.min.mjs (unos 1 MB, el worker de pdf.js usado para OCR). La biblioteca de hojas de cálculo SheetJS (unos 470 KB) también se sirve desde este dominio y solo se descarga cuando sueltas un archivo Excel.",
+          "Tres tipos de archivos llegan en cambio desde el CDN jsDelivr: el worker, el core y el modelo de idioma de tesseract.js — solo cuando usas OCR y solo para el idioma que elijas; KaTeX (~340 KB) para renderizar fórmulas en la vista previa HTML y en Markdown → PDF; y Mermaid (~1 MB) únicamente si un documento contiene un bloque de diagrama Mermaid.",
+          "Ninguna de esas peticiones transporta tu documento ni su contenido. Son simples peticiones GET de código de librerías y datos de idioma de OCR. Puedes confirmarlo en DevTools: selecciona la petición y comprueba que Payload / Request body está vacío."
+        ]
+      },
+      {
+        "h2": "3. Qué se ejecuta realmente en tu navegador",
+        "body": [
+          "Word, ODT, EPUB, HTML, reStructuredText, LaTeX, CSV y más se convierten con Pandoc compilado a WebAssembly — el mismo motor que la herramienta de línea de comandos, ejecutándose en un hilo en segundo plano. La entrada PDF pasa por pdf-inspector (Rust → WebAssembly) y pdf.js; el texto escaneado o fotografiado lo reconoce tesseract.js. Markdown → PDF usa el diálogo de impresión de tu propio navegador. Los libros Excel xlsx y xls los analiza SheetJS y luego los convierte Pandoc.",
+          "Pandoc WebAssembly usa GPL-2.0-or-later y su código JavaScript usa MIT. La aplicación combinada distribuida usa GPL-3.0-only. El pie de página ofrece código fuente y avisos. PDF Inspector usa MIT; PDF.js, Tesseract.js y SheetJS CE usan Apache-2.0.",
+          "No hay ningún servicio de conversión propietario en medio, ni API key facturada por uso, ni cuenta. Por eso la conversión por lotes y las opciones Pro (citas, filtros Lua, plantillas propias) siguen funcionando con el cable de red desconectado."
+        ]
+      },
+      {
+        "h2": "4. Limitaciones honestas",
+        "body": [
+          "La primera visita descarga el motor: unos 56 MB de WebAssembly, que después se cachean. Con una conexión lenta la primera conversión puede tardar — un conversor basado en servidor te ocultaría eso; nosotros no podemos.",
+          "Sin conexión solo funciona después de esa primera visita. Un dispositivo nuevo sin ninguna red no puede convertir nada, porque el motor nunca se ha cacheado.",
+          "El OCR descarga su modelo de idioma del CDN jsDelivr la primera vez que usas un idioma (unos 2–15 MB cada uno) y es mucho más lento que la extracción nativa de texto. Las páginas escaneadas, la escritura a mano y las fotos de bajo contraste son los casos más difíciles.",
+          "La conversión entre formatos de documento es con pérdida por naturaleza: diseños complejos, columnas, cuadros de texto, control de cambios, comentarios y algunas ecuaciones no sobreviven en todos los caminos. Revisa siempre el resultado antes de confiar en él.",
+          "No se ofrece Word → PDF. La salida a PDF mediante LaTeX es una función de la línea de comandos de Pandoc, y Markdown → PDF está limitado por lo que puede producir el diálogo de impresión del navegador: sin opciones de incrustación de fuentes ni edición de metadatos del PDF.",
+          "No hay API REST, ni CLI, ni gancho de automatización. Si necesitas conversión en servidor a escala, ejecuta Pandoc en local: es el mismo motor que usa este sitio."
+        ]
+      },
+      {
+        "h2": "5. ¿Aún no te convence? Reproduce las comprobaciones",
+        "body": [
+          "Desde una terminal, curl -s https://wordtomarkdown.com/en/ | grep -oE 'https://[a-zA-Z0-9.-]+' | sort -u lista todos los hosts a los que apunta esa página. Verás este dominio y https://schema.org — este último es un identificador JSON-LD que leen los buscadores, no una petición — y ningún endpoint de subida.",
+          "En DevTools abre la pestaña Red, convierte un archivo y luego haz clic en cualquier petición para inspeccionar su pestaña Payload. Un payload vacío en todas las peticiones significa que no se envió nada: el único tráfico son descargas de código y modelos.",
+          "Si encuentras una petición que contradiga esta página, cuéntanoslo desde la página de Contacto. Corregiremos la página en lugar de discutir."
+        ]
+      }
+    ],
+    "cta": "Abrir el conversor y probarlo"
+  },
+  "hub": {
+    "formatsTitle": "Elige tu formato de entrada",
+    "editorsTitle": "Editores en línea",
+    "universalTitle": "Convertidor universal Pandoc",
+    "privacyTitle": "100% Privado",
+    "privacyDesc": "Los archivos nunca salen de tu navegador. Pandoc se ejecuta localmente vía WebAssembly.",
+    "engineTitle": "Motor Pandoc 3.9",
+    "engineDesc": "El mismo motor usado por Quarto, Jupyter, R Markdown — la mayor fidelidad disponible.",
+    "speedTitle": "Sin Subidas, Sin Espera",
+    "speedDesc": "Cero cola, cero registro. Suelta, convierte, descarga — todo local.",
+    "engineBadge": "Motor Pandoc real · 14 formatos",
+    "reverseNudge": "¿Tienes Markdown en su lugar?",
+    "reverseNudgeCta": "Convertir Markdown → Word, ODT o HTML",
+    "steps": {
+      "title": "Convierte Word a Markdown en 3 pasos",
+      "items": [
+        {
+          "title": "Suelta tu archivo",
+          "desc": "Elige un DOCX de prueba o copia el contenido desde Word."
+        },
+        {
+          "title": "Convierte localmente",
+          "desc": "Selecciona las opciones de Markdown y convierte en tu navegador."
+        },
+        {
+          "title": "Copia o descarga",
+          "desc": "Revisa títulos, tablas y rutas de imágenes; descarga el .md o el ZIP."
+        }
+      ]
+    },
+    "conversionTable": {
+      "title": "Qué se convierte y qué no",
+      "subtitle": "Una referencia rápida de cómo los elementos comunes de Word se asignan a Markdown.",
+      "head": [
+        "Elemento de Word",
+        "Salida Markdown",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "Encabezado 1–6",
+          "# / ## / ### ...",
+          "Estilo ATX o Setext, configurable"
+        ],
+        [
+          "Párrafos",
+          "Bloques de texto plano",
+          "Saltos de línea simples o dobles"
+        ],
+        [
+          "Negrita / Cursiva",
+          "**bold** / *italic*",
+          "Énfasis Markdown estándar"
+        ],
+        [
+          "Lista de viñetas",
+          "- item / * item",
+          "Carácter de viñeta configurable"
+        ],
+        [
+          "Lista numerada",
+          "1. item",
+          "Numeración automática"
+        ],
+        [
+          "Hiperenlaces",
+          "[text](url)",
+          "Enlaces inline preservados"
+        ],
+        [
+          "Imágenes",
+          "![alt](media/image.png)",
+          "Extraídas a ZIP o incrustadas en base64"
+        ],
+        [
+          "Tablas",
+          "Tablas pipe (GFM)",
+          "Requiere la opción GFM activada"
+        ],
+        [
+          "Citas en bloque",
+          "> quote",
+          "Citas anidadas admitidas"
+        ],
+        [
+          "Notas al pie",
+          "[^1] referencia + definición",
+          "Notas al pie estilo Pandoc"
+        ],
+        [
+          "Cuadros de texto",
+          "Descartado o simplificado",
+          "Sin equivalente en Markdown"
+        ],
+        [
+          "Control de cambios",
+          "Aceptado o rechazado",
+          "Solo estado final"
+        ]
+      ]
+    },
+    "useCases": {
+      "title": "Diseñado para IA, docs y flujos de contenido",
+      "items": [
+        {
+          "title": "Preparación de documentos para IA/RAG",
+          "desc": "Quita el formato de Word para obtener Markdown limpio para ventanas de contexto de LLM, bases de datos vectoriales y pipelines RAG. El modo optimizado para LLM produce párrafos de una sola línea para ahorrar tokens."
+        },
+        {
+          "title": "Pipelines de sitios estáticos y blogs",
+          "desc": "Suelta borradores escritos en Word en Hugo, Jekyll, Astro, Next.js o VitePress — las imágenes se empaquetan en una carpeta media/ lista para copiar."
+        },
+        {
+          "title": "Docs-as-code",
+          "desc": "Convierte especificaciones de diseño de Word, notas de reuniones y RFCs a Markdown para sistemas de documentación basados en Git como Docusaurus, MkDocs y Quarto."
+        },
+        {
+          "title": "Migración de bases de conocimiento",
+          "desc": "Convierte por lotes años de archivos .docx a Markdown para Notion, Obsidian, Confluence o plataformas wiki que hablan Markdown nativamente."
+        }
+      ]
+    }
+  },
+  "markdownEditor": {
+    "meta": {
+      "title": "Editor Markdown online gratis — escribe y previsualiza",
+      "description": "Escribe Markdown con vista previa en vivo, sube imágenes localmente e importa o descarga archivos .md. Todo en tu navegador, sin cuenta."
+    },
+    "hero": {
+      "badge": "Markdown en tu navegador",
+      "title": "Editor Markdown online",
+      "subtitle": "Escribe Markdown con vista previa en vivo y subida local de imágenes. Importa y descarga archivos .md sin enviar tu contenido a un servidor."
+    },
+    "page": {
+      "hint": "Tu Markdown y tus imágenes permanecen en el navegador hasta que decidas descargarlos."
+    },
+    "editor": {
+      "toolbar": {
+        "newDocument": "Nuevo documento",
+        "open": "Abrir .md",
+        "download": "Descargar Markdown",
+        "clear": "Borrar"
+      },
+      "placeholder": "Editor Markdown",
+      "fileName": "document.md"
+    },
+    "featuresTitle": "Un espacio Markdown privado",
+    "features": [
+      "Vista previa dividida en vivo",
+      "Subida local de imágenes incrustadas",
+      "Importa y descarga archivos Markdown"
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Se sube mi Markdown?",
+          "a": "No. La edición, vista previa, importación y conversión de imágenes se ejecutan en tu navegador. El contenido no se envía a nuestro servidor."
+        },
+        {
+          "q": "¿Puedo subir imágenes?",
+          "a": "Sí. Usa el botón de imagen de la barra de herramientas. Las imágenes se incrustan como URL de datos Base64."
+        },
+        {
+          "q": "¿Puedo abrir un archivo Markdown existente?",
+          "a": "Sí. Usa Abrir .md para cargar archivos Markdown, .markdown, .mdown o .mkdn desde tu dispositivo."
+        }
+      ]
+    }
+  },
+  "docxEditor": {
+    "meta": {
+      "title": "Editor DOCX online — abre y edita Word en tu navegador",
+      "description": "Abre y edita archivos .docx en tu navegador. Previsualiza tablas, encabezados y comentarios, y exporta de vuelta a Word — sin subir nada, 100 % local."
+    },
+    "hero": {
+      "badge": "DOCX en el navegador",
+      "title": "Editor DOCX online",
+      "subtitle": "Abre y edita archivos .docx directamente en tu navegador. Arrastra y suelta para importar, vista previa de diseño complejo (encabezados, pies de página, tablas, comentarios) y exporta de vuelta a Word — todo sin subir."
+    },
+    "page": {
+      "hint": "Consejo: arrastra cualquier archivo .docx a esta página para importarlo al instante."
+    },
+    "status": {
+      "init": "Inicializando…",
+      "loadingDoc": "Cargando documento…",
+      "loaded": "Cargado: {name}",
+      "createFailed": "No se pudo crear el documento",
+      "loadFailed": "Error al cargar: {msg}",
+      "importing": "Importando…",
+      "importFailed": "Error al importar: {msg}",
+      "notDocx": "Este archivo no está en formato .docx (se detectó binario de .doc antiguo). Por favor, ábrelo en Word o WPS y guarda como .docx primero.",
+      "unsupported": "Este documento contiene {n} elemento(s) (gráficos, SmartArt, formas no admitidas) que aún no se pueden previsualizar — se conservan intactos en la exportación a .docx.",
+      "newEmpty": "Documento en blanco creado",
+      "restored": "Última edición restaurada ({time})",
+      "autosaveFailed": "Documento demasiado grande — autoguardado en pausa"
+    },
+    "toolbar": {
+      "import": "Importar .docx",
+      "export": "Exportar .docx",
+      "exporting": "Exportando…",
+      "importing": "Importando…",
+      "newEmpty": "Nuevo en blanco",
+      "clearDraft": "Borrar borrador",
+      "loadSample": "Cargar ejemplo"
+    },
+    "drag": {
+      "overlayTitle": "Suelta para importar .docx",
+      "overlayHint": "Suéltalo en cualquier lugar de esta página — el archivo se queda en tu dispositivo."
+    },
+    "featuresTitle": "Por qué usar este editor DOCX",
+    "features": [
+      "Abre .docx con arrastrar y soltar — sin subir archivos",
+      "Vista previa completa: encabezados, pies de página, tablas y comentarios",
+      "Edita y exporta de vuelta a Word conservando el formato"
+    ],
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Funciona con mi archivo?",
+          "a": "Admite archivos .docx modernos (Office 2007+, WPS). El formato .doc antiguo (Word 2003 y anteriores) no se puede analizar directamente — guárdalo como .docx en Word/WPS primero."
+        },
+        {
+          "q": "¿Mi archivo se sube a algún lado?",
+          "a": "No. El análisis y la exportación se ejecutan completamente en tu navegador. Tu documento nunca sale de tu dispositivo."
+        },
+        {
+          "q": "¿Por qué faltan algunas formas?",
+          "a": "Los gráficos, SmartArt y ciertos objetos incrustados no admitidos no se pueden renderizar en la vista previa, pero permanecen intactos en el .docx exportado."
+        }
+      ]
+    },
+    "label": "Editor DOCX",
+    "ext": ".docx"
+  }
+}

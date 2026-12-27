@@ -1,0 +1,2797 @@
+{
+  "meta": {
+    "title": "WordをMarkdownに変換する無料オンラインツール | DOCXからMD",
+    "description": "WordファイルをMarkdownに一括変換し、見出しや表を確認して.mdや画像付きZIPを保存。ブラウザ内で処理します。"
+  },
+  "common": {
+    "home": "ホーム",
+    "language": "言語",
+    "skipToContent": "コンテンツへスキップ",
+    "relatedConverters": "関連コンバーター",
+    "supportedFormats": "対応する入力形式",
+    "otherFormats": "他の形式に変換",
+    "markdownToAny": "Markdown → 任意の形式",
+    "clickToStart": "クリックして変換を開始",
+    "startNow": "今すぐ開始",
+    "ctaHintOutput": "選択済みの出力形式：{label}",
+    "ctaHintPrint": "コンバーターへ — Markdown を貼り付けるかドロップし、印刷ダイアログから PDF として保存します（{label}）",
+    "badgePandoc": "Pandoc エンジン · ブラウザ内 · アップロードなし",
+    "badgePdfInspector": "pdf-inspector エンジン · ブラウザ内 · アップロードなし",
+    "badgeSheetjs": "SheetJS エンジン · ブラウザ内 · アップロードなし",
+    "badgeWasm": "WASM · アップロードなし",
+    "tableFormat": "形式",
+    "tableExtension": "拡張子",
+    "tableNotes": "説明",
+    "relatedGuides": "関連ガイド"
+  },
+  "hero": {
+    "title": "WordをMarkdownに変換",
+    "subtitle": "Word（.docx）を追加し、見出しやリスト、表をプレビューで確認してから.mdを保存できます。画像がある場合はZIPを選択してください。"
+  },
+  "dropzone": {
+    "title": "Word ファイルをここにドロップ",
+    "hint": "またはクリックしてファイルを選択 · 複数の .docx ファイルに対応",
+    "pasteHint": "ヒント: Word でコンテンツをコピーし、このページのどこでも Ctrl+V を押すだけで貼り付けできます",
+    "dragActive": "離してファイルを追加"
+  },
+  "options": {
+    "title": "オプション",
+    "outputFormat": "出力形式",
+    "outputMarkdown": "Markdown (.md)",
+    "outputHtml": "HTML (.html)",
+    "outputRst": "reStructuredText (.rst)",
+    "outputLatex": "LaTeX (.tex)",
+    "outputDocx": "Word (.docx)",
+    "outputOdt": "OpenDocument (.odt)",
+    "headingStyle": "見出しスタイル",
+    "atx": "ATX (# 見出し)",
+    "setext": "Setext (下線)",
+    "gfm": "GitHub Flavored Markdown (表・取り消し線)",
+    "llmOptimize": "LLM / AI 向けに最適化 (1 行段落・トークン削減)",
+    "imageMode": "画像",
+    "imageZip": "個別ファイル (ZIP としてダウンロード)",
+    "imageBase64": "Markdown に base64 で埋め込む",
+    "frontMatter": "YAML フロントマターを生成 (ドキュメントプロパティからタイトル / 作成者 / 日付)",
+    "xlsxSheets": "ワークシート (Excel)",
+    "xlsxSheetsAll": "すべてのシート (各シート名を見出しとして付加)",
+    "xlsxSheetsFirst": "最初のシートのみ",
+    "advanced": {
+      "title": "Pro: 引用文献・Lua フィルタ・テンプレート",
+      "active": "有効",
+      "characters": "文字",
+      "clear": "クリア",
+      "bibTitle": "参考文献 (.bib / .json / .ris)",
+      "bibHint": "BibTeX・CSL-JSON・RIS の内容を貼り付けるか、ファイルをアップロードしてください。[@smith2020] のような文中引用はブラウザ内で完全に解決され、「参考文献」セクションが自動生成されます。RIS ファイルでは、引用キーは ID フィールドから取得されます。",
+      "bibPlaceholder": "@article{smith2020,\n  author = {Smith, John},\n  title = {A Study},\n  year = {2020}\n}",
+      "uploadBib": "文献ファイルをアップロード",
+      "cslTitle": "CSL スタイル (.csl) — 任意",
+      "cslHint": "引用スタイルをカスタマイズします。空欄の場合はデフォルトの Chicago author-date が使われます。",
+      "cslPlaceholder": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<style xmlns=\"http://purl.org/net/xbiblio/csl\" version=\"1.0\">…",
+      "uploadCsl": ".csl をアップロード",
+      "bibEntries": "件",
+      "bibInvalid": "文献エントリが見つかりません — BibTeX・CSL-JSON・RIS に対応",
+      "cslValid": "有効な CSL",
+      "cslInvalid": "無効な CSL — <style> ルートまたは version 属性がありません",
+      "cslNeedsBib": "スタイルだけでは効果がありません — 先に上の参考文献を入力してください。",
+      "browseStyles": "Zotero リポジトリで 10,000 以上のスタイルを見る",
+      "luaTitle": "Lua フィルタ",
+      "luaHint": "Lua ソースを貼り付けるか .lua ファイルをアップロードしてください。フィルタは変換中のすべての要素に対して実行されます — テキストの書き換え、見出しの調整、コンテンツの削除など。",
+      "luaPlaceholder": "function Str(el)\n  el.text = el.text:gsub(\"TODO\", \"DONE\")\n  return el\nend",
+      "uploadLua": ".lua をアップロード",
+      "templateTitle": "カスタムテンプレート",
+      "templateHint": "pandoc テンプレートを貼り付けるかアップロードしてください。出力はテンプレートを通してレンダリングされたスタンドアロン文書になります (html / rst / latex)。",
+      "templatePlaceholder": "<!DOCTYPE html>\n<html>\n<head><title>$title$</title></head>\n<body>\n$body$\n</body>\n</html>",
+      "uploadTemplate": "テンプレートをアップロード"
+    }
+  },
+  "files": {
+    "title": "ファイル",
+    "clear": "すべてクリア",
+    "remove": "削除",
+    "retry": "再試行",
+    "pasteBadge": "貼り付け済み",
+    "status": {
+      "queued": "待機中",
+      "converting": "変換中…",
+      "done": "完了",
+      "error": "失敗",
+      "unsupported": "非対応"
+    }
+  },
+  "result": {
+    "preview": "プレビュー",
+    "source": "ソース",
+    "sourceFormat": "{format} ソース",
+    "empty": "ファイルを変換すると、ここに結果が表示されます。",
+    "emptyHint": "上にファイルをドロップするか、HTML を貼り付けるか、フォーマットガイドをご覧ください。",
+    "converting": "変換中…",
+    "copy": "コピー",
+    "copied": "コピーしました！",
+    "copyFailed": "コピーに失敗しました",
+    "downloadFile": "ファイルをダウンロード",
+    "downloadFormat": "{ext} をダウンロード",
+    "downloadZip": "ZIP をダウンロード ({ext} + 画像)",
+    "downloadAllZip": "すべて ZIP としてダウンロード",
+    "binaryHint": "この出力はバイナリ文書です — 保存するには上のダウンロードボタンを使ってください。編集できるテキストプレビューはありません。",
+    "pdfQuality": {
+      "title": "PDF 抽出品質",
+      "confidence": "テキストレイヤーの信頼度",
+      "tables": "表が検出されたページ（行を確認してください）",
+      "ocr": "テキストレイヤーのないページ（OCR が必要）: {pages}",
+      "ocrCta": "それらに対して OCR を実行 →"
+    },
+    "imageCount": "画像 {n} 件を収集しました",
+    "warningCount": "変換警告 {n} 件",
+    "editHint": "編集はプレビューとダウンロードに反映されます。変換を再実行すると上書きされます。"
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": "対応していないファイル形式です。Pandoc が対応: .docx、.odt、.epub、.html、.md、.rst、.tex (LaTeX)、.org、.csv、.tsv、.mediawiki、.docbook、.opml、.ipynb、.xlsx、.xls。旧形式のバイナリ .doc は先に .docx として保存してください。",
+    "EMPTY_FILE": "ファイルが空です。",
+    "INVALID_DOCX": "このファイルを読み取れませんでした — 破損しているか、パスワードで保護されている可能性があります。",
+    "WORKER_ERROR": "変換が予期せず中断しました。再試行してください。",
+    "PANDOC_FAILED": "Pandoc がこのファイルを変換できませんでした。Pandoc が対応していない機能 (パスワード保護、暗号化されたコンテンツ、非常に特殊な構造) が使われている可能性があります。Word/LibreOffice で文書を開き、対応形式で保存し直してください。",
+    "PANDOC_WASM_LOAD_FAILED": "Pandoc WebAssembly エンジンの読み込みに失敗しました。ネットワーク接続を確認してページを再読み込みしてください。",
+    "REVERSE_FAILED": "逆変換に失敗しました。Pandoc がこの Markdown から要求された出力形式を生成できませんでした。",
+    "PDF_NO_TEXT": "この PDF には抽出可能なテキストレイヤーがありません — スキャンや画像のみの文書のようです。「画像/PDF OCR」ツールで Markdown に認識できます。",
+    "PDF_ENGINE_LOAD_FAILED": "PDF エンジンの読み込みに失敗しました。ネットワーク接続を確認して再試行してください。",
+    "OCR_EMPTY": "テキストを認識できませんでした。より鮮明なスキャン、高解像度の画像、または別の OCR 言語をお試しください。",
+    "OCR_PDF_LOAD_FAILED": "この PDF を OCR 用に開けませんでした — 破損しているか、パスワード保護されている可能性があります。",
+    "OCR_ENGINE_FAILED": "OCR エンジンの読み込みに失敗しました。ネットワーク接続を確認して再試行してください。",
+    "OCR_NO_INPUT": "画像または PDF が指定されていません。",
+    "OCR_FAILED": "OCR に失敗しました。",
+    "CANCELLED": "ユーザーによりキャンセルされました。",
+    "CITATIONS_EMPTY_BIBLIOGRAPHY": "参考文献にエントリが見つかりません。BibTeX・CSL-JSON・RIS のいずれかを確認してください（CSL-JSON は JSON 配列である必要があります）。",
+    "CITATIONS_INVALID_CSL": "CSL スタイルを解析できません — version 属性を持つ <style> ルート要素が必要です（例: version=\"1.0\"）。",
+    "GENERIC": "変換に失敗しました。",
+    "OCR_PDF_RENDER_FAILED": "PDF の一部のページを画像化できませんでした。ページが欠けた OCR ファイルは作成していません。PDF のコピーを保存し直すか、各ページを個別の画像として認識してください。"
+  },
+  "privacy": {
+    "badge": "100% クライアントサイド · アップロードなし",
+    "note": "すべてブラウザ内でローカルに実行されます。ネットワークを切っても動作します。"
+  },
+  "theme": {
+    "label": "テーマ",
+    "system": "システムのテーマ",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "features": {
+    "title": "この Word Markdown 変換ツールを使う理由は？",
+    "items": [
+      {
+        "title": "設計からプライバシー重視",
+        "desc": "変換は完全にブラウザ内で行われます。文書がサーバーに触れることは一切ないため、契約書、原稿、機密メモにも最適です。"
+      },
+      {
+        "title": "クリーンな Markdown 出力",
+        "desc": "見出し、リスト、表、リンク、画像、引用は標準的な Markdown にマッピングされ、GitHub Flavored Markdown (表・取り消し線) にも対応しています。"
+      },
+      {
+        "title": "一括変換と画像",
+        "desc": "複数の .docx ファイルを一度にドロップできます。抽出した画像は .md ファイルと一緒に ZIP にまとめられ、ブログやドキュメントのパイプラインですぐに使えます。"
+      },
+      {
+        "title": "無料・登録不要",
+        "desc": "アカウント不要、透かしなし、ファイルサイズの上限はデバイスのメモリだけ。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "よくある質問",
+    "items": [
+      {
+        "q": "ファイルはサーバーにアップロードされますか？",
+        "a": "いいえ。コンバーターは 100% ブラウザ内で JavaScript により動作します。.docx ファイルがデバイスの外に出ることはなく、読み込み後はネットワークを切断してもサイトは動作し続けます。"
+      },
+      {
+        "q": "どのファイル形式に対応していますか？",
+        "a": "Microsoft Word の .docx ファイル (Word 2007 以降)。旧形式のバイナリ .doc には対応していません — Word で開いて先に .docx として保存してください。Google Docs、LibreOffice、Pages から .docx 形式でエクスポートしたファイルも変換できます。"
+      },
+      {
+        "q": "文書内の画像はどう処理されますか？",
+        "a": "デフォルトでは画像は個別のファイルとして抽出され、Markdown 内では media/image1.png として参照されます。ZIP をダウンロードすれば .md と media/ フォルダの両方を取得できます。base64 埋め込みに切り替えて、1 つのファイルにすべてを含めることも可能です。"
+      },
+      {
+        "q": "出力される Markdown の構文は？",
+        "a": "CommonMark 互換の Markdown に、オプションで GitHub Flavored Markdown を加えたものです。パイプ表、取り消し線、タスクリストに対応しており、ATX (# 見出し) と Setext (下線) の見出しスタイルや箇条書きの記号も選択できます。"
+      },
+      {
+        "q": "複数の文書を一度に変換できますか？",
+        "a": "はい。複数の .docx ファイルをページにドロップすると、1 つずつ順番に変換されます。「すべて ZIP としてダウンロード」を使えば、それぞれの結果を画像ごと個別のフォルダにまとめて取得できます。"
+      },
+      {
+        "q": "テキストボックスや数式のような複雑な要素が崩れるのはなぜですか？",
+        "a": "Markdown には Word のテキストボックス、数式、コメント、変更履歴に相当する機能がありません。そのようなコンテンツは簡略化されるか削除されます。最良の結果を得るには、Word の標準の見出しスタイルで文書を構成してください。"
+      },
+      {
+        "q": "AI ツールや RAG パイプライン向けの文書作成にも使えますか？",
+        "a": "はい。クリーンな Markdown は、LLM や検索拡張生成 (RAG) システムに与えるのに理想的な形式です。LLM 最適化オプションを有効にするとトークンを節約する 1 行段落が出力され、一括変換で文書ライブラリ全体を、チャンク化や埋め込みにそのまま使える .md ファイルの ZIP にまとめられます。"
+      },
+      {
+        "q": "ファイルサイズの上限や 1 日の変換回数の制限はありますか？",
+        "a": "サーバー側の日次制限はありません。ただし大きなファイルや画像が多い文書はブラウザのメモリーに依存します。単独ファイルで試し、必要に応じて分割してください。"
+      },
+      {
+        "q": "表や書式を失わずに Word を Markdown に変換するには？",
+        "a": "GitHub Flavored Markdown を有効にしておけば、見出し・リスト・リンク・脚注・パイプ表・コードブロックが標準 Markdown として書き出されます。Word 固有の要素（テキストボックス、SmartArt、変更履歴、数式）には Markdown の対応表現がないため簡略化または削除されます。必要な場合は手作業で作り直してください。"
+      },
+      {
+        "q": "Pandoc CLI や CloudConvert などのオンライン変換より優れていますか？",
+        "a": "コマンドライン版と同じ Pandoc エンジンを WebAssembly にコンパイルして動かすため、出力は pandoc -f docx -t gfm と一致します。クラウド変換と違い、ファイルがブラウザの外に出ず、容量制限もなく、読み込み後はオフラインでも動作します。フォルダ全体のスクリプト処理や LaTeX 経由の PDF 出力では CLI に軍配が上がります。"
+      },
+      {
+        "q": "Google ドキュメントを Markdown に変換できますか？",
+        "a": "はい。Google ドキュメントで ファイル → ダウンロード → Microsoft Word (.docx) を選び、そのファイルをここにドロップしてください。見出し・表・リストはそのまま保たれます。.odt や .html での書き出しにも対応しています。"
+      }
+    ]
+  },
+  "vs": {
+    "back": "コンバーターに戻る",
+    "linksTitle": "比較",
+    "pandoc": {
+      "linkTitle": "ブラウザ Pandoc vs CLI Pandoc",
+      "metaTitle": "ブラウザの Pandoc vs Pandoc CLI — どちらを使うべき？",
+      "metaDescription": "どちらも同じ Pandoc エンジンで動作します。WebAssembly ブラウザ Pandoc (インストール不要・プライベート・Pro で引用と Lua に対応) と Pandoc CLI (スクリプト化、LaTeX 経由の PDF、シェル統合) を比較します。",
+      "h1": "ブラウザの Pandoc vs Pandoc CLI",
+      "intro": [
+        "どちらも同じ Pandoc エンジンで動作します — 20 年にわたり保守されてきた文書変換の事実上の標準です。違いは実行場所と、そこで何ができるかです。",
+        "このサイトは Pandoc を WebAssembly 経由でブラウザ内で実行します — CLI と同じエンジン、Pro オプションで同じ citeproc と Lua フィルタ機能を利用できます。インストール不要、サーバー不要、アップロード不要。CLI 版はドライブに置かれ、シェルスクリプト化、LaTeX 経由の PDF、ファイルシステムの深い統合を追加します。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "ブラウザ Pandoc (当サイト)",
+          "Pandoc CLI"
+        ],
+        "rows": [
+          [
+            "インストール",
+            "不要 — ページを開くだけ",
+            "バイナリをインストール (brew、apt、chocolatey など)"
+          ],
+          [
+            "プライバシー",
+            "ファイルはデバイスの外に出ません",
+            "ローカル & プライベート"
+          ],
+          [
+            "忠実度",
+            "同じ Pandoc エンジン — 脚注、数式、引用、表、変更履歴をすべて保持",
+            "同じエンジン — 加えて LaTeX 経由の PDF、実ファイルシステム、完全なスクリプト化"
+          ],
+          [
+            "一括処理",
+            "フォルダをドラッグ & ドロップ",
+            "自分でスクリプト化 (bash、PowerShell、Make)"
+          ],
+          [
+            "オフライン動作",
+            "いいえ",
+            "はい (ローカルインストール)"
+          ],
+          [
+            "CSL 引用",
+            "Pro オプションで対応 — 仮想ファイルマウント (.bib + 任意の .csl)",
+            "はい — 引用ファイル + CSL スタイルをディスク上に配置"
+          ],
+          [
+            "Lua フィルタ",
+            "Pro オプションで対応 — .lua ファイルのアップロードかソースの貼り付け",
+            "はい — 複数フィルタの連結、カスタム文書変換"
+          ],
+          [
+            "価格",
+            "無料、クォータなし",
+            "無料、オープンソース"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "ブラウザ Pandoc が適しているケース",
+          "body": [
+            "Pandoc の忠実度が必要だがソフトウェアをインストールできない場合 — 制限された社用ノート PC、学校の Chromebook、借りたマシンなど。",
+            "プライバシーに関わるコンテンツ: サーバーに絶対に置きたくない契約書、未公開原稿、法務文書。",
+            "手早い一括変換: Word や ODT ファイルのフォルダをドラッグすれば、一発で Markdown が返ってきます。"
+          ]
+        },
+        {
+          "h2": "CLI Pandoc がより良いツールであるケース",
+          "body": [
+            "PDF 出力: CLI は pdflatex、xelatex、lualatex、ConTeXt を経由して出版品質の PDF を生成できます。ブラウザの WASM ビルドには LaTeX エンジンがないため、PDF 作業は別の場所から始めます。",
+            "自動化とスクリプト化: Pandoc をシェルスクリプト、Makefile、CI/CD にパイプできます。CLI は複数の Lua フィルタの連結も受け付け、すべてのファイルパスはアップロードなしでそのままファイルシステムに対応します。",
+            "カスタム入力/出力: CLI はブラウザ UI が公開していない形式 (ZimWiki、Muse、Jira など) に対応し、--reference-doc、--include-in-header、--highlight-style などのフラグも使えます。"
+          ]
+        },
+        {
+          "h2": "忠実度の比較",
+          "body": [
+            "コアの変換エンジンは同一です — どちらも Pandoc の内部文書モデルを使います。脚注、引用、LaTeX 数式、ネストした表、変更履歴は、どちらのバージョンでも同等に保たれます。",
+            "違いがあるのは周辺ツールです。ブラウザの Pro オプションは .bib、.csl、.lua を仮想ファイルとしてマウントします — CLI と同じ結果ですが、UI からアップロードします。CLI の真の強みは LaTeX 経由の PDF (WASM の LaTeX エンジンは存在しない) とシェル統合: パイプ、`pandoc file1.md file2.md -o out.docx` による複数ファイルの連結、他のコマンドラインツールとの連鎖です。"
+          ]
+        }
+      ],
+      "cta": "ブラウザ Pandoc を試す"
+    },
+    "cloudconvert": {
+      "linkTitle": "vs CloudConvert",
+      "metaTitle": "文書変換: ブラウザの Pandoc vs CloudConvert",
+      "metaDescription": "CloudConvert はファイルをサーバーにアップロードします。当サイトは Pandoc を WebAssembly 経由でブラウザ内で実行 — 14 の入力 × 4 の出力、アップロードゼロ、クォータなし。ファイルの規模、対応形式、ワークフローごとの向き不向きも比較します。",
+      "h1": "文書変換: ブラウザの Pandoc vs CloudConvert",
+      "intro": [
+        "CloudConvert は 1,000 以上のフォーマットペアに対応する洗練されたサーバーサイド変換サービスです。品質は良く UX も滑らかですが、変換するすべてのファイルが彼らのインフラを通過します。",
+        "このサイトは Pandoc を WebAssembly 経由でブラウザ内で実行します。14 の入力形式 × 4 の出力形式。アップロードも、キューイングも、保存も一切なく、1 日の無料クォータもありません。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "ブラウザ Pandoc (当サイト)",
+          "CloudConvert"
+        ],
+        "rows": [
+          [
+            "ファイルの場所",
+            "デバイス上に留まる",
+            "処理のためにサーバーへアップロード"
+          ],
+          [
+            "アカウント / クォータ",
+            "なし、無制限",
+            "無料枠: 1 日の変換回数に制限"
+          ],
+          [
+            "オフライン",
+            "開いたタブ内のみ",
+            "ネットワーク必須"
+          ],
+          [
+            "一括処理",
+            "無制限、クライアントサイド",
+            "プランによる制限"
+          ],
+          [
+            "形式の幅",
+            "14 入力 × 4 出力 (docx、odt、epub、html、csv、rst、latex、org、ipynb など)",
+            "1,000 以上のフォーマットペア"
+          ],
+          [
+            "忠実度",
+            "Pandoc WASM — CLI と同じエンジン",
+            "変換経路により異なる"
+          ],
+          [
+            "価格",
+            "無料",
+            "無料枠あり、その後有料"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "プライバシーの違い、具体的に",
+          "body": [
+            "サーバーサイドのコンバーターは変換のために文書を受け取る必要があります。公開ブログの下書きなら問題ありませんが、NDA で保護された仕様書や機密性の高い内部データなら、できれば持ちかけたくないポリシーの問題になります。",
+            "ブラウザ変換ならその問題自体が消えます: ファイルの解析、変換、パッケージ化がローカルで行われている間、ネットワークタブは空のままです。"
+          ]
+        },
+        {
+          "h2": "CloudConvert が優れているケース",
+          "body": [
+            "旧形式のバイナリフォーマット: .doc、.xls、.ppt、Pages — Pandoc はこれらを読めず、純粋な WASM コンバーターも読めません。まず LibreOffice か Microsoft Word で開く必要があります。",
+            "非常に大きいファイルや破損したファイル: サーバーサイドの LibreOffice ベースのパイプラインは、厳格なパーサーが拒否する文書を復旧できることがあります。"
+          ]
+        },
+        {
+          "h2": "中間の道",
+          "body": [
+            "旧形式の .doc ファイルは、Word か LibreOffice で開いて先に .docx として保存 — その後ここにドロップすればプライベートな Pandoc 変換ができます。クライアントでの解析に耐えないほど破損したファイルであれば、一時的なサーバー変換は妥当な代替手段です — ファイルがどこへ行くかは把握しておきましょう。"
+          ]
+        }
+      ],
+      "cta": "ブラウザ Pandoc を試す"
+    }
+  },
+  "guide": {
+    "linkTitle": "ガイド",
+    "metaTitle": "Word を Markdown に変換する方法: 完全ガイド (画像・一括変換・Obsidian)",
+    "metaDescription": "ステップバイステップガイド: ブラウザで .docx を Markdown に変換、ZIP で画像を保持、一括変換、Word からの貼り付け、Obsidian 向け YAML フロントマターの追加、.doc や数式のトラブルシューティング。",
+    "h1": "Word を Markdown に変換する方法: 完全ガイド",
+    "intro": [
+      "このガイドでは、コンバーターのすべての機能を、1 回のドラッグ & ドロップから画像やフロントマター付きの公開準備完了 Markdown まで順を追って説明します。"
+    ],
+    "sections": [
+      {
+        "h2": "1. 単一の文書を変換",
+        "body": [
+          ".docx をドロップゾーンにドラッグします (またはクリックしてファイルを選択)。変換は即座に開始され、バックグラウンドスレッドで実行されるため、大きなファイルでもページは応答性を保ちます。",
+          "プレビューと Markdown ソースのタブを切り替えて結果を確認し、コピーするか .md ファイルをダウンロードします。"
+        ]
+      },
+      {
+        "h2": "2. ZIP ダウンロードで画像を保持",
+        "body": [
+          "デフォルトでは画像は個別のファイルとして抽出され、Markdown 内では media/image1.png として参照されます — 静的サイトジェネレーターや Obsidian ボールトが想定するレイアウトです。",
+          "「ZIP をダウンロード」で、.md と media/ フォルダを 1 つのアーカイブにまとめて取得できます。1 つの自己完結ファイルが必要な場合は、画像を base64 埋め込みに切り替えてください (ファイルサイズは大きくなります)。"
+        ]
+      },
+      {
+        "h2": "3. 一括変換",
+        "body": [
+          "複数の .docx ファイルを一度にドロップすると、キューに入り 1 つずつ変換されます。それぞれ個別のステータスと経過時間が表示されます。「すべて ZIP としてダウンロード」はすべての結果を個別のフォルダにまとめるため、異なる文書の画像が衝突することはありません。"
+        ]
+      },
+      {
+        "h2": "4. Word から直接貼り付け",
+        "body": [
+          "Word でコンテンツを選択してコピーし、このページの (入力フィールド以外の) どこでも Ctrl+V を押します。クリップボード上のリッチテキストがその場で変換されます — ファイルとして保存したくない抜粋や表に最適です。"
+        ]
+      },
+      {
+        "h2": "5. 公開準備完了の出力",
+        "body": [
+          "YAML フロントマターを有効にすると、ドキュメントプロパティから読み取ったタイトル、作成者、日付が先頭に付与されます — Obsidian、Hugo、Jekyll ですぐに使えます。",
+          "GitHub Flavored Markdown (デフォルトで有効) はパイプ表、取り消し線、タスクリストを生成します。厳密な CommonMark にしたい場合はオフにしてください。"
+        ]
+      },
+      {
+        "h2": "6. トラブルシューティング",
+        "body": [
+          "旧形式の .doc ファイルはヒント付きで拒否されます: Word か LibreOffice で開いて先に .docx として保存してください。",
+          "破損したファイルやパスワードで保護されたファイルは、読み取れるエラーメッセージと再試行ボタン付きで失敗します。",
+          "Word の数式、テキストボックス、コメント、変更履歴には Markdown の相当物がなく、簡略化されます — 高忠実度が必要な場合は Pandoc 比較をご覧ください。"
+        ]
+      },
+      {
+        "h2": "7. プライバシー",
+        "body": [
+          "すべてブラウザ内で実行されます: アップロードなし、アカウントなし、コンテンツのサーバー側コピーなし。"
+        ]
+      }
+    ],
+    "cta": "コンバーターに戻る"
+  },
+  "articles": {
+    "linkTitle": "記事",
+    "back": "記事一覧に戻る",
+    "relatedTitle": "続きを読む",
+    "indexTitle": "記事 & ガイド",
+    "metaTitle": "記事 — Word・Markdown・Pandoc ガイド | Word→MD",
+    "metaDescription": "掘り下げたガイド集: Word から Markdown への移行、Obsidian の画像ワークフロー、Pandoc の引用と Lua フィルタ、ブラウザ変換のプライバシー、フォーマット比較。各記事は実際の利用場面をもとに、再現できる手順、よくあるつまずき、検証方法まで解説しています。",
+    "indexH1": "Word→MD 記事 & ガイド",
+    "indexIntro": "文書変換に関する実践的で掘り下げた記事 — ライター、開発者、研究者、ドキュメンテーションチームのために書かれています。ここで説明することはすべて、当サイトの無料ブラウザツールで実行できます。",
+    "readArticle": "記事を読む",
+    "relatedToolsTitle": "ツールを使う"
+  },
+  "pandocConverter": {
+    "meta": {
+      "title": "Pandoc オンライン変換 — ブラウザで 14 形式に対応",
+      "description": "WebAssembly で本物の Pandoc エンジンをブラウザ内で実行。14 の入力形式を Markdown・HTML・RST・LaTeX に変換できます。完全ローカル、アップロード不要、API キー不要。コマンドラインのインストールも不要で、機密文書やオフライン環境にも適しています。"
+    },
+    "hero": {
+      "title": "Pandoc 万能文書コンバーター",
+      "subtitle": "ブラウザ内でプライベートに実行 · 14 の入力形式 · Pandoc WASM エンジン · ファイルはデバイスから出ません",
+      "badge": "Pandoc エンジン · 最高の忠実度"
+    },
+    "loadingEngine": "Pandoc エンジンを読み込み中…",
+    "compilingEngine": "エンジンを初期化中 (初回のみ、約 10〜60 秒)…",
+    "cachedEngine": "高速読み込み中 (キャッシュ済み、数秒で準備完了)…",
+    "preparingEngine": "Pandoc エンジンを準備しています…",
+    "engineConversionHint": "エンジンの初期化が完了するまで変換は利用できません。しばらくお待ちください。",
+    "engineLoadFailed": "Pandoc エンジンを読み込めませんでした。接続を確認して再試行してください。",
+    "retryEngine": "エンジンを再読み込み",
+    "cancelConversion": "変換をキャンセル",
+    "dropzone": {
+      "title": "文書をここにドロップ",
+      "hint": "またはクリックしてファイルを選択 · docx、odt、epub、html、md、rst、latex、org、csv、tsv、mediawiki、docbook、opml、ipynb、pdf、xlsx、xls"
+    },
+    "errors": {
+      "unsupportedFormat": "対応していない形式です。対応入力: .docx、.odt、.epub、.html、.md、.rst、.tex (LaTeX)、.org、.csv、.tsv、.mediawiki、.docbook、.opml、.ipynb、.xlsx、.xls、テキストベースの .pdf。旧形式のバイナリ .doc は先に .docx として保存してください。"
+    },
+    "guide": [
+      {
+        "h2": "Pandoc エンジンによる変換の仕組み",
+        "body": [
+          "このページでの最初の変換時に、WebAssembly にコンパイルされた Pandoc コンパイラ (約 58 MB) をダウンロードし、ブラウザにキャッシュします — 以降の変換は即座にそれを再利用します。ドロップしたファイルは本物の Pandoc リーダーによって文書 AST に解析され、その後ライターが選択した出力形式でレンダリングします。",
+          "解析とレンダリングはどちらもバックグラウンドのワーカースレッドで実行されるため、大きな文書でもページは応答性を保ちます。変換中にネットワークパネルを見てください: エンジンの読み込み後は通信が一切ありません — 文書がデバイスの外に出ることはありません。",
+          "リーダーとライターは独立しているため、同じエンジンで 14 の入力形式と 4 の出力形式に対応 — さらに Markdown から Word、ODT、HTML、RST、LaTeX への逆方向もカバーします。"
+        ]
+      },
+      {
+        "h2": "最良の変換結果を得るには",
+        "body": [
+          "パイプ表、取り消し線、タスクリストのために GitHub Flavored Markdown を有効にしてください — ほとんどの公開先はこれを想定しています。複数の文書を一括処理: ZIP ダウンロードでは各文書に専用のサブフォルダが割り当てられるため、media フォルダが衝突することはありません。",
+          "YAML フロントマターを有効にすると、文書のプロパティから読み取ったタイトル、作成者、日付が出力されます — 静的サイトジェネレーターはこれらを自動的に拾います。",
+          "Pro オプションでは引用処理 (.bib と .csl スタイル)、カスタム Lua フィルタ、Word/ODT 出力用のリファレンステンプレートを利用できます — すべて同じワーカー内でローカルに適用されます。"
+        ]
+      },
+      {
+        "h2": "プライバシー",
+        "body": [
+          "アカウントも、アップロード先も、ファイルのテレメトリーもありません。ページを読み込んだ後は、ネットワークを切っても変換を続けられます — エンジンは完全にお使いのデバイス上で動作します。"
+        ]
+      },
+      {
+        "h2": "一括変換の前に一つ試す",
+        "body": [
+          "ブラウザ版 Pandoc は文書形式のほか、PDF の文字抽出と Excel の読み取りに専用エンジンを使います。ウェブなら HTML、リポジトリなら Markdown を選びます。スクリプト、フォルダー単位の変換、外部 TeX パッケージには CLI 版が適しています。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Pandoc エンジン FAQ",
+      "items": [
+        {
+          "q": "なぜ Pandoc エンジンを使うのですか？",
+          "a": "Pandoc は文書変換の事実上の標準です。HTML ベースのパイプラインよりも、脚注、引用、LaTeX 形式の数式をはるかに正確に保持します — そして今では WebAssembly 経由で完全にブラウザ内で動作するため、ファイルはデバイスから出ません。"
+        },
+        {
+          "q": "最初の変換に時間がかかるのはなぜですか？",
+          "a": "Pandoc WebAssembly バイナリ (約 58 MB) は、このページで初めて変換を実行したときにのみ取得されます。読み込まれた後は、同じセッション内の以降の変換のためにワーカーにキャッシュされたまま残ります。"
+        },
+        {
+          "q": "メインのコンバーターとは何が違いますか？",
+          "a": "両方のページは同じ Pandoc WASM エンジンを使っています。ホームページは万能マルチフォーマットツールとしてラップしているのに対し、このページは Pandoc 固有のオプションと高度なユースケースに焦点を当てています。忠実度とプライバシーは同一です。"
+        },
+        {
+          "q": "ファイルはアップロードされますか？",
+          "a": "いいえ。すべてブラウザ内で実行されます: .docx はデバイス上の Pandoc WebAssembly ワーカーによって解析され、変換中はネットワークパネルに通信が表示されません。"
+        }
+      ]
+    },
+    "entryLink": "Pandoc エンジンを試す (より高い忠実度)",
+    "cta": "すべての形式の変換",
+    "formatListTitle": "Pandoc で他の形式に変換",
+    "relatedTitle": "Pandoc でこれらの形式にも変換",
+    "reverseOutputLabel": "Markdown の変換先",
+    "reverseCitationsTitle": "引用処理（任意）",
+    "reverseDropzoneTitle": "Markdown ファイルをドロップ",
+    "reverseDropzoneHint": ".md、.markdown、.txt — ブラウザ内で選択した形式に変換されます",
+    "reversePreview": "出力をプレビュー",
+    "reversePasteLabel": "…または Markdown を貼り付け",
+    "reversePastePlaceholder": "# あなたの Markdown\n\nここにコンテンツを貼り付けて、変換をクリックしてください。",
+    "reversePasteButton": "変換",
+    "reversePasteEmpty": "先に Markdown を入力または貼り付けしてください。",
+    "pasteHtmlLabel": "…または HTML を貼り付け",
+    "pasteHtmlPlaceholder": "ここに HTML を貼り付け — Web ページや Word からコピーしたものでも構いません。",
+    "pasteHtmlHint": "Web ページや Word からコピーしたリッチ HTML でも変換できます",
+    "pasteHtmlButton": "変換",
+    "pasteHtmlNudge": "Markdown を Word に変換したい場合は？",
+    "pasteHtmlNudgeLink": "Markdown → Word/ODT",
+    "reverseQueued": "待機中…",
+    "reverseConverting": "変換中…",
+    "reverseDownloadButton": "↓ ダウンロード",
+    "reverseBinaryReady": "バイナリファイルの準備ができました。ダウンロードをクリックして保存してください。",
+    "reversePrintButton": "PDF として保存",
+    "reversePrintHint": "ブラウザの印刷ダイアログが開きます — 保存先として「PDF に保存」を選択してください。テキストは選択可能で検索可能なまま保持されます。",
+    "reverseLoadingEngine": "Pandoc エンジンを読み込み中",
+    "reverseCompilingEngine": "Pandoc エンジンをコンパイル中…",
+    "reverseCachedEngine": "キャッシュから Pandoc エンジンを読み込み中…",
+    "reverseInitializing": "初期化中…"
+  },
+  "targetPages": {
+    "markdown": {
+      "slug": "to-markdown",
+      "label": "Markdown",
+      "ext": ".md",
+      "meta": {
+        "title": "DOCX を Markdown に変換 — 一括変換・表・画像",
+        "description": "Pandoc で Word DOCX を一括で Markdown に変換。GFM の表、脚注、画像を保持し、.md と画像を ZIP でダウンロードできます。すべてブラウザ内で完結し、ファイルはアップロードされません。複数の文書をまとめて追加し、変換後に見出しや表の構造をプレビューで確認できます。"
+      },
+      "hero": {
+        "title": "DOCXをMarkdownに変換",
+        "subtitle": "Word文書の見出し、リンク、表をMarkdownに変換します。.mdファイルを単体で保存するか、抽出した画像と一緒にZIPで保存できます。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "見出し、表、脚注、画像、変更履歴"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落スタイル、マスターページ、埋め込みメディア"
+        },
+        {
+          "ext": ".epub",
+          "label": "電子書籍 (epub)",
+          "note": "章構成、書籍メタデータ、画像"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "見出し、リスト、表、リンク — 本物の HTML リーダー"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数式、環境、引用"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "ディレクティブ、ロール、表"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "見出し、プロパティ、ドロワー"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc が GFM パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "タブ区切り、パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "テンプレート、リンク、表"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "記事、セクション、メディアオブジェクト"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML アウトライン",
+          "note": "ネストしたアウトライン → 見出し階層"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter ノートブック",
+          "note": "コードセル、出力、markdown セル"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "変換の仕組み",
+          "body": [
+            "このページの内部では、WebAssembly にコンパイルされた本物の Pandoc コンパイラが動いています。.docx をドロップすると、Pandoc の docx リーダーが Word のスタイルを文書のセマンティクスにマッピングします — 見出し 1 はレベル 1 の見出しに、リスト段落はリストに、表グリッドは中間抽象構文木の表ノードになります。",
+            "その後 Markdown ライターがこの木を辿って GitHub Flavored Markdown を出力します: パイプ表、フェンス付きコードブロック、脚注、タスクリスト。マッピングが HTML ヒューリスティックではなくセマンティックツリーを経由するため、ネストした構造はコピペ系コンバーターよりもはるかにきれいに保たれます。",
+            "すべてはブラウザタブ内のバックグラウンドワーカーで実行されます。文書はアップロードされません — 50 MB のレポートを変換している間もネットワークパネルが空のままであるのを確認できます。"
+          ]
+        },
+        {
+          "h2": "よくある問題と解決方法",
+          "body": [
+            "旧形式のバイナリ .doc ファイルは受け付けられません — Word か LibreOffice で開いて先に .docx として保存してください。パスワードで保護されたファイルは変換前にロックを解除する必要があります。",
+            "画像は .md ファイルの隣の media/ フォルダに抽出されます。ZIP ダウンロードで両方をまとめて取得するか、Obsidian や外部アセットを嫌う CMS 向けに 1 つの自己完結ファイルが必要な場合は、画像モードを base64 埋め込みに切り替えてください。",
+            "コメントと変更履歴には Markdown の相当物がないため、プレーンテキストとして解決されます。きれいな結果が欲しい場合は、先に Word でリビジョンを承認または却下してください。数式はテキストに簡略化されます — 数式の多い文書は代わりに LaTeX に変換してください。",
+            "CSV や TSV を変換する場合、Pandoc は最初の行をヘッダーとして扱いパイプ表をレンダリングします — GitHub がレンダリングするのとまったく同じです。このため、オプションパネルで GFM を有効のままにしてください。"
+          ]
+        },
+        {
+          "h2": "このページを使う人々",
+          "body": [
+            "Word アーカイブを Obsidian や Logseq のボールトに移すメモユーザー — media/image1.png の規約のおかげで、ファイルがボールトに入っても参照が有効のまま保たれます。",
+            "レガシーな仕様書を MkDocs、Docusaurus、GitHub wiki へ移行するドキュメンテーションチーム、そして Word から下書きをエクスポートして Hugo、Jekyll、Astro などの静的サイトジェネレーターで公開するブロガー。"
+          ]
+        },
+        {
+          "h2": "AI・ドキュメントパイプライン向けの一括変換",
+          "body": [
+            "複数の DOCX を一度にドロップすると、各ファイルが個別にキューに入り変換されます。ZIP ダウンロードでは各文書が media ファイルとともに専用フォルダーにまとまるため、Word レポートの束をそのまま取り込めます。",
+            "検索や LLM のワークフローでは、LLM 最適化オプションを有効にして 1 行 1 段落にし、front matter を有効にして文書プロパティからタイトル・著者・日付を引き継ぎます。GFM を有効のままにすると表がパイプ表として残り、改行を直さずに見出しでチャンク分割できます。"
+          ]
+        },
+        {
+          "h2": "引用・参考文献・CSL スタイル",
+          "body": [
+            "Word 文書に Zotero・EndNote・Mendeley の引用が含まれている場合、Pandoc はそれを引用フィールドとして読み取り、整形された参考文献リストに解決できます。オプションパネルの Pro セクションで文献ファイル（BibTeX（.bib）、CSL-JSON（.json）、RIS（.ris））と、任意で CSL スタイル（.csl）を追加してください。[@smith2020] のような文中のマーカーが文献ファイルと照合され、References セクションが自動生成されます。",
+            "引用処理は同じ WebAssembly エンジン内の citeproc で実行されるため、文献ファイルとスタイルファイルもブラウザの外に出ません。Zotero リポジトリから投稿先ジャーナルの CSL スタイルを読み込めます。空欄の場合はデフォルトの Chicago author-date が使われます。キーが解決できない場合は、これまでのように「smith2020?」を黙って出力せず、エラーを表示します。"
+          ]
+        },
+        {
+          "h2": "一括処理前に小さい DOCX で確認",
+          "body": [
+            "見出し、入れ子のリスト、表の数字が正しいかプレビューを確認します。画像も必要なら ZIP をダウンロードし、変更履歴やテキストボックスは Word で事前に確認しましょう。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Markdown 変換 FAQ",
+        "items": [
+          {
+            "q": "どの形式を Markdown に変換できますか？",
+            "a": "14 形式: docx、odt、epub、html、latex、rst、org、csv、tsv、mediawiki、docbook、opml、ipynb、そして Markdown 自身。すべて Pandoc エンジン — 文書変換の事実上の標準 — が処理します。"
+          },
+          {
+            "q": "Turndown や Mammoth ではなく Pandoc を使う理由は？",
+            "a": "Pandoc は各形式に本物のリーダーを持っています — HTML ベースのヒューリスティックではありません。LaTeX の数式環境、EPUB の章ツリー、Org-mode のプロパティ、DocBook のセマンティクスを直接理解します。結果はよりクリーンな Markdown になり、特に複雑な文書で顕著です。"
+          },
+          {
+            "q": "ファイルはサーバーにアップロードされますか？",
+            "a": "決して。Pandoc はブラウザ内で WebAssembly バイナリとして動作します。変換中はネットワークタブが空のまま — 文書がデバイスの外に出ることはありません。"
+          },
+          {
+            "q": "画像は保持されますか？",
+            "a": "はい。docx、odt、epub、ipynb の場合、画像は media/ フォルダに抽出され、Markdown 内で参照されます。すべて ZIP としてダウンロードするか、base64 埋め込みに切り替えて 1 つの自己完結ファイルにできます。"
+          },
+          {
+            "q": "複数のファイルを一括変換できますか？",
+            "a": "はい。複数のファイルを一度にドロップすると、キューに入り 1 つずつ変換され、それぞれ個別のステータスが表示されます。すべての結果を ZIP としてダウンロードできます。"
+          },
+          {
+            "q": "GFM (GitHub Flavored Markdown) には対応していますか？",
+            "a": "はい、GFM はデフォルトで有効です — パイプ表、取り消し線、タスクリスト、フェンス付きコードブロック。厳密な CommonMark 出力にしたい場合はオフにしてください。"
+          },
+          {
+            "q": "引用付きの Word 文書を変換して参考文献リストを得られますか？",
+            "a": "はい。Pro セクションで引用キーに対応する文献ファイル（BibTeX・CSL-JSON・RIS）を追加し、必要に応じて CSL スタイルを指定してください。Pandoc の citeproc が引用を解決し、References セクションを付加します。すべてブラウザ内で完結し、文献ファイルはアップロードされません。"
+          },
+          {
+            "q": "対応している文献形式と引用スタイルは？",
+            "a": "BibTeX（.bib）、CSL-JSON（.json）、RIS（.ris）の文献ファイルと、任意の CSL 1.0 スタイル（.csl）に対応します。APA・MLA・Chicago のほか、Zotero リポジトリにあるジャーナル固有のスタイルも利用できます。RIS ファイルでは引用キーは ID フィールドから取得されます。"
+          }
+        ]
+      }
+    },
+    "html": {
+      "slug": "to-html",
+      "label": "HTML",
+      "ext": ".html",
+      "meta": {
+        "title": "Word を HTML に変換 — 無料・アップロード不要",
+        "description": "Word .docx をオンラインで HTML に変換。見出し、表、リンク、脚注を保持し、HTML と画像を ZIP で保存できます。ブラウザ内で処理します。生成した HTML はそのまま Web サイトやメール、CMS に貼り付けられ、複数ファイルの一括変換にも対応します。"
+      },
+      "hero": {
+        "title": "Word を HTML に変換",
+        "subtitle": "Word（.docx）の見出し、リンク、表、脚注をHTMLに変換します。プレビューで確認し、HTMLと抽出した画像を保存できます。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "見出し、表、脚注、画像、変更履歴"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落スタイル、マスターページ、埋め込みメディア"
+        },
+        {
+          "ext": ".epub",
+          "label": "電子書籍 (epub)",
+          "note": "章構成、書籍メタデータ、画像"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "見出し、リスト、表、リンク — 本物の HTML リーダー"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数式、環境、引用"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "ディレクティブ、ロール、表"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "見出し、プロパティ、ドロワー"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc が GFM パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "タブ区切り、パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "テンプレート、リンク、表"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "記事、セクション、メディアオブジェクト"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML アウトライン",
+          "note": "ネストしたアウトライン → 見出し階層"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter ノートブック",
+          "note": "コードセル、出力、markdown セル"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "変換の仕組み",
+          "body": [
+            "Pandoc のリーダーが文書をセマンティックツリーに解析し、HTML ライターがそれをクリーンで標準的なマークアップにシリアライズします: 実際の h1〜h6 見出し、table 要素、キャプション付き画像の figure 要素、スタイルの塊ではなく適切な強調。",
+            "文書の内容がHTMLに変換されます。.htmlファイルをブラウザで開くか、コードを既存のWebページに組み込めます。",
+            "当サイトのすべての変換と同様、ブラウザ内の WebAssembly ワーカーで実行されます。ファイルはデバイス上に留まります。"
+          ]
+        },
+        {
+          "h2": "よくある問題と解決方法",
+          "body": [
+            "HTML は意図的にスタイルなしです — CSS のないセマンティックマークアップ。CMS に貼り付けるか、独自のスタイルシートで包み、インラインスタイルが必要なら変換後に自分のクラスを適用してください。",
+            "LaTeX 数式は MathJax、KaTeX、MathML でレンダリングできます — 変換前にオプションパネルで方式を選ぶか、対象システムが自分で数式をレンダリングするならそのままにしておいてください。",
+            "フェンス付きコードブロックは Pandoc が選択したテーマでシンタックスハイライトします。画像は相対パスで参照されるため、docx を変換するときは ZIP ダウンロードを使い、media/ フォルダを HTML ファイルと一緒に持ち運んでください。"
+          ]
+        },
+        {
+          "h2": "このページを使う人々",
+          "body": [
+            "HTML を受け付ける CMS エディタに整形された Word コンテンツを貼り付けるライター、マニュアルをヘルプセンターの記事に変えるサポートチーム、生成されたドキュメントの断片を Web アプリやメールニュースレターに埋め込む開発者。"
+          ]
+        },
+        {
+          "h2": "CMS に貼り付ける前に HTML を確認",
+          "body": [
+            "Word の見出し 1 は HTML の見出し要素になっているか、リンク・リスト・表は正しいか確認してください。画像が出力されたら ZIP を保存します。Word 固有の余白やスタイルはそのまま再現されるわけではありません。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "HTML 変換 FAQ",
+        "items": [
+          {
+            "q": "ダウンロードしたHTMLには何が含まれますか？",
+            "a": "ダウンロードには文書のHTMLコードが含まれます。既存のWebページやCMSに貼り付けて使えます。画像が含まれるWord文書では、ZIPを選ぶとHTMLと画像をまとめて保存できます。"
+          },
+          {
+            "q": "Word 文書を HTML に変換できますか？",
+            "a": "はい。.docx をドロップして HTML 出力を選択してください。見出し、表、脚注、画像が保持されます。結果は Word のエクスポートの乱雑さではなく、クリーンなセマンティック HTML です。"
+          },
+          {
+            "q": "LaTeX 数式はどうなりますか？",
+            "a": "Pandoc は LaTeX 数式を MathJax、KaTeX、MathML、またはプレーンテキストとしてレンダリングできます。オプションパネルでレンダリング方式を選択してください。"
+          },
+          {
+            "q": "シンタックスハイライトに対応していますか？",
+            "a": "はい。Pandoc は選択可能なシンタックステーマ (pygments、kate、monochrome など) を使ってフェンス付きコードブロックをハイライトします。"
+          }
+        ]
+      }
+    },
+    "rst": {
+      "slug": "to-rst",
+      "label": "reStructuredText",
+      "ext": ".rst",
+      "meta": {
+        "title": "Word を reStructuredText に変換 — 無料 Pandoc コンバーター (14 形式)",
+        "description": "docx、odt、epub、html、latex などをブラウザ内でクリーンな reStructuredText に変換します。Pandoc WASM エンジン、100% プライベート、アップロードなし。出力は Sphinx プロジェクトでそのまま使え、ディレクティブや表、コードブロックの構造も保持されます。"
+      },
+      "hero": {
+        "title": "reStructuredText に変換",
+        "subtitle": "14 の文書形式を Sphinx ですぐ使える reStructuredText に変換します。Pandoc の RST ライターはディレクティブ、ロール、表を処理 — Python ドキュメントプロジェクトに最適です。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "見出し、表、脚注、画像、変更履歴"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落スタイル、マスターページ、埋め込みメディア"
+        },
+        {
+          "ext": ".epub",
+          "label": "電子書籍 (epub)",
+          "note": "章構成、書籍メタデータ、画像"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "見出し、リスト、表、リンク — 本物の HTML リーダー"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数式、環境、引用"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "ディレクティブ、ロール、表"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "見出し、プロパティ、ドロワー"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc が GFM パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "タブ区切り、パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "テンプレート、リンク、表"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "記事、セクション、メディアオブジェクト"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML アウトライン",
+          "note": "ネストしたアウトライン → 見出し階層"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter ノートブック",
+          "note": "コードセル、出力、markdown セル"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "変換の仕組み",
+          "body": [
+            "Pandoc の RST ライターは文書ツリーを reStructuredText の規約にマッピングします: 見出しレベルは一貫した下線スタイルに、箇条書きはダッシュに、定義リストは構造を保ったまま、表は複雑さに応じてグリッドまたはシンプル構文で出力されます。",
+            "ライターは標準の RST を対象とするため、出力はそのまま Sphinx プロジェクトに収まります — toctree、code-block ディレクティブ、note も手作業の修正なしで処理されます。Word の仕様書から Read the Docs のページへの最短ルートです。",
+            "変換は WebAssembly により完全にブラウザ内で実行されます。アップロードされるものは何もありません。"
+          ]
+        },
+        {
+          "h2": "よくある問題と解決方法",
+          "body": [
+            "RST は Markdown よりも見出しの下線に厳密ですが、Pandoc は一貫して生成します — 後から手作業で見出しレベルを再構成する場合は、下線の長さをタイトルテキスト以上に保ってください。",
+            "Word のコンテンツには相互参照のセマンティクスがないため、:ref: や :doc: のようなロールは自動的には作られません — 変換後に追加してください。Pygments にハイライトさせるには、code-block ディレクティブの後に明示的な言語指定が必要な場合があります。",
+            "非常に幅の広い Word の表は RST の読みやすいグリッド幅を超えることがあります。分割するか、該当セクションを後から list-table に変換することを検討してください。"
+          ]
+        },
+        {
+          "h2": "このページを使う人々",
+          "body": [
+            "要件文書や設計文書を Sphinx へ移行する Python チーム、wiki のエクスポートを Read the Docs に移すメンテナー、Markdown ではなく docutils で標準化するプロジェクト向けに reStructuredText を用意するテクニカルライター。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "RST 変換 FAQ",
+        "items": [
+          {
+            "q": "出力は Sphinx と互換性がありますか？",
+            "a": "はい。Pandoc の RST ライターは、Sphinx が直接処理できる標準の reStructuredText を生成します — ディレクティブ、ロール、コードブロックすべてが動作します。"
+          },
+          {
+            "q": "Word 文書を RST に変換できますか？",
+            "a": "はい。.docx をドロップして reStructuredText 出力を選択すれば、Sphinx ですぐ使える .rst ファイルが得られます。見出し、表、脚注が保持されます。"
+          },
+          {
+            "q": "Markdown ではなく RST を使う利点は？",
+            "a": "RST はディレクティブ (.. note::、.. code-block::)、ロール (:ref:、:doc:)、拡張表に対応しています — Markdown にない機能です。Python や科学技術ドキュメントの標準です。"
+          }
+        ]
+      }
+    },
+    "latex": {
+      "slug": "to-latex",
+      "label": "LaTeX",
+      "ext": ".tex",
+      "meta": {
+        "title": "WordをLaTeXに変換 | .texファイルを保存",
+        "description": "Word（.docx）やMarkdownをブラウザでLaTeXに変換。編集可能な.texファイルを保存して、OverleafやTeXエディターで開けます。見出し、表、脚注、数式は可能な限り元の構造を保ち、変換後に確認してからコンパイルできます。TeX環境のインストールやアップロードは不要です。"
+      },
+      "hero": {
+        "title": "WordをLaTeXに変換",
+        "subtitle": "Word文書の見出し、表、脚注、数式をPandocでLaTeXに変換します。.texファイルを保存し、コンパイル前に内容を確認してください。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "見出し、表、脚注、画像、変更履歴"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落スタイル、マスターページ、埋め込みメディア"
+        },
+        {
+          "ext": ".epub",
+          "label": "電子書籍 (epub)",
+          "note": "章構成、書籍メタデータ、画像"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "見出し、リスト、表、リンク — 本物の HTML リーダー"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数式、環境、引用"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "ディレクティブ、ロール、表"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "見出し、プロパティ、ドロワー"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc が GFM パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "タブ区切り、パイプ表としてレンダリング"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "テンプレート、リンク、表"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "記事、セクション、メディアオブジェクト"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML アウトライン",
+          "note": "ネストしたアウトライン → 見出し階層"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter ノートブック",
+          "note": "コードセル、出力、markdown セル"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "変換の仕組み",
+          "body": [
+            "Pandoc の LaTeX ライターは文書ツリーをコンパイル可能なソースに変えます: Word の見出しは section と subsection コマンドに、表は tabular 環境に、脚注は footnote コマンドに、強調テキストは emph 呼び出しになります。",
+            "文書のプロパティから読み取ったタイトル、作成者、日付は title、author、date コマンドとして出力されるため、プリアンブルに maketitle の 1 行を足すだけでタイトルページになります。",
+            "変換はブラウザ内で実行されます — LaTeX ソースは WebAssembly エンジンがローカルで生成し、サーバーには一切渡りません。"
+          ]
+        },
+        {
+          "h2": "よくある問題と解決方法",
+          "body": [
+            "文書に非ラテン文字や CJK テキストが含まれる場合は、pdflatex ではなく xelatex か lualatex でコンパイルしてください — pandoc の出力は UTF-8 で、Unicode 対応エンジンを前提とします。",
+            "画像は相対パスと includegraphics で参照されるため、コンパイル時は抽出された media/ フォルダを .tex ファイルの隣に置くか、両方をまとめた ZIP ダウンロードを使ってください。",
+            "非常に長い表はページをまたいで折り返せる longtable として出力されます。表が列幅を溢れる場合は、tabularx ベースの上書きを加えるかテンプレートでフォントサイズを下げてください。",
+            "引用文献については、Pro セクションの引用オプションに同じ references.bib を渡せば、cite コマンドが参考文献に解決されます。"
+          ]
+        },
+        {
+          "h2": "このページを使う人々",
+          "body": [
+            "Word で原稿を書きながら arXiv やジャーナル対応の LaTeX 骨格が必要な研究者、講義ノートを学位論文の章に変換する学生、Word ベースのツールチェーンから LaTeX レポートを生成するエンジニア。"
+          ]
+        },
+        {
+          "h2": "コンパイル前に TEX を確認する",
+          "body": [
+            "特殊文字、引用、数式、画像のパスを確認してください。このツールは LaTeX ソースを生成し、完全な TeX 環境を提供するものではありません。画像を正しい位置に配置してローカルでコンパイルします。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "LaTeX 変換 FAQ",
+        "items": [
+          {
+            "q": "Word 文書を LaTeX に変換できますか？",
+            "a": "はい。.docx をドロップして LaTeX 出力を選択してください。見出しは \\section{} に、表は tabular に、脚注は \\footnote{} になります。結果は pdflatex か xelatex でコンパイルできます。"
+          },
+          {
+            "q": "数式は処理できますか？",
+            "a": "完璧に。ソースに LaTeX 数式がある場合 (MathJax 入りの HTML ファイルなど)、Pandoc は数式環境を保持します。Word の数式エディタは LaTeX 数式モードにマッピングされます。"
+          },
+          {
+            "q": "学術論文に使えますか？",
+            "a": "はい。Pandoc の LaTeX ライターは、適切な文書構造を持つクリーンでコンパイル可能な LaTeX を生成します。自分のプリアンブルと参考文献を加えれば、出版準備完了の出力になります。"
+          }
+        ]
+      }
+    }
+  },
+  "pdfPage": {
+    "slug": "pdf-to-markdown",
+    "label": "PDF から Markdown へ",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDFをMarkdownに変換 | 表・見出しに対応",
+      "description": "テキストを選択できるPDFから、見出しや表、リストをMarkdownに変換します。ブラウザ内で処理し、.mdファイルを保存できます。複数のPDFをまとめて追加して個別に書き出すこともでき、論文や契約書、レポートの整理に向いています。文字が抽出できないページは変換前に警告します。"
+    },
+    "hero": {
+      "title": "PDFをMarkdownに変換",
+      "subtitle": "テキストを選択できるPDFを追加し、Markdownファイルを保存します。表や段組みの読み順はプレビューで確認できます。スキャンPDFにはOCRをお使いください。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "テキストベース PDF",
+        "note": "ネイティブなデジタル PDF — レポート、論文、仕様書、請求書"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混在 PDF",
+        "note": "テキストページは変換され、画像のみのページは OCR 対象として表示されます"
+      },
+      {
+        "ext": ".pdf",
+        "label": "スキャン PDF",
+        "note": "抽出できるテキスト層がない場合は、画像・PDF OCR を使用してください。"
+      },
+      {
+        "ext": ".pdf",
+        "label": "段組み PDF",
+        "note": "新聞風の段組みにまたがる読み順を再構築します"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "PDF から Markdown への変換の仕組み",
+        "body": [
+          "PDF は文書形式ではなく印刷形式です — 見出し、段落、表の概念を持たず、座標に描画されたグリフを保存しています。コンバーターは幾何情報からセマンティクスを再構築する必要があります: フォントサイズが見出しレベルに、整列した長方形が表のセルに、列の位置が読み順になります。",
+          "このページは pdf-inspector エンジン (WebAssembly にコンパイルされた Rust パーサー) を実行します。まず PDF を分類し (テキストベース、スキャン、混在)、ToUnicode CMap で埋め込みフォントをデコードし (CJK 含む)、段組みレイアウトの読み順を再構築し、長方形と罫線のグリッドから表構造を復元 — その後 GitHub Flavored Markdown を出力します。",
+          "すべてはブラウザタブ内でローカルに実行されます。PDF がデバイスの外に出ることはありません — アップロードなし、アカウントなし、サーバー処理なし。"
+        ]
+      },
+      {
+        "h2": "最良の変換結果を得るには",
+        "body": [
+          "PDF ビューアーでまず一文を選択してコピーしてみてください。スキャン画像なら画像・PDF OCR を開き、文書の言語を選びます。テキストとスキャンが混在する PDF では警告されたページ番号を確認してください。一部だけ変換される場合があります。",
+          "「LLM / AI 向けに最適化」オプションを有効にすると、出力がコンパクトプロファイルに切り替わります: フィラートークンの削減、1 行段落、引用に使えるページマーカー。ChatGPT、Claude、RAG パイプラインに文書を渡すときの推奨設定です。",
+          "テスト PDF の Item / Qty という単純な罫線表は、Paper | 3 を含む Markdown 表になりました。一方、1. Review の下で字下げされた a. Check totals は、入れ子の階層が再現されず文字列として出力されました。元の PDF と行の位置、リストの字下げを照合してください。"
+        ]
+      },
+      {
+        "h2": "PDF から Markdown への変換を使う人々",
+        "body": [
+          "RAG パイプライン向けのコンテキストを準備する AI エンジニア — Markdown の構造はチャンカーに自然な境界を与え、コンパクトプロファイルはリクエストごとのトークンコストを削減します。",
+          "論文、財務レポート、請求書を Obsidian、Notion、バージョン管理された docs-as-code リポジトリに移す研究者やアナリスト — Markdown は diff がきれいで、どこでもレンダリングされます。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF から Markdown への変換 FAQ",
+      "items": [
+        {
+          "q": "PDF はサーバーにアップロードされますか？",
+          "a": "初回は変換エンジンや OCR 言語データを取得する場合があります。これらはアプリの読み込みで、文書そのものは端末内で処理され、アップロードされません。"
+        },
+        {
+          "q": "表は保持されますか？",
+          "a": "罫線が明瞭な表は Markdown のパイプ表に変換できる場合があります。結合セル、複数ページにまたがる行、字下げは推定なので、元の表と見比べてください。"
+        },
+        {
+          "q": "スキャン PDF を変換できますか？",
+          "a": "画像だけの PDF は画像・PDF OCR を使用してください。ブラウザでページを画像として読み取ります。テキスト変換機能は自動で OCR を実行せず、必要と考えられるページを通知します。"
+        },
+        {
+          "q": "段組みレイアウトに対応していますか？",
+          "a": "はい。レイアウトアナライザーがテキスト座標から論理的な読み順を再構築するため、2 段組の学術論文やニュースレター形式の PDF も正しい順序で出力されます。"
+        },
+        {
+          "q": "中国語などの CJK PDF はどうなりますか？",
+          "a": "エンジンは CJK 文字マップ (ToUnicode CMap) を内蔵しているため、中国語、日本語、韓国語のテキストをシステムフォントなしで正しくデコードできます。"
+        },
+        {
+          "q": "PDF を HTML、RST、LaTeX に変換できますか？",
+          "a": "はい。コンバーターで出力形式を選択してください — PDF はまず Markdown に変換され、その後 Pandoc エンジンを通して対象形式に渡されます。すべてブラウザ内で行われます。"
+        },
+        {
+          "q": "入れ子のリストは保持できますか？",
+          "a": "文字が抽出できても、PDF の字下げから階層を正確に再現できるとは限りません。公開前に Markdown の字下げとプレビューを確認してください。"
+        }
+      ]
+    }
+  },
+  "xlsxPage": {
+    "slug": "excel-to-markdown",
+    "label": "Excel を Markdown に変換",
+    "ext": ".xlsx .xls",
+    "meta": {
+      "title": "Excel を Markdown に変換 — 無料オンラインコンバーター（全シート対応・ブラウザ内）",
+      "description": "Excel の xlsx / xls スプレッドシートをブラウザ内でクリーンな Markdown 表に変換 — 全ワークシート出力、結合セルは自動展開、日付は Excel の表示どおり。SheetJS エンジン、100% プライベート、アップロードなし。"
+    },
+    "hero": {
+      "title": "Excel → Markdown コンバーター",
+      "subtitle": ".xlsx または .xls ワークブックをドロップすると、GitHub スタイルの Markdown 表が得られます — 各ワークシートはシート名を見出しとして出力、結合セルは展開、日付と数値は Excel の表示どおり。SheetJS エンジンがブラウザ内だけで動作します。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".xlsx",
+        "label": "Excel ワークブック（xlsx）",
+        "note": "Excel 2007 以降の形式 — 全ワークシートを一括変換"
+      },
+      {
+        "ext": ".xls",
+        "label": "旧形式 Excel（xls）",
+        "note": "Excel 97–2003 バイナリ形式、完全対応"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "結合セル",
+        "note": "繰り返し値に展開 — Markdown 表に結合構文はありません"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "数式",
+        "note": "Excel に表示される計算結果の値に変換"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Excel から Markdown への変換の仕組み",
+        "body": [
+          "Excel ワークブックはリッチなバイナリ / XML パッケージです：複数のワークシート、結合セル範囲、数式、日付シリアル値、表示形式。一方 Markdown の表は意図的にシンプル — プレーンテキストの行と列だけです。優れたコンバーターはこのギャップを忠実に橋渡しする必要があります。",
+          "このページは SheetJS Community Edition エンジンでワークブックを読み込みます：各ワークシートは Excel 自体が表示するテキスト（1/15/26 のような日付、通貨、パーセント）で行グリッドに変換され、結合範囲は各セルが結合値を持つように展開され、空のシートはスキップされます。その後 Pandoc エンジンがグリッドを一度のパスで GitHub Flavored Markdown のパイプ表に変換します。",
+          "すべてブラウザのタブ内でローカルに実行されます。ワークブックがデバイスから出ることはありません — アップロードなし、アカウントなし、サーバー処理なし。SheetJS ライブラリ自体も、実際に Excel ファイルをドロップしたときだけダウンロードされます。"
+        ]
+      },
+      {
+        "h2": "複数シート・結合セル・日付の扱い",
+        "body": [
+          "デフォルトでは全ワークシートが出力され、各表の前にシート名が見出しとして付きます。最初のシートだけが必要な場合は、コンバーターパネルの「ワークシート (Excel)」オプションを切り替えてください。",
+          "結合セルは Markdown 表構文で表現できないため、コンバーターは結合値を範囲内のすべてのセルにコピーします — 3 列にまたがる「2026年売上」見出しは 3 列すべてに表示されます。これにより表は矩形を保ち、GitHub・Notion・Obsidian にそのまま貼り付けられます。",
+          "日付・時刻・数値は生のシリアル値ではなく、Excel が表示するそのままの形で出力されます — スプレッドシートに見えているものが、そのまま Markdown セルに入ります。"
+        ]
+      },
+      {
+        "h2": "Excel → Markdown の利用者",
+        "body": [
+          "開発者やテクニカルライター：仕様表、価格マトリクス、機能比較をスプレッドシートから docs-as-code リポジトリへ移行。Markdown は git でクリーンに diff できます。",
+          "AI エンジニア：表形式データを ChatGPT、Claude、RAG パイプラインへ投入。パイプ表は LLM が最も確実に解析できる形式です。「LLM / AI 向けに最適化」オプションを有効にするとコンパクトな出力プロファイルになります。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Excel → Markdown よくある質問",
+      "items": [
+        {
+          "q": "Excel ファイルはサーバーにアップロードされますか？",
+          "a": "いいえ。SheetJS エンジンはブラウザのタブ内で動作し、ワークブックはローカルで解析されます。変換中に Network パネルにアップロードトラフィックは表示されません — ダウンロードされるのはライブラリコードだけです。"
+        },
+        {
+          "q": "結合セルはどうなりますか？",
+          "a": "Markdown 表は結合セルを表現できないため、コンバーターは結合範囲内のすべてのセルに結合値を展開します。生成される表は矩形を保ち、GitHub・Notion・Obsidian で正しくレンダリングされます。"
+        },
+        {
+          "q": "数式は変換されますか？",
+          "a": "数式は最後に計算された値として出力されます — Excel がセルに表示するのと同じテキストです。Markdown に数式構文はないため、数式自体（=SUM(A1:A10)）は保持されません。"
+        },
+        {
+          "q": "複数のワークシートはどうなりますか？",
+          "a": "全ワークシートが一括変換され、各表の前にシート名が見出しとして付きます。空のシートはスキップされます。最初のシートだけが必要な場合は、コンバーターパネルの「ワークシート (Excel)」オプションを使ってください。"
+        },
+        {
+          "q": "日付と数値はどう処理されますか？",
+          "a": "Excel が表示するそのままの形です — 1/15/26 や ¥1,234 と表示されているセルは、生のシリアル値ではなく同じテキストとして Markdown 表に入ります。"
+        },
+        {
+          "q": "Excel を HTML・RST・LaTeX に変換できますか？",
+          "a": "はい。コンバーターで出力形式を選んでください — ワークブックはまず Markdown 表グリッドになり、Pandoc エンジンが目的の形式にレンダリングします。すべてブラウザ内で完結します。"
+        }
+      ]
+    }
+  },
+  "ocrTool": {
+    "languageLabel": "OCR 言語",
+    "dropTitle": "画像またはスキャンした PDF をドロップ",
+    "dropHint": "PNG、JPG、WebP、BMP、GIF、TIFF または PDF — 複数ページの PDF にも対応",
+    "queued": "待機中…",
+    "loadingOcrEngine": "OCR エンジンを読み込み中",
+    "renderingPage": "{total} ページ中 {n} ページ目をレンダリング中…",
+    "recognizingPage": "{total} ページ中 {n} ページ目を認識中…",
+    "converting": "出力を変換中…",
+    "downloadButton": "↓ ダウンロード",
+    "preview": "認識したテキストをプレビュー",
+    "structureLabel": "出力レイアウト",
+    "structureOn": "構造化（表を再構築）",
+    "structureOff": "プレーンテキストのみ",
+    "structureHint": "構造化モードでは、列の隙間がはっきりした行を Markdown 表として再構築します。判別が曖昧な場合は通常のテキスト行のまま出力します。誤検出があればプレーンテキストに戻せます。",
+    "preprocessLabel": "画像前処理",
+    "preprocessHint": "グレースケール + コントラスト強調により、シンタックスハイライトなどの色の干渉を取り除きつつアンチエイリアスを保持し、コードやカラースキャンの文字認識精度を向上させます。",
+    "note": "初回実行時は OCR 言語データ (約 2〜15 MB) を CDN からダウンロードします。以降はブラウザがキャッシュします。画像や PDF 自体はアップロードされません。"
+  },
+  "ocrPage": {
+    "slug": "image-to-markdown",
+    "label": "画像・PDF を OCR で Markdown に",
+    "ext": ".png .jpg .pdf",
+    "meta": {
+      "title": "画像・スキャンPDFをMarkdownに変換 | 無料OCR",
+      "description": "画像やスキャンPDFの文字をブラウザで読み取り、編集できるMarkdownに変換します。文書の言語を選んで、.mdファイルを保存できます。認識は端末内で完結し、画像はアップロードされません。領収書、スクリーンショット、スキャンした契約書などの文字起こしに便利です。"
+    },
+    "hero": {
+      "title": "画像・スキャンPDFをMarkdownに変換",
+      "subtitle": "画像またはスキャンPDFを追加し、文書の言語を選んで文字認識（OCR）を実行します。結果を確認してからMarkdownで保存できます。ファイルは端末内で処理されます。",
+      "badge": "OCR · tesseract.js · ブラウザ内で実行 · アップロードなし"
+    },
+    "guide": [
+      {
+        "h2": "ブラウザ内 OCR の仕組み",
+        "body": [
+          "OCR (光学文字認識) はピクセルをテキストに変換します。結果の品質は元データの状態に左右されます。スキャンしたページ、スマートフォンで撮影した書類の写真、スクリーンショットは、それぞれノイズ、傾き、ぼけの度合いが異なります。",
+          "このページはローカルで 2 つのエンジンを動かします。スキャンした PDF は pdf.js で 1 ページずつ canvas にレンダリングされ、各ページ (またはドロップした各画像) が WebAssembly にコンパイルされた Tesseract で認識されます。どちらもブラウザのタブ内で動作するため、選択したファイルがアップロードされることはありません。",
+          "認識されたページは 1 つの Markdown 文書にまとめられます。出力先に HTML、RST、LaTeX を選んだ場合は、その Markdown が Pandoc エンジンを通して目的の形式に変換されます — これもすべて端末上で完結します。"
+        ]
+      },
+      {
+        "h2": "正確な OCR 結果を得るには",
+        "body": [
+          "300 DPI 以上でスキャンし、ページの傾きを抑えてください。低解像度と大きな傾きは、文字の誤認識を引き起こす最大の原因です。エンジンは認識精度を確保するため、各ページの長辺を最大 2200 px でレンダリングします。",
+          "文書に一致する言語を選択してください。認識器は一度に 1 つの言語モデルしか読み込まないため、誤った言語を指定すると (たとえばドイツ語のスキャンに英語を使うと)、エラー率と処理時間の両方が増加します。",
+          "構造化モードは単語の位置から簡単な表、見出し、箇条書きを復元しようとします。複雑な帳票や不明瞭な段組みではプレーンテキストに切り替え、数字や固有名詞を確認して整えてください。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "画像・PDF OCR のよくある質問",
+      "items": [
+        {
+          "q": "画像はサーバーにアップロードされますか？",
+          "a": "初回は変換エンジンや OCR 言語データを取得する場合があります。これらはアプリの読み込みで、文書そのものは端末内で処理され、アップロードされません。"
+        },
+        {
+          "q": "どの言語を認識できますか？",
+          "a": "英語、ドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、簡体字中国語、日本語です。OCR 言語のドロップダウンで文書に合った言語を選ぶと、最も高い精度が得られます。"
+        },
+        {
+          "q": "スキャンした PDF も読めますか？",
+          "a": "はい。複数ページの PDF は 1 ページずつレンダリングされ、順番に認識されます — PDF から Markdown へのページが OCR を要すると示すまさにそのケースに対応します。"
+        },
+        {
+          "q": "元のレイアウトは保持されますか？",
+          "a": "元のレイアウトをそのまま保つものではありません。構造化モードでは簡単な表やリストを復元する場合があり、プレーンテキストでは配置を推定しません。結合セルや段組みは確認が必要です。"
+        },
+        {
+          "q": "精度はどのくらいですか？",
+          "a": "元データ次第です。クリーンな 300 DPI のスキャンなら通常は非常に良好ですが、ぼやけたスマートフォン写真や傾いたページは修正が必要になります。解像度を高め、正しい言語を使うことが最も効果的です。"
+        }
+      ]
+    }
+  },
+  "pdfOutPage": {
+    "slug": "markdown-to-pdf",
+    "label": "Markdown から PDF へ",
+    "ext": ".pdf",
+    "meta": {
+      "title": "MarkdownをPDFに変換 | テキスト貼り付け・.md対応",
+      "description": "Markdownを貼り付けるか、.mdファイルを追加してPDFに変換。見出しや表、コードを確認してから検索できるPDFを保存できます。文字は選択・コピーでき、余白や改ページも調整可能。履歴書、レポート、文書のアーカイブに適しており、アップロードもLaTeXのインストールも不要です。"
+    },
+    "hero": {
+      "title": "MarkdownをPDFに変換",
+      "subtitle": "Markdownを貼り付けるか、.mdファイルを追加します。変換結果を確認し、ブラウザの印刷画面から文字検索できるPDFを保存できます。",
+      "badge": "PDF として印刷 · テキスト選択可能 · ブラウザ内で実行 · アップロードなし"
+    },
+    "guide": [
+      {
+        "h2": "PDFを保存する手順",
+        "body": [
+          "下の欄にMarkdownを貼り付けるか、.md、.markdown、.txtファイルを追加します。",
+          "貼り付けたら「変換」を選びます。結果の下にある「出力をプレビュー」を開き、見出し、表、コードブロックを確認します。",
+          "結果の「PDF として保存」を押します。印刷画面でPDF出力を選び、改ページを確認して保存します。"
+        ]
+      },
+      {
+        "h2": "保存前にレイアウトを確認する",
+        "body": [
+          "見出し、表、コードブロックの前後に空行を入れると、Markdownとして解釈されやすくなります。",
+          "幅の広い表や長いコード行は印刷プレビューで確認します。横向きにすると幅に余裕ができます。",
+          "貼り付けた文書に外部画像のURLがある場合、ブラウザが画像を読み込むことがあります。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Markdown から PDF へのよくある質問",
+      "items": [
+        {
+          "q": "PDF のテキストは本当に選択できますか？",
+          "a": "はい。PDF はスタイル付き HTML からブラウザの印刷エンジンによって生成されるため、テキストは選択・検索・コピーが可能なままです — スクリーンショットではありません。"
+        },
+        {
+          "q": "PDF ファイルはどこに保存されますか？",
+          "a": "ブラウザが印刷ダイアログを開きます。保存先に「PDF に保存」を選び、フォルダを指定すると、ファイルはそこに直接書き出されます。サーバーには何も保存されません。"
+        },
+        {
+          "q": "用紙サイズと余白を調整できますか？",
+          "a": "はい、印刷ダイアログで調整できます — そこで用紙サイズ (A4、Letter など) と余白を設定してください。コンバーターはすでに A4 を既定とし、見出し、表、コードブロックの改ページ規則を適用しています。"
+        },
+        {
+          "q": "Markdown はアップロードされますか？",
+          "a": "変換はブラウザ内で行われ、Markdownファイルは端末に残ります。文書内の外部画像はブラウザが読み込む場合があります。"
+        },
+        {
+          "q": "Markdown 内の画像は PDF に表示されますか？",
+          "a": "リモート画像 (https の URL) はブラウザが取得するため通常は表示されます。相対的なローカルパスはサーバーがないため欠落することがあります。絶対画像 URL を使うと最も確実です。"
+        }
+      ]
+    }
+  },
+  "pdfDocxPage": {
+    "slug": "pdf-to-docx",
+    "label": "PDF から Word (docx) へ",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDFを編集できるWord（DOCX）に変換",
+      "description": "テキストを選択できるPDFをブラウザで編集可能なWordファイルに変換します。.docxを保存してWordやLibreOfficeで確認できます。見出し、リスト、表の構造を再構築し、スキャンPDFは事前にOCRが必要です。ファイルは端末内で処理され、契約書やレポートの再編集に適しています。"
+    },
+    "hero": {
+      "title": "PDFをWord（DOCX）に変換",
+      "subtitle": "テキストを含むPDFから、見出し、リスト、表を編集できるWord文書を作成します。変換後はWordで書式を確認してください。ファイルはブラウザ内で処理されます。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "テキストベースの PDF",
+        "note": "本物のテキストレイヤーを持つネイティブのデジタル PDF — レポート、契約書、論文"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混在 PDF",
+        "note": "テキストページは変換、画像のみのページは OCR として検出"
+      },
+      {
+        "ext": ".pdf",
+        "label": "スキャン PDF",
+        "note": "テキストレイヤーなし — 検出され警告が出ます。代わりに OCR ページを使用してください"
+      },
+      {
+        "ext": ".pdf",
+        "label": "段組み PDF",
+        "note": "エクスポート前に座標から読み順を再構築"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "PDFをWordに変換する手順",
+        "body": [
+          "上のボタンから変換ツールを開き、PDFを追加します。PDFビューアーで文字を選択できれば、テキスト層があります。",
+          "出力形式にWord（.docx）を選び、変換したファイルを保存します。",
+          "Word、LibreOffice、Google ドキュメントなどで.docxを開き、改ページや複雑な表を元のPDFと見比べます。"
+        ]
+      },
+      {
+        "h2": "PDF から Word への変換の仕組み",
+        "body": [
+          "PDF は固定座標に描画されたグリフを保存するだけで — 段落、見出し、表が何であるかを知りません。したがって Word への変換とは、ジオメトリから構造を復元することです：フォントサイズは見出しレベルに、整列したボックスは表のセルに、列の位置は読み順を決定します。",
+          "2 つのエンジンが順に動作します。pdf-inspector パーサー（WebAssembly にコンパイルされた Rust）がテキストレイヤーを抽出して構造化 Markdown を出力し、その後 Pandoc の docx ライターがその Markdown を、見出しスタイル、番号付き・箇条書きリスト、表オブジェクトを備えた本物の Word ファイルに変換します。",
+          "すべてはブラウザタブ内で行われます。PDF と生成された .docx がサーバーに触れることはありません — アップロードもアカウントもなく、待ち行列もありません。"
+        ]
+      },
+      {
+        "h2": "最高の Word 出力を得るには",
+        "body": [
+          "見出し、段落、リスト、リンク、太字・斜体の文字列、シンプルなパイプ表はすべて本物の Word スタイルとして引き継がれるため、文書はすぐに編集でき、Word 自身のテーマと一貫します。",
+          "ピクセル完全なページレイアウトは保持されず、そもそも保持できません：Word は独自のフォント、用紙サイズ、余白でテキストを流し込みます。内容は正しく、ページ分割は元の PDF と異なることを想定してください。",
+          "セルの結合した複雑な表はヒューリスティックで復元されるため、変換後に表の行に目を通してください。スキャンした PDF にはテキストレイヤーがまったくないため、エンジンがそれらを検出し、空の文書を生成する代わりに OCR ページへ案内します。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF から Word へのよくある質問",
+      "items": [
+        {
+          "q": "PDF はサーバーにアップロードされますか？",
+          "a": "初回は変換エンジンや OCR 言語データを取得する場合があります。これらはアプリの読み込みで、文書そのものは端末内で処理され、アップロードされません。"
+        },
+        {
+          "q": ".docx ファイルは本当に編集できますか？",
+          "a": "はい。Pandoc は本物の見出しスタイルとリストスタイルを備えた標準の Office Open XML 文書を書き出すため、Word、Google Docs、LibreOffice ですぐに編集できます — Word ファイルに包まれた画像ではありません。"
+        },
+        {
+          "q": "レイアウトは PDF と見た目が完全に同じになりますか？",
+          "a": "いいえ。テキストと構造は保持されますが、Word は独自のフォントと余白で内容を流し込むため、ページ分割と正確な位置が異なります。編集可能なファイルを得るためのトレードオフです。"
+        },
+        {
+          "q": "スキャンした PDF でも動作しますか？",
+          "a": "直接はできません — テキストレイヤーがありません。エンジンがそれらを検出して OCR ページを提案します。OCR ページは黙って失敗する代わりにページ画像を認識します。"
+        },
+        {
+          "q": "代わりに HTML や Markdown を取得できますか？",
+          "a": "はい。同じパイプラインが「PDF から Markdown へ」と「PDF から HTML へ」のページを支えています — PDF は常にまず Markdown に解析され、その後選択した形式で書き出されます。"
+        }
+      ]
+    }
+  },
+  "pdfHtmlPage": {
+    "slug": "pdf-to-html",
+    "label": "PDF から HTML へ",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDF を HTML に変換 — 無料オンライン・アップロード不要",
+      "description": "テキスト PDF を無料で HTML5 に変換。見出し、リスト、表をブラウザ内で再構築します。アップロード不要。スキャン PDF は OCR が必要です。出力した HTML は Web サイトやメールにそのまま埋め込め、変換後にプレビューして読み順を確認できます。"
+    },
+    "hero": {
+      "title": "PDF を HTML に変換",
+      "subtitle": "テキストを選択できるPDFから、見出し、リスト、表を含むHTMLを作成します。HTMLを保存し、ブラウザで読み順を確認できます。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "テキストベースの PDF",
+        "note": "デジタル PDF — Web 記事、レポート、ドキュメント、仕様書"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混在 PDF",
+        "note": "テキストページは変換、画像のみのページは OCR として検出"
+      },
+      {
+        "ext": ".pdf",
+        "label": "スキャン PDF",
+        "note": "テキストレイヤーなし — 検出され警告が出ます。代わりに OCR ページを使用してください"
+      },
+      {
+        "ext": ".pdf",
+        "label": "段組み PDF",
+        "note": "HTML が単一の線形な列で流れるよう読み順を再構築"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "PDF をオンラインで HTML に変換する手順",
+        "body": [
+          "1. 上のコンバーターを開き、テキストを含む .pdf ファイルを追加して HTML 出力を選択します。PDF リーダーで文字を選択できるか確認してください。画像だけのスキャンには OCR が必要です。",
+          "2. ブラウザ内でファイルを変換します。プレビューで見出しの順序、表のセル、段組みの読み順を元の PDF と照合してください。",
+          "3. HTML ファイルを保存してブラウザで開くか、内容を CMS で利用します。出力はリフロー可能なセマンティック HTML5 です。元のページ内の配置や埋め込み画像は保持されません。"
+        ]
+      },
+      {
+        "h2": "PDF から HTML への変換の仕組み",
+        "body": [
+          "コンバーターは PDF の内部描画コマンドをそのままコピーすることはありません。代わりに意味を再構築します：pdf-inspector パーサーがテキストレイヤーを読み取り、フォントサイズから見出しを推測し、罫線から表のグリッドを再構築して、構造化 Markdown を出力します。",
+          "その後 Pandoc の HTML ライターがその Markdown を意味付けされた HTML5 に変換します — h1〜h6 見出し、段落、番号付き・箇条書きリスト、引用、コードブロック、表 — 結果は位置指定されたボックスの壁ではなく、本物の Web ページになります。",
+          "出力はスタンドアロンの HTML で、保存、ホスト、CMS への貼り付けが可能です。解析はタブ内の WebAssembly で行われるため、PDF がアップロードされることはありません。"
+        ]
+      },
+      {
+        "h2": "PDF から HTML をいつ使うか",
+        "body": [
+          "まず構造です：見出しの階層、リスト、リンク、引用、表はすべて正しくタグ付けされ、まさに検索エンジンとスクリーンリーダーが必要とするものです。",
+          "PDF のみの記事を Web へ移行する発行者や、仕様書からコンテンツを抽出してドキュメントサイトの素材にするドキュメントチームは、静的なファイルではなく、インデックス可能でリンク可能、レスポンシブなページを得られます。",
+          "テキスト内容は完全で選択可能ですが、PDF に埋め込まれた画像は抽出されません — このページはテキスト優先なので、画像が多い文書やスキャンした文書には OCR ページと組み合わせてください。"
+        ]
+      },
+      {
+        "h2": "段落と表を元の PDF と照合",
+        "body": [
+          "文字を選択できる PDF で HTML の見出し順序、セルを確認します。テストの Item/Qty 罫線表は最初に Markdown 表として抽出されました。元ページの座標や埋め込み画像は保持しません。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF から HTML へのよくある質問",
+      "items": [
+        {
+          "q": "HTML は意味付けされていますか、それとも単なるテキストの表ですか？",
+          "a": "意味付けされています。Pandoc は本物の HTML5 要素 — 見出し、段落、リスト、表、コードブロック — を書き出すので、絶対配置の div ではありません。そのためマークアップはブラウザ、クローラー、支援技術にとって意味を持ちます。"
+        },
+        {
+          "q": "PDF の画像は含まれますか？",
+          "a": "OCR は画像内の文字を読み取る機能で、PDF に埋め込まれた元画像の抽出は行いません。スキャンページは別の OCR ツールで認識し、確認してください。"
+        },
+        {
+          "q": "ファイルはどこかにアップロードされますか？",
+          "a": "初回は変換エンジンや OCR 言語データを取得する場合があります。これらはアプリの読み込みで、文書そのものは端末内で処理され、アップロードされません。"
+        },
+        {
+          "q": "代わりに Word や Markdown を取得できますか？",
+          "a": "はい。「PDF から Word へ」と「PDF から Markdown へ」のページはまったく同じパイプラインで動作します — まず Markdown に解析し、その後選択した形式で書き出します。"
+        },
+        {
+          "q": "スキャンした PDF でも動作しますか？",
+          "a": "いいえ — テキストレイヤーがないため、タグ付けする対象がありません。エンジンがそれらを検出して OCR の経路へ案内します。"
+        }
+      ]
+    }
+  },
+  "scenarioPages": {
+    "chatgpt-to-pdf": {
+      "slug": "chatgpt-to-pdf",
+      "label": "ChatGPT → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "ChatGPTの回答・会話をPDFに保存",
+        "description": "ChatGPTの回答や選んだメッセージを検索できるPDFに保存。テキストを貼り付け、印刷プレビューで確認できます。複数のやり取りを会話順にまとめ、発言者名を補うことも可能。研究メモ、会議準備、学習ノートのアーカイブに適しており、処理はすべて端末内で完結します。"
+      },
+      "hero": {
+        "title": "ChatGPTの回答や会話をPDFに保存",
+        "subtitle": "回答を1件だけ保存したり、複数のメッセージを1つのPDFにまとめたりできます。会話順に貼り付け、必要に応じて発言者名を追加してください。"
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "貼り付けたMarkdown",
+          "note": "テキストを変換ツールに直接貼り付けます。"
+        },
+        {
+          "ext": ".md",
+          "label": "Markdownファイル",
+          "note": "既存の.mdまたは.markdownファイルを追加します。"
+        },
+        {
+          "ext": ".txt",
+          "label": "テキストファイル",
+          "note": "残したいメッセージやメモを含む.txtファイルを追加します。"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "PDFを保存する手順",
+          "body": [
+            "残したい回答やメッセージをコピーし、会話順に貼り付けます。メッセージの間には空行を入れてください。",
+            "貼り付けたら「変換」を選びます。結果の下にある「出力をプレビュー」を開き、見出し、表、コードブロックを確認します。",
+            "結果の「PDF として保存」を押します。印刷画面でPDF出力を選び、改ページを確認して保存します。"
+          ]
+        },
+        {
+          "h2": "保存前にレイアウトを確認する",
+          "body": [
+            "見出し、表、コードブロックの前後に空行を入れると、Markdownとして解釈されやすくなります。",
+            "幅の広い表や長いコード行は印刷プレビューで確認します。横向きにすると幅に余裕ができます。",
+            "貼り付けた文書に外部画像のURLがある場合、ブラウザが画像を読み込むことがあります。"
+          ]
+        },
+        {
+          "h2": "保存したい内容だけを出力",
+          "body": [
+            "必要な回答や artifact をコピーして Markdown 変換欄に貼り付け、プレビューを確認してください。幅の広い表やコードが切れる場合は修正するか、印刷ダイアログで紙サイズを選びます。アカウントにログインして非公開の履歴を取得する機能ではありません。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "ChatGPT から PDF へのよくある質問",
+        "items": [
+          {
+            "q": "ChatGPTの履歴全体を保存できますか？",
+            "a": "PDFに入るのは貼り付けたメッセージです。残したい範囲をコピーし、変換前に順序を確認してください。"
+          },
+          {
+            "q": "見出し、表、コードの書式は引き継がれますか？",
+            "a": "貼り付けたテキストに対応するMarkdown記法があれば、見出し、表、コードブロックの書式が反映されます。"
+          },
+          {
+            "q": "入力した内容はサーバーに送信されますか？",
+            "a": "変換はブラウザ内で行われ、Markdownファイルは端末に残ります。文書内の外部画像はブラウザが読み込む場合があります。"
+          },
+          {
+            "q": "PDF のテキストは本当に選択できますか？",
+            "a": "はい。PDF はスタイル付き HTML からブラウザの印刷エンジンによって生成されるため、テキストは選択・検索・コピーが可能なままです — スクリーンショットではありません。"
+          }
+        ]
+      }
+    },
+    "claude-to-pdf": {
+      "slug": "claude-to-pdf",
+      "label": "Claude → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Claudeの回答・テキストアーティファクトをPDFに保存",
+        "description": "Claudeの回答やMarkdownアーティファクトをPDFに保存。テキストを貼り付けるか.mdを追加し、変換結果を確認できます。見出し、リスト、表、コードブロックを保持し、文字は選択・コピー可能。長い回答や設計メモ、技術ノートの整理に適し、変換はブラウザ内で完結します。"
+      },
+      "hero": {
+        "title": "Claudeの回答やアーティファクトをPDFに保存",
+        "subtitle": "Claudeの回答やアーティファクトのテキストをコピーして、検索や文字のコピーができるPDFに変換します。"
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "貼り付けたMarkdown",
+          "note": "テキストを変換ツールに直接貼り付けます。"
+        },
+        {
+          "ext": ".md",
+          "label": "Markdownファイル",
+          "note": "既存の.mdまたは.markdownファイルを追加します。"
+        },
+        {
+          "ext": ".txt",
+          "label": "テキストファイル",
+          "note": "残したいメッセージやメモを含む.txtファイルを追加します。"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "PDFを保存する手順",
+          "body": [
+            "回答またはアーティファクトのテキストをコピーします。手元にMarkdownファイルがあれば、そのまま変換ツールに追加できます。",
+            "貼り付けたら「変換」を選びます。結果の下にある「出力をプレビュー」を開き、見出し、表、コードブロックを確認します。",
+            "結果の「PDF として保存」を押します。印刷画面でPDF出力を選び、改ページを確認して保存します。"
+          ]
+        },
+        {
+          "h2": "保存前にレイアウトを確認する",
+          "body": [
+            "見出し、表、コードブロックの前後に空行を入れると、Markdownとして解釈されやすくなります。",
+            "幅の広い表や長いコード行は印刷プレビューで確認します。横向きにすると幅に余裕ができます。",
+            "貼り付けた文書に外部画像のURLがある場合、ブラウザが画像を読み込むことがあります。"
+          ]
+        },
+        {
+          "h2": "保存したい内容だけを出力",
+          "body": [
+            "必要な回答や artifact をコピーして Markdown 変換欄に貼り付け、プレビューを確認してください。幅の広い表やコードが切れる場合は修正するか、印刷ダイアログで紙サイズを選びます。アカウントにログインして非公開の履歴を取得する機能ではありません。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Claude から PDF へのよくある質問",
+        "items": [
+          {
+            "q": "どのようなClaudeアーティファクトを保存できますか？",
+            "a": "テキストやMarkdownのアーティファクトが対象です。操作できるアーティファクトは、テキストやソースコードをPDFの入力として使えます。"
+          },
+          {
+            "q": "見出し、表、コードの書式は引き継がれますか？",
+            "a": "貼り付けたテキストに対応するMarkdown記法があれば、見出し、表、コードブロックの書式が反映されます。"
+          },
+          {
+            "q": "入力した内容はサーバーに送信されますか？",
+            "a": "変換はブラウザ内で行われ、Markdownファイルは端末に残ります。文書内の外部画像はブラウザが読み込む場合があります。"
+          },
+          {
+            "q": "用紙サイズと余白を調整できますか？",
+            "a": "はい、印刷ダイアログで調整できます — そこで用紙サイズ (A4、Letter など) と余白を設定してください。コンバーターはすでに A4 を既定とし、見出し、表、コードブロックの改ページ規則を適用しています。"
+          }
+        ]
+      }
+    },
+    "resume-to-pdf": {
+      "slug": "resume-to-pdf",
+      "label": "履歴書 → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "履歴書を PDF に — Markdown の CV をクリーンな PDF に変換",
+        "description": "Markdown またはプレーンテキストの履歴書を、ブラウザ内でプロフェッショナルな A4 PDF に変換します。明確な見出し、一貫した余白、テキスト選択可能な出力 — アップロードも登録も不要。職種ごとに複数バージョンを作る場合も、Markdownファイルから簡単に生成できます。"
+      },
+      "hero": {
+        "title": "履歴書から PDF へ",
+        "subtitle": "Markdown の履歴書を、クリーンで ATS に優しい PDF に変換します。見出しはセクションに対応し、リストは整ったまま、印刷レイアウトはすでに A4 に設定されています — すべてローカルで完結します。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Markdown 履歴書",
+          "note": "セクションには見出し、実績には箇条書き、強調には太字"
+        },
+        {
+          "ext": ".txt",
+          "label": "プレーンテキストの CV",
+          "note": "既存のテキストを貼り付け、セクション見出しとなる見出し行を追加"
+        },
+        {
+          "ext": ".md",
+          "label": "複数ページの CV",
+          "note": "長い経歴は自動でページ分割され、見出しは内容と一緒に保たれます"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "クリーンな履歴書 PDF を作る",
+          "body": [
+            "履歴書は Markdown で書いてください：職歴、学歴、スキルには見出しを、実績には箇条書きリストを、役職や指標には太字を使います。Markdown ならワープロのレイアウトと格闘する代わりに、文言に集中できます。",
+            "コンバーターに貼り付けてプレビューを確認してください。見出し、余白、箇条書きの整列は一貫したまま保たれ、ページ数が適切に感じられるまで文言を詰められます。",
+            "A4 縦向きで PDF として印刷してください — 求人応募の標準です。出力は本物のテキストなので、応募者追跡システムが氏名、役職、日付を解析できます。"
+          ]
+        },
+        {
+          "h2": "ここでプレーンテキストがデザインツールに勝る理由",
+          "body": [
+            "多くの履歴書ビルダーは、応募者追跡システムが読み取りに苦労する画像や段組みレイアウトをエクスポートします。テキストベースの 1 段組み PDF は確実に解析され、それが候補者リストに載る鍵になります。",
+            "ソースを Markdown で保てば、次の応募は全面的なレイアウトやり直しではなく 5 分の編集で済みます — 要約を差し替え、箇条書きを調整し、もう一度印刷するだけです。",
+            "アカウントもアップロードも透かしもありません。履歴書は終始端末上にとどまります。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "履歴書から PDF へのよくある質問",
+        "items": [
+          {
+            "q": "PDF は応募者追跡システムで読み取れますか？",
+            "a": "はい。PDF は 1 段組みの本物のテキストから生成され、ATS ソフトウェアが最も確実に解析できるレイアウトです — スクリーンショット形式のエクスポートとは違います。"
+          },
+          {
+            "q": "履歴書はアップロードされますか？",
+            "a": "いいえ。変換と印刷はすべてブラウザ内で行われ、ファイルが端末から出ることはありません。"
+          },
+          {
+            "q": "余白とページ数を調整するには？",
+            "a": "コンパクトな Markdown を書き、プレビューを確認してください。用紙サイズと余白は印刷ダイアログで調整できるため、余白と 1 ページに収めることのバランスを取れます。"
+          },
+          {
+            "q": "写真やアイコンを含められますか？",
+            "a": "Markdown で参照されたリモート画像はブラウザが取得し、通常は表示されます。相対的なローカルパスはサーバーがないため欠落することがあります。なお、ATS に優しい履歴書の多くは写真を省いています。"
+          }
+        ]
+      }
+    },
+    "report-to-pdf": {
+      "slug": "report-to-pdf",
+      "label": "レポート → PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "レポートを PDF に — Markdown レポートを印刷可能な PDF に変換",
+        "description": "Markdown レポートを、ブラウザ内で印刷可能なテキスト選択可能 PDF に変換します。表、見出し、コードはそのまま — ローカルでエクスポート、アップロードも登録も不要。印刷前に改ページや余白を確認でき、週報、分析レポート、プロジェクト総括の提出に適しています。"
+      },
+      "hero": {
+        "title": "レポートから PDF へ",
+        "subtitle": "Markdown のレポート、分析、ドキュメントを、本物の表、ナビゲート可能な見出し、選択可能なテキストを備えた印刷可能な PDF に変換します — ブラウザ内でローカルに生成されます。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Markdown レポート",
+          "note": "見出しは PDF のアウトライン項目になり、パイプ表は罫線付きの表になります"
+        },
+        {
+          "ext": ".md",
+          "label": "AI が生成した分析",
+          "note": "ChatGPT や Claude が生成したレポートを貼り付け — すでに Markdown です"
+        },
+        {
+          "ext": ".txt",
+          "label": "下書きメモ",
+          "note": "ざっとしたテキストを貼り付け、セクション見出しを加えてレポートの構造を与える"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Markdown レポートから PDF へ",
+          "body": [
+            "最終的な PDF の読みやすさは構造で決まります：セクションとサブセクションには入れ子の見出しを使い、読み手が適切なアウトラインを得られるようにし、数値や比較にはパイプ表を使います。",
+            "Markdown をコンバーターに貼り付けてプレビューを確認してください — 表の罫線、コードブロック、見出しの間隔は、印刷される通りに描画されます。",
+            "印刷ダイアログから PDF として保存します。見出しは直後の段落と一緒に保たれ、表やコードブロックは分割ページをまたがないようにされるため、文書はきれいに読めます。"
+          ]
+        },
+        {
+          "h2": "出版ツールチェーンなしで印刷可能に",
+          "body": [
+            "プロフェッショナルな PDF を得るのに LaTeX、ヘッドレスブラウザ、ビルドパイプラインは不要です：このページが A4 の印刷スタイルシートを適用し、ブラウザ自身のエンジンが描画します。",
+            "出力はテキストなので、レポートは検索可能なまま保たれ、レビュアーは引用や注釈を付けられます — そうでなければスクリーンショットに閉じ込められてしまう内容です。",
+            "幅の広い表は横向きか、より小さな余白で見ると最も見栄えがします。どちらも印刷ダイアログの 1 設定で済みます。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "レポートから PDF へのよくある質問",
+        "items": [
+          {
+            "q": "表や図は保持されますか？",
+            "a": "Markdown のパイプ表は罫線付きの表になり 1 ページ内に保たれ、コードブロックは等幅のままです。絶対 URL で参照されたグラフ画像は通常表示されますが、相対的なローカルパスは欠落することがあります。"
+          },
+          {
+            "q": "アウトラインやブックマークは得られますか？",
+            "a": "ほとんどの PDF リーダーで、見出しはジャンプできるアウトライン項目になります — 構造化された Markdown が長いレポートで効果を発揮するまさにその理由です。"
+          },
+          {
+            "q": "レポートはサーバーにアップロードされますか？",
+            "a": "いいえ。Pandoc はブラウザ内で WebAssembly として動作し、印刷のステップはローカルです。データが端末から出ることはありません。"
+          },
+          {
+            "q": "代わりにレポートを Web ページとして公開できますか？",
+            "a": "はい — クリーンで意味付けされた HTML には Markdown から HTML へのコンバーターを使ってください。または同じソースファイルから両方の出力を保つこともできます。"
+          }
+        ]
+      }
+    },
+    "word-to-obsidian": {
+      "slug": "word-to-obsidian",
+      "label": "Word → Obsidian",
+      "ext": ".md",
+      "meta": {
+        "title": "Word を Obsidian 用 Markdown に変換 — 無料・ローカル・アップロードなし",
+        "description": "Word の .docx を Obsidian でそのまま使える Markdown に変換します。相対画像パス、ATX 見出し、任意の YAML front matter に対応。ブラウザ内で完結し、ファイルはアップロードされません。"
+      },
+      "hero": {
+        "title": "Word を Obsidian 用 Markdown に変換",
+        "subtitle": "Word の .docx を保管庫で使える整ったノートに変換します。相対画像パス、アウトラインペイン用の ATX 見出し、文書プロパティから作る YAML front matter（任意）に対応。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word 文書",
+          "note": "見出し・リスト・表・リンク・インライン書式を標準 Markdown に変換"
+        },
+        {
+          "ext": ".docx",
+          "label": "ノート全体",
+          "note": "複数ファイルを一度にドロップすると、それぞれ .md と media/ フォルダを ZIP にまとめます"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice / Google ドキュメントのエクスポート",
+          "note": ".docx でも .odt でも同じ Pandoc エンジンで変換"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Obsidian で使える Markdown にするために",
+          "body": [
+            "Obsidian は標準 Markdown をそのまま読み込むため、違いは実務的な部分です。画像はノートと同じ場所に置いて相対パスで参照し、アウトラインペインが動くよう ATX 見出しを使い、ノート冒頭にタグや別名、日付を置きたい場合は YAML front matter を有効にします。",
+            "オプションパネルで 画像 → 個別ファイル、見出しスタイルは ATX を選び、YAML front matter を有効にすると .docx のプロパティからタイトル・作成者・作成日を引き継げます。表・タスクリスト・コードブロックは GitHub Flavored Markdown のままなので、リーディングビューでそのまま描画されます。",
+            "Word 固有の要素（テキストボックス、SmartArt、変更履歴、数式）には Markdown の対応表現がないため、簡略化されるか削除されます。必要な箇所は手作業で移してください。"
+          ]
+        },
+        {
+          "h2": "既存の Word 文書群を保管庫へ移す",
+          "body": [
+            "まず 1 つ変換し、Obsidian で画像が表示されるか、見出しがアウトラインに出るかを確認します。その後まとめて変換してください。ダウンロードは文書ごとにフォルダと media/ を分けるため、ファイル名が衝突しません。",
+            "変換前に保管庫のフォルダを決めても、変換後にノートを移動しても構いません。画像参照は絶対パスではなくノートからの相対パスだからです。",
+            "標準 Markdown リンクは標準のまま残ります。[[ウィキリンク]] への変換は Obsidian のコマンドか置換で行ってください。どの語句にリンクを張るべきかは変換ツールには判断できません。"
+          ]
+        },
+        {
+          "h2": "機密ノートは端末の外に出ない",
+          "body": [
+            "Pandoc はブラウザのタブ内で WebAssembly として動作します。アップロード先もアカウントも保存ポリシーも存在しません。ファイルが端末から出ないからです。",
+            "自分で確認できます。ネットワークパネルを開いて文書を変換し、リクエスト一覧を見てください。エンジンの読み込みは 1 回だけで、変換自体は文書内容を含むリクエストを発生させません。",
+            "アップロードがないため、制限の厳しい端末でも、エンジン読み込み後はオフラインでも同じページが使えます。"
+          ]
+        },
+        {
+          "h2": "Obsidian に入れる前に画像を確認",
+          "body": [
+            "テスト用の保管庫フォルダーに .md と media を一緒に展開します。media/photo.png という参照を保持するか変更し、閲覧ビューとノート移動後の画像リンクを確認してください。テキストボックスなどのために DOCX 原本も保管します。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word から Obsidian への変換 FAQ",
+        "items": [
+          {
+            "q": "Obsidian で画像は表示されますか？",
+            "a": "ノートが media フォルダを保っていれば表示されます。オプションで個別ファイルを選び、ZIP を展開して .md と media/ を同じ保管庫フォルダに置くと相対パスが解決されます。"
+          },
+          {
+            "q": "[[ウィキリンク]] は自動で作られますか？",
+            "a": "いいえ。既存リンクは標準 Markdown リンクになります。Obsidian のリンク変換コマンドか置換でウィキリンクに変えてください。"
+          },
+          {
+            "q": "タグや日付用の YAML front matter は作れますか？",
+            "a": "文書プロパティからタイトル・作成者・作成日を持つ YAML ブロックを書き出せます。タグや別名は保管庫ごとに異なるため、変換後に Obsidian で追加してください。"
+          },
+          {
+            "q": "保管庫のサイズ制限はありますか？",
+            "a": "容量制限もファイル数制限もありません。変換はブラウザ内で行われるため、制約は端末のメモリだけです。非常に大きな文書は小分けにすると速くなります。"
+          },
+          {
+            "q": "オフラインでも使えますか？",
+            "a": "はい。ページと WebAssembly エンジンの読み込みが終わっていれば、ネットワークを切っても変換できます。"
+          }
+        ]
+      }
+    },
+    "word-to-notion": {
+      "slug": "word-to-notion",
+      "label": "Word → Notion",
+      "ext": ".md",
+      "meta": {
+        "title": "Word を Notion 用 Markdown に変換 — 無料・ローカル・登録不要",
+        "description": "Word の .docx を Notion にそのまま貼り付けられる Markdown に変換します。見出し・表・コードブロックが保たれ、変換はブラウザ内で完結します。"
+      },
+      "hero": {
+        "title": "Word を Notion 用 Markdown に変換",
+        "subtitle": "Word ファイルを Notion に直接貼ると体裁が崩れがちです。先に .docx を Markdown に変換してから貼り付ければ、見出し・表・リスト・コードが Notion のネイティブブロックになります。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word 文書",
+          "note": "見出しは Notion の見出しブロックに、パイプ表は Notion の表になります"
+        },
+        {
+          "ext": ".docx",
+          "label": "複数文書",
+          "note": "一括変換すると、ファイルごとの .md と画像を ZIP で出力します"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice / Google ドキュメントのエクスポート",
+          "note": ".docx も .odt も同じ Pandoc エンジンで処理"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "Notion に貼る前に変換する理由",
+          "body": [
+            "Word からリッチテキストを貼り付けると、フォント指定やインライン色、崩れた表が持ち込まれます。Markdown はより小さく予測しやすい形式で、Notion が構文を解析してネイティブブロックに変換するため、見出しは装飾テキストではなく見出しブロックとして入ります。",
+            "GitHub Flavored Markdown を有効にすると、表・打ち消し線・タスクリストが Notion の対応要素にマッピングされます。見出しは ATX 形式にすると階層が正しく認識されます。",
+            "長い文書はセクションごとに貼り付けてください。Notion のエディタは数百ブロック程度のほうが、本一冊を一度に入れるより安定します。"
+          ]
+        },
+        {
+          "h2": "画像・入れ子・コードブロック",
+          "body": [
+            "Notion は貼り付けたテキスト内のローカルパスを読めないため、画像は貼り付け後に再添付が必要です。ZIP の media/ フォルダに元の画像が順番どおり残るので、この作業は短時間で済みます。",
+            "フェンス付きコードは Notion のコードブロックになり、言語指定も残るためハイライトが効きます。入れ子リストは入れ子ブロックとして取り込まれますが、深い Word のアウトラインは 1 階層浅くなる場合があるので、最初の数セクションを確認してください。",
+            "表が Notion の表になるにはヘッダー行が必要です。変換後の Word 表はヘッダー行を保つため、Markdown 経由のほうが .docx 直接インポートより確実です。"
+          ]
+        },
+        {
+          "h2": "既定でプライベート",
+          "body": [
+            "すべてブラウザ内で、WebAssembly にコンパイルされた Pandoc が動作します。アップロードはないため、下書きや顧客メモ、社内文書は端末内に留まります。",
+            "エンジン読み込み後はオフラインでも変換できます。制限のあるネットワーク環境で便利です。"
+          ]
+        },
+        {
+          "h2": "Notion に取り込む前の確認",
+          "body": [
+            "見出し、チェックリスト、二列の表を含む Word を Markdown に変換し、Notion に取り込んでブロックとセルを確認してください。画像が相対パスで移行できないなら別途コピーしましょう。Word のコメントや余白はデータベース属性にはなりません。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word から Notion への変換 FAQ",
+        "items": [
+          {
+            "q": ".docx を Notion に直接インポートできますか？",
+            "a": "Notion には .docx インポーターがありますが、複雑な書式は装飾テキストとして取り込まれがちです。Markdown は小さく予測しやすい形式で、ワークスペースに入れる前に確認できます。"
+          },
+          {
+            "q": "表は保持されますか？",
+            "a": "ヘッダー行のある正しい Markdown パイプ表であれば Notion の表になります。Markdown に結合セルはないため、結合は解除されます。"
+          },
+          {
+            "q": "画像はどうなりますか？",
+            "a": "個別ファイルを選ぶと、ZIP に文書ごとの media/ フォルダが入ります。Notion はローカルパスを読めないため、貼り付け後に画像を再添付してください。"
+          },
+          {
+            "q": "文書はどこかにアップロードされますか？",
+            "a": "いいえ。ブラウザ内で WebAssembly 版 Pandoc が変換します。サーバーもアカウントもありません。"
+          },
+          {
+            "q": "Notion の無料プランでも使えますか？",
+            "a": "はい。出力は純粋な Markdown なので、どの Notion プランでも、他の Markdown エディタでも使えます。"
+          }
+        ]
+      }
+    },
+    "word-to-github-readme": {
+      "slug": "word-to-github-readme",
+      "label": "Word → README",
+      "ext": ".md",
+      "meta": {
+        "title": "Word を GitHub README 用 Markdown に変換 — 無料 .docx コンバーター",
+        "description": "Word 文書を README 向けの GitHub Flavored Markdown に変換します。パイプ表、タスクリスト、コードブロック、見出しアンカーに対応。アップロードなし、ブラウザ内で動作。"
+      },
+      "hero": {
+        "title": "Word を GitHub README 用 Markdown に変換",
+        "subtitle": "仕様書や手順書、リリースノートの .docx を、表・タスクリスト・コードブロックが機能する README 用 Markdown に変換します。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "仕様書・手順書",
+          "note": "見出し・リスト・表・コードを GitHub Flavored Markdown に変換"
+        },
+        {
+          "ext": ".docx",
+          "label": "複数ファイル",
+          "note": "一括変換で、文書ごとの .md と画像を ZIP にまとめます"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice / Google ドキュメントのエクスポート",
+          "note": ".docx も .odt も同じ Pandoc エンジンで変換"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "README の Markdown は GitHub Flavored Markdown",
+          "body": [
+            "GitHub が描画するのは GFM です。パイプ表、タスクリスト、打ち消し線、言語ハイライト付きコード、自動生成される見出しアンカーが使えます。オプションパネルで GFM を有効にしてください。無効だと GitHub が生テキストとして表示する表の書き方に退避することがあります。",
+            "見出しは ATX 形式にすると、目次用のアンカーが予測可能になります。H1 は先頭に 1 つだけ置きます。リポジトリの README ではリポジトリ名がタイトル役になることが多いため、短い説明と最初の H2 から始めると収まります。",
+            "画像は相対パスが重要です。展開した media/ フォルダを README.md と同じ場所にコミットしないと、GitHub では画像が壊れて表示されます。"
+          ]
+        },
+        {
+          "h2": "Word の手順書から保守できる README へ",
+          "body": [
+            "長い Word 文書には表紙、改訂表、手動の目次があり、README には向きません。まず変換し、リポジトリに不要な部分を削除してください。Markdown を編集するほうが、Word で二度組版するより速いです。",
+            "Word のコード例は多くの場合、等幅スタイルのテキストでありコードブロックではありません。変換後は段落になるので、3 つのバッククォートで囲み言語指定を加えると GitHub でハイライトされます。",
+            "内部リンクには GitHub のアンカー形式（小文字とハイフン）が必要です。見出し文字はそのまま残りますが、アンカーは GitHub が生成するため、残したリンクは確認してください。"
+          ]
+        },
+        {
+          "h2": "未公開ドキュメントでも安全",
+          "body": [
+            "変換は完全にブラウザ内で行われ、ファイルはアップロードされません。未公開機能や社内 API、セキュリティ関連の文書を扱うときに重要な点です。",
+            "エンジンはコマンドライン版と同じ Pandoc なので、得られる Markdown はローカルの pandoc -f docx -t gfm と同じ結果になります。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word から README への変換 FAQ",
+        "items": [
+          {
+            "q": "出力は GFM ですか、通常の Markdown ですか？",
+            "a": "どちらも選べます。README では GFM を有効にしてください。GitHub が描画するのはパイプ表、タスクリスト、コードブロックです。"
+          },
+          {
+            "q": "表は GitHub で表示されますか？",
+            "a": "GFM が有効でヘッダー行があれば表示されます。変換後の Word 表はヘッダー行を保つため、GitHub の表として描画されます。"
+          },
+          {
+            "q": "複数文書を一度に変換できますか？",
+            "a": "はい。複数の .docx をドロップし、文書ごとの .md と画像を含む ZIP をダウンロードできます。"
+          },
+          {
+            "q": "画像も含まれますか？",
+            "a": "個別ファイルを選ぶと、ZIP に文書ごとの media/ フォルダが入ります。README.md と同じ場所にコミットすると相対パスが通ります。"
+          },
+          {
+            "q": "文書はサーバーにアップロードされますか？",
+            "a": "いいえ。すべてブラウザ内で、WebAssembly 版 Pandoc により処理されます。"
+          }
+        ]
+      }
+    },
+    "word-to-hugo": {
+      "slug": "word-to-hugo",
+      "label": "Word → Hugo",
+      "ext": ".md",
+      "meta": {
+        "title": "Word を Hugo 用 Markdown に変換 — 静的サイト向け front matter",
+        "description": "Word の .docx を Hugo・Jekyll・Docusaurus 向けの YAML front matter 付き Markdown に変換します。見出し・表・画像をそのままコミット可能。アップロードなし。"
+      },
+      "hero": {
+        "title": "Word を Hugo・Jekyll・Docusaurus 用 Markdown に",
+        "subtitle": "Word の下書きを静的サイトへ。整った Markdown に加え、Hugo・Jekyll・Docusaurus が読める YAML front matter（タイトル・作成者・日付）を任意で付けられます。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word の下書き",
+          "note": "文書プロパティから作った YAML front matter 付き Markdown になります"
+        },
+        {
+          "ext": ".docx",
+          "label": "コンテンツの一括変換",
+          "note": "1 ファイル 1 .md、画像は media/ フォルダに抽出"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice / Google ドキュメントのエクスポート",
+          "note": "同じ Pandoc エンジンで変換"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "front matter を二度書かない",
+          "body": [
+            "静的サイトジェネレーターは各ファイル冒頭のメタデータを前提にします。YAML front matter を有効にすると、.docx のプロパティからタイトル・作成者・作成日をコピーするため、ファイルごとに打ち直す必要がありません。",
+            "テーマが必要とする項目（draft、タグ、説明、slug）は変換後に追加します。どのエディタでも 2 行の編集、あるいはフォルダ全体へのスクリプト実行で済みます。",
+            "Hugo は TOML・YAML・JSON の front matter を読み、Jekyll と Docusaurus は YAML を読みます。この変換ツールが書く YAML ブロックは 3 つすべてで使えます。"
+          ]
+        },
+        {
+          "h2": "パス・画像・ショートコード",
+          "body": [
+            "Hugo のコンテンツは content/、Jekyll は posts/ やコレクションフォルダに置きます。抽出した media/ フォルダは .md の隣に置くか、static/ に移してパスを一度調整してください。",
+            "ショートコードやパーシャル、JSX コンポーネントを変換ツールが生成することはできません。まず変換し、Hugo のショートコードや Docusaurus のコンポーネントが必要な数ブロックだけ置き換えます。実際は想定より少ないことがほとんどです。",
+            "コードブロックは言語指定を保つため、テーマのシンタックスハイライトが追加のマークアップなしで効きます。"
+          ]
+        },
+        {
+          "h2": "下書きは非公開のまま",
+          "body": [
+            "未公開の記事や社内ドキュメントを第三者の変換サービスにアップロードすべきではありません。ここでは Pandoc エンジンがブラウザ内で動き、ファイルは端末から出ません。",
+            "出力は通常の Markdown と YAML ブロックなので、コミット前に diff を確認できます。"
+          ]
+        },
+        {
+          "h2": "Hugo で公開前にローカルプレビュー",
+          "body": [
+            "テスト記事の先頭に正しい YAML front matter を置き、ページバンドルのパスに画像を保存します。ローカルで見出し、コード、画像、表を確認してから公開してください。生 HTML の設定変更は信頼できるコンテンツに限り、必要に応じ Markdown を使います。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word から Hugo への変換 FAQ",
+        "items": [
+          {
+            "q": "出力に front matter は含まれますか？",
+            "a": "オプションパネルで YAML front matter を有効にしてください。タイトル・作成者・日付は文書プロパティから取得し、draft やタグなどはご自身で追加します。"
+          },
+          {
+            "q": "Hugo は既定で TOML ですが YAML でも大丈夫ですか？",
+            "a": "はい。Hugo は YAML front matter も読みます。TOML が必要なのはテーマやツールが要求する場合だけです。"
+          },
+          {
+            "q": "ファイルを移動すると画像は壊れますか？",
+            "a": "media/ フォルダを .md の隣に置くか、static/ に移してパスを調整してください。相対パスはコンテンツファイルから解決されます。"
+          },
+          {
+            "q": "コンテンツフォルダ全体を変換できますか？",
+            "a": "サーバーも容量制限もないため一括変換できます。多数の .docx をドロップすると、.md と画像を含む ZIP が得られます。"
+          },
+          {
+            "q": "未公開の下書きでも安全ですか？",
+            "a": "はい。変換は完全にブラウザ内で行われ、ファイルは端末から出ません。"
+          }
+        ]
+      }
+    }
+  },
+  "reversePage": {
+    "slug": "from-markdown",
+    "label": "Markdown から Word、HTML、ODT、LaTeX、RST へ",
+    "ext": ".md",
+    "relatedTitle": "代わりに、各種形式をこれらへ変換できます",
+    "meta": {
+      "title": "Markdown を Word・HTML・LaTeX に — 無料変換",
+      "description": "Pandoc で Markdown をブラウザ内で .docx、.html、.rst、.latex に変換。インストールもアップロードもアカウントも不要。複数の .md ファイルをまとめて処理でき、見出し、リスト、表、コードブロック、画像リンクを保持します。同僚への共有、Web 公開、論文投稿に便利です。"
+    },
+    "hero": {
+      "title": "Markdown からあらゆる形式へ",
+      "subtitle": ".md ファイルを Word 文書、HTML ページ、LaTeX 論文、RST 文書、ODT ファイルに変換 — すべてブラウザ内で、Pandoc WebAssembly により動作します。"
+    },
+    "guide": [
+      {
+        "h2": "Markdown から Word への変換の仕組み",
+        "body": [
+          "Pandoc の docx ライターは Markdown から本物の Word 文書を構築します: 見出しは Word の標準の見出し 1〜6 スタイルに、GFM パイプ表はネイティブな Word 表に、脚注は本物の脚注に、フェンス付きコードは等幅の段落にマッピングされます。",
+          "デフォルトの出力は Pandoc のリファレンステンプレートに基づくクリーンな文書です。テンプレートオプションで独自の reference.docx を指定すれば、フォント、余白、見出しの色、会社のブランディングなど、すべてのスタイルがあなたのファイルから適用されます。",
+          "当サイトのすべてと同様、変換は WebAssembly 経由でブラウザ内で実行されます。Markdown がアップロードされることはありません。"
+        ]
+      },
+      {
+        "h2": "よくある問題と解決方法",
+        "body": [
+          "見出しやキャプションの見た目が違う場合は、手作業でスタイルを直さないでください — reference.docx のスタイルを一度修正すれば、今後のすべての変換がそれを引き継ぎます。",
+          "ファイル先頭の YAML フロントマター (タイトル、作成者、日付) はテキストとして印字されるのではなく文書プロパティに書き込まれます — Word では「ファイル」→「情報」で表示されます。",
+          "ドル記号表記の数式は Word の数式に変換され、相対パスで参照された画像は .docx に埋め込まれます — 変換時に画像ファイルが存在することを確認してください。"
+        ]
+      },
+      {
+        "h2": "このページを使う人々",
+        "body": [
+          "Word を要求する編集者や出版社へ原稿を納品する著者、企業テンプレートでレポートをクライアントに渡すコンサルタント、Markdown ベースのドキュメンテーションパイプラインから .docx エクスポートを生成する開発者。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Markdown 変換 FAQ",
+      "items": [
+        {
+          "q": "どの出力形式に対応していますか？",
+          "a": "5 つ: .docx (Microsoft Word)、.odt (LibreOffice)、.html (スタンドアロンの Web ページ)、.rst (Sphinx 向け reStructuredText)、.tex (LaTeX)。すべて Pandoc のライターが生成 — 出版品質です。"
+        },
+        {
+          "q": "本物の Pandoc を使っていますか？",
+          "a": "はい。Pandoc は WebAssembly 経由で完全にブラウザ内で動作します — Pandoc CLI と同じエンジンです。出力品質は同一です。"
+        },
+        {
+          "q": "ファイルはサーバーにアップロードされますか？",
+          "a": "決して。すべてブラウザ内でローカルに実行されます。変換中はネットワークタブが空のままです。"
+        },
+        {
+          "q": "表、コードブロック、脚注は処理できますか？",
+          "a": "はい — Pandoc は GFM 表、フェンス付きコードブロック、脚注、引用、LaTeX 数式をすべての出力形式で保持します。"
+        }
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "linkTitle": "プライバシーポリシー",
+      "metaTitle": "プライバシーポリシー — 文書はブラウザから出ません | Word→MD",
+      "metaDescription": "Word→MD のプライバシーポリシー: すべての文書変換は WebAssembly によりブラウザ内でローカルに実行されます。アップロードなし、アカウントなし、ファイルの追跡なし。収集する最小限のアクセス情報、広告やサードパーティスクリプトの扱い、オフラインでも変換を確認できる方法について説明します。",
+      "h1": "プライバシーポリシー",
+      "intro": [
+        "Word→MD はプライバシーを最優先に作られています。当サイトでのすべての文書変換は WebAssembly を使って完全にブラウザ内で実行され — ファイルがサーバーにアップロードされることは決してありません。",
+        "本ポリシーでは、当社が扱うデータ、決して収集しないデータ、および第三者サービス (広告など) が当サイトとどのように関わり得るかを説明します。"
+      ],
+      "sections": [
+        {
+          "h2": "1. 文書はデバイスから出ません",
+          "body": [
+            "変換エンジンは WebAssembly にコンパイルされた本物の Pandoc コンパイラで、一度だけブラウザにダウンロードされます。ファイルをドロップすると、自分のコンピュータ上のバックグラウンドスレッドでローカルに読み取り・変換されます。",
+            "自分で確認できます: ブラウザの開発者ツールを開き、変換中にネットワークタブを見てください — ファイル転送は一切表示されません。"
+          ]
+        },
+        {
+          "h2": "2. 収集しないデータ",
+          "body": [
+            "アカウントは要求せず、次のものは収集しません: 文書やその内容、変換結果、氏名、メールアドレス (自発的にメールをいただいた場合を除く)、支払い情報、その他の属性データ。",
+            "文書関連のデータを販売、貸与、共有することはありません — ファイルが当社に届く仕組みそのものが存在しません。"
+          ]
+        },
+        {
+          "h2": "3. Cookie と第三者広告",
+          "body": [
+            "当サイトでは、Google AdSense を含む第三者の広告パートナーが配信する広告が表示される場合があります。広告が有効な場合、Google の広告 Cookie (__gads、__gpi、test_cookie など) が、広告の配信、表示頻度の制限、不正検出の支援を目的として、本サイトや他のサイトへの過去の訪問に基づく形でお使いのブラウザに設定されることがあります。",
+            "Google による広告 Cookie の利用により、Google およびそのパートナーは、本サイトへの訪問やインターネット上の他のサイトに基づいて広告を表示できます。パーソナライズ広告は Google Ads 設定 (adssettings.google.com) でオプトアウトできるほか、第三者ベンダーの Cookie は aboutads.info でオプトアウトできます。",
+            "法律で求められる場合 (EU/EEA など) は、同意バナーにより、広告スクリプトが読み込まれる前に必須以外の Cookie を承諾または拒否できます。"
+          ]
+        },
+        {
+          "h2": "4. ローカルストレージとキャッシュ",
+          "body": [
+            "再訪問を速くするため、変換エンジンのバイナリ (約 58 MB) はブラウザの Cache API に保存されます。これはアプリケーションデータのみで — 個人情報は含まれず、ブラウザ設定からいつでも消去できます。",
+            "テーマの設定 (ライト/ダーク) はデバイスの localStorage に保存されます。"
+          ]
+        },
+        {
+          "h2": "5. 児童のプライバシー",
+          "body": [
+            "当サイトは 13 歳未満の児童を対象としておらず、児童から個人情報を意図的に収集することはありません。"
+          ]
+        },
+        {
+          "h2": "6. ポリシーの変更",
+          "body": [
+            "本ポリシーを変更する場合 — たとえばアナリティクスや新しい広告パートナーを導入する場合 — は、改訂された発効日とともに更新版をこのページに掲載します。",
+            "ご質問はありますか？ お問い合わせページからご連絡ください。"
+          ]
+        }
+      ],
+      "cta": "コンバーターに戻る"
+    },
+    "terms": {
+      "linkTitle": "利用規約",
+      "metaTitle": "利用規約 — 無料ブラウザ変換の許容利用・知的財産・免責事項 | Word→MD",
+      "metaDescription": "Word→MD の利用規約: 無料のブラウザベース文書変換、許容される利用、知的財産、保証および責任の制限について定めます。本サイトを利用することで、これらの条件に同意したものとみなされます。内容は機能の追加に伴い更新される場合があり、重要な変更はページ上に日付を明記します。",
+      "h1": "利用規約",
+      "intro": [
+        "Word→MD をご利用いただくことで、本規約に同意したものとみなされます。本規約は意図的に短く、平易な言葉で書かれています。",
+        "本規約の一部でも同意できない場合は、当サイトをご利用にならないでください。"
+      ],
+      "sections": [
+        {
+          "h2": "1. サービス",
+          "body": [
+            "Word→MD は無料のブラウザベース文書変換ツールです。WebAssembly にコンパイルされた Pandoc エンジンを使い、Word (.docx)、OpenDocument (.odt)、EPUB、Markdown、HTML、reStructuredText、LaTeX などの形式間で変換を行います。",
+            "サービスは無料で提供され、登録は不要です。"
+          ]
+        },
+        {
+          "h2": "2. 許容される利用",
+          "body": [
+            "当サイトを違法な目的に使用しないこと、サイトの運営を妨害、過負荷にかけ、干渉しようとしないこと、自動化された手段でサイトのページをスクレイピングやミラーリングしないことに同意するものとします。",
+            "ツールで処理する文書を変換する権利を有していることの確認は、ご自身の責任で行っていただきます。"
+          ]
+        },
+        {
+          "h2": "3. コンテンツと権利",
+          "body": [
+            "文書はブラウザ内でローカルに処理され、当社に送信されることはありません。当社はコンテンツに対する所有権やライセンスを主張しません。",
+            "変換した文書および作成した出力ファイルに対するすべての権利は利用者に帰属します。"
+          ]
+        },
+        {
+          "h2": "4. 無保証",
+          "body": [
+            "本サービスは「現状有姿」かつ「利用可能な状態で」提供され、商品性、特定目的への適合性、非侵害を含む、明示または黙示を問わず、いかなる種類の保証も伴いません。",
+            "文書変換は本質的にフォーマット間で損失が発生します。変換結果に依存する前に必ず確認してください。複雑なレイアウト、変更履歴、特殊な書式は変換で完全に保たれない場合があります。"
+          ]
+        },
+        {
+          "h2": "5. 責任の制限",
+          "body": [
+            "法律で許容される最大限の範囲で、Word→MD およびその運営者は、本サービスの利用または利用不能から生じる、データまたは利益の損失を含む、間接的、付随的、特別、結果的ないかなる損害についても責任を負いません。",
+            "ご自身でバックアップを取ってください。当サイトはファイルを受け取らないため、失うこともできません — しかし復元することもできません。"
+          ]
+        },
+        {
+          "h2": "6. 規約の変更",
+          "body": [
+            "本規約は随時更新されることがあります。変更の掲載後もサイトを継続利用した場合、改訂された規約に同意したものとみなされます。"
+          ]
+        },
+        {
+          "h2": "7. オープンソースライセンス",
+          "body": [
+            "変換エンジンは Pandoc であり、フリーソフトウェアとして © John MacFarlane およびコントリビューターが著作権を保有し、GNU General Public License バージョン 2 以降でリリースされています。ライセンス文: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html — 対応するソースコード: https://github.com/jgm/pandoc",
+            "Pandoc 3.10 WebAssembly は GPL-2.0-or-later、pandoc-wasm 1.1.0 の JavaScript ラッパーは MIT ライセンスです。配布する結合アプリケーションは GPL-3.0-only です。フッターのソースコード・ライセンスのリンクから対応するソースコード、ライセンス全文、ビルド資料を取得できます。",
+            "PDF 入力は pdf-inspector-wasm により実現されています。著作権 © Firecrawl Team、MIT License でリリース。ライセンス文: https://opensource.org/license/mit — 対応するソースコード: https://github.com/firecrawl/pdf-inspector",
+            "Excel スプレッドシート入力（xlsx、xls）は SheetJS Community Edition により提供されます。著作権 © SheetJS LLC、Apache License 2.0 の下で公開。ライセンス全文：https://www.apache.org/licenses/LICENSE-2.0 — 対応するソースコード：https://git.sheetjs.com/sheetjs/sheetjs",
+            "当サイトは独立したプロジェクトであり、Pandoc プロジェクトとは提携しておらず、承認も受けていません。",
+            "本規約は、適用されるオープンソースライセンスによって認められる受領者の権利を制限しません。"
+          ]
+        }
+      ],
+      "cta": "コンバーターに戻る"
+    },
+    "about": {
+      "linkTitle": "概要",
+      "metaTitle": "Word→MD について — ブラウザで動く本物の Pandoc、アップロードゼロ",
+      "metaDescription": "Word→MD が WebAssembly にコンパイルされた本物の Pandoc エンジンで文書を変換する仕組み、すべてがローカルで動く理由、プロジェクトの理念をご紹介します。なぜ無料・オープンソース・アップロードなしにこだわるのか、今後対応する形式も紹介します。",
+      "h1": "Word→MD について",
+      "intro": [
+        "Word→MD はプライバシー第一の文書コンバーターです。研究者、ライター、開発者が使うオープンソースの万能文書コンバーター Pandoc の全機能を、アップロードゼロ、アカウントゼロでブラウザに届けます。",
+        "文書変換のために、見知らぬ誰かのサーバーにファイルを預ける必要があるべきではない — その思いから生まれました。"
+      ],
+      "sections": [
+        {
+          "h2": "なぜ作ったのか",
+          "body": [
+            "ほとんどのオンラインコンバーターは同じ仕組みです: 文書をサーバーにアップロードし、スクリプトが変換し、結果をダウンロードします。未公開の研究、事業計画、個人的なメモを含み得るファイルが、他人のマシン上に置かれたままになります。",
+            "私たちが求めたのは代替案です: ファイルを手放さずに、まったく同じ変換品質を得ること。"
+          ]
+        },
+        {
+          "h2": "仕組み",
+          "body": [
+            "内部では、WebAssembly にコンパイルされた Pandoc (業界標準のコンバーター) が動いています。初回アクセス時にエンジン (約 58 MB) が一度だけダウンロードされキャッシュされます。以降の変換はすべて Web Worker スレッドでローカルに実行されます。",
+            "本物の Pandoc — 部分的な再実装ではない — であるため、引用、脚注、表、数式、メタデータはすべてコマンドラインとまったく同じように動作します。当サイトは 14 の入力形式に対応し、CSL 引用の解決、Lua フィルタの実行、カスタムテンプレートの適用も完全にブラウザ内で行えます。"
+          ]
+        },
+        {
+          "h2": "理念",
+          "body": [
+            "プライバシー第一: 文書がデバイスの外に出ることはありません — アップロードとしても、テレメトリーとしても、ログとしても。",
+            "無料で高速: コアのコンバーターは無料で、アカウント不要で、完全にブラウザ内で動作します。サイト自体も意図的に軽量です — ほぼ静的ページで、クライアント側に重いフレームワークを使いません。"
+          ]
+        },
+        {
+          "h2": "Word→MD を作っている人々",
+          "body": [
+            "Word→MD は独立したプロジェクトで、コンテンツワークフローに 10 年以上携わってきた文書ツール開発者により構築・保守されています。当サイトは Pandoc プロジェクトと提携しておらず、投資家もチーム内の広告主もおらず、ホスティング費用の補填を超える収益目標もありません。",
+            "意思決定は、支払いを生むものやステークホルダーを満足させるものではなく、文書の著者、研究者、テクニカルライターが実際に必要としていることに基づいて行われます。バグを見つけた場合や機能を希望する場合は、お問い合わせページからご連絡ください。フィードバックが直接ロードマップを形作ります。"
+          ]
+        }
+      ],
+      "cta": "コンバーターを試す"
+    },
+    "contact": {
+      "linkTitle": "お問い合わせ",
+      "metaTitle": "Word→MD へのお問い合わせ — サポート、バグ報告、フィードバック",
+      "metaDescription": "Word→MD チームへの連絡: サポート、バグ報告、機能リクエスト、パートナーシップのお問い合わせはメールでどうぞ。お問い合わせの際は、ブラウザのバージョン、OS、ファイル形式を添えていただけると、より早く原因を特定できます。通常は数営業日以内に返信します。",
+      "h1": "お問い合わせ",
+      "intro": [
+        "ご質問、バグ報告、機能のアイデア、パートナーシップのお問い合わせ — すべて目を通しており、フィードバックが直接ロードマップを形作ります。",
+        "最も迅速な連絡手段はメールです。"
+      ],
+      "sections": [
+        {
+          "h2": "メール",
+          "body": [
+            "support@wordtomarkdown.com までご連絡ください。通常は数営業日以内に返信いたします。",
+            "問題を報告する際は、変換していた内容 (入力と出力の形式)、お使いのブラウザとそのバージョン、期待した結果と実際の結果を添えてください。"
+          ]
+        },
+        {
+          "h2": "添付ファイルについて",
+          "body": [
+            "コンバーターは完全にクライアントサイドのため、文書だけではほとんどの問題を再現できませんが — 機密性の高い文書や未公開の文書はメールで送らないでください。代わりに構造を説明してください (例: 「3 レベルの見出し、表、脚注を含む .docx」)。",
+            "バグについては、ブラウザのコンソールエラー (F12 → コンソール) があると非常に助かります。"
+          ]
+        },
+        {
+          "h2": "機能リクエスト",
+          "body": [
+            "別の出力形式、より多くの引用スタイル、一括処理ツールが欲しいですか？ ぜひお知らせください — 変換エンジンは UI が公開している以上に多くに対応しており、ロードマップはユーザーが実際に必要としているものによって推進されています。"
+          ]
+        }
+      ],
+      "cta": "メールで連絡する"
+    }
+  },
+  "verify": {
+    "linkTitle": "ローカル動作を検証",
+    "metaTitle": "本当にローカルですか？すべての通信を自分で検証する | Word→MD",
+    "metaDescription": "オフラインで変換を実行し、DevTools の Network タブを確認し、このサイトが行う通信の全リスト（例外も含む）を読んでください。API キーなし、アカウントなし、アップロード先なし。同じ手順をご自身のファイルで試し、文書が端末から出ていないことを確認できます。",
+    "h1": "自分で検証してください：ここにドロップしたファイルは送信されません",
+    "intro": [
+      "私たちの言葉を信じる必要はありません。このサイトのローカル処理に関する主張は、ブラウザにすでに備わっているツールで1分以内に確認できます。",
+      "以下では、エンジンを自分で検証する方法、このサイトが行う通信の完全なリスト（このドメインを離れるものも含む）、各機能を支えるオープンソースエンジン、そして私たちが認める制限をまとめています。"
+    ],
+    "meter": {
+      "title": "リアルタイム検証：このページのリソースの取得元",
+      "sameOrigin": "同一オリジンへのリクエスト",
+      "crossOrigin": "クロスオリジンのリクエスト",
+      "listTitle": "確認されたオリジン",
+      "none": "このページのリソースは、他のドメインから取得されたものはありません。",
+      "scopeCumulative": "このページの読み込み以降",
+      "scopeSinceReset": "リセット以降",
+      "cumulative": "このページの累計",
+      "reset": "リセットして再集計",
+      "note": "メインスレッドで計測できる通信のみを集計しています（PerformanceResourceTiming）。Web Worker 内部の通信は含まれません——完全なリストは変換中に DevTools の Network タブで確認してください。"
+    },
+    "sections": [
+      {
+        "h2": "1. 自分で検証する3つの方法",
+        "body": [
+          "オフラインテスト：変換ページを一度読み込んでから端末を機内モードにする——または DevTools の Network タブで「Offline」にチェックする——そのうえで .docx を変換してみてください。エンジンはすでにあなたの端末で動いているので、そのまま変換できます。サーバーに依存するツールならこの時点で即座に失敗します。",
+          "Network タブ：DevTools → Network を開いてリストを消去し、ファイルを変換します。表示されるのは同一オリジンのエンジン本体のダウンロード（/pandoc.wasm、/pdf-inspector.wasm、/pdf.worker.min.mjs）だけで、それ以外はありません。Fetch/XHR で絞り込んでください——アップロードがあれば外部ドメインへの POST として現れます。ありません。",
+          "何かを受け取るバックエンドが存在しません：このサイトは HTML、JavaScript、WebAssembly ファイルの静的な束です。ページのソースからアップロード先や API キーを探してください——どちらもありません。もしあなたの文書を運ぶ通信を発見したなら、その時点で私たちの負けです。"
+        ]
+      },
+      {
+        "h2": "2. このサイトが行うすべての通信",
+        "body": [
+          "例外はあなたに見つけられる前に、こちらから列挙します。エンジンのバイナリはこのドメインから配信され、その後ブラウザにキャッシュされます：/pandoc.wasm（約 56 MB、本物の Pandoc コンパイラ、初回のみ）、/pdf-inspector.wasm（約 6 MB、PDF エンジン）、/pdf.worker.min.mjs（約 1 MB、OCR で使う pdf.js のワーカー）。SheetJS スプレッドシートライブラリ（約 470 KB）も本ドメインから配信され、Excel ファイルをドロップしたときだけ取得されます。",
+          "代わりに jsDelivr CDN から取得するのは3種類です：tesseract.js のワーカー・コア・言語モデル——OCR を使うときだけ、かつ選んだ言語のみを取得します。HTML プレビューと Markdown → PDF で数式を描画する KaTeX（約 340 KB）。そして文書に Mermaid の図ブロックが含まれる場合のみ読み込む Mermaid（約 1 MB）。",
+          "これらの通信にあなたの文書やその内容は含まれません。ライブラリのコードと OCR 用の言語データを取得する、単なる GET リクエストです。DevTools で確認できます：リクエストを選択し、Payload / Request body が空であることを確かめてください。"
+        ]
+      },
+      {
+        "h2": "3. 実際にブラウザで動いているもの",
+        "body": [
+          "Word、ODT、EPUB、HTML、reStructuredText、LaTeX、CSV などは WebAssembly にコンパイルされた Pandoc で変換します——コマンドラインツールと同じエンジンがバックグラウンドスレッドで動作します。PDF 入力は pdf-inspector（Rust → WebAssembly）と pdf.js が処理し、スキャン画像や写真の文字は tesseract.js が認識します。Markdown → PDF はブラウザ自身の印刷機能を使います。Excel の xlsx / xls ワークブックは SheetJS が解析し、その後 Pandoc が変換します。",
+          "Pandoc WebAssembly は GPL-2.0-or-later、JavaScript ラッパーは MIT です。配布する結合アプリケーションは GPL-3.0-only です。フッターからソースコードとライセンスを確認できます。PDF Inspector は MIT、PDF.js、Tesseract.js、SheetJS CE は Apache-2.0 です。",
+          "間に独自の変換サービスはなく、従量課金の API キーもアカウントも不要です。だからこそ、一括変換や Pro オプション（引用、Lua フィルタ、独自テンプレート）はネットワークケーブルを抜いた状態でも動作します。"
+        ]
+      },
+      {
+        "h2": "4. 正直な制限",
+        "body": [
+          "初回アクセスではエンジンをダウンロードします：約 56 MB の WebAssembly で、その後キャッシュされます。回線が遅いと最初の変換に時間がかかります——サーバー型の変換ツールならこれを隠せますが、私たちには隠せません。",
+          "オフラインで使えるのは、その初回アクセスの後だけです。まったくネットワークのない新品の端末では何も変換できません。エンジンが一度もキャッシュされていないためです。",
+          "OCR は言語を初めて使うときに jsDelivr CDN から言語モデルを取得し（1言語あたり約 2〜15 MB）、ネイティブのテキスト抽出よりずっと遅いです。スキャンしたページ、手書き、低コントラストの写真が最も難しいケースです。",
+          "文書形式間の変換は本質的に非可逆です：複雑なレイアウト、段組み、テキストボックス、変更履歴、コメント、一部の数式はすべての経路で保持されません。出力に依存する前に必ず確認してください。",
+          "Word → PDF は提供していません。LaTeX 経由の PDF 出力は Pandoc コマンドライン固有の機能で、Markdown → PDF はブラウザの印刷ダイアログができることの範囲に限られます——フォント埋め込みの設定も、PDF メタデータの編集もできません。",
+          "REST API、CLI、自動化フックはありません。大規模なサーバー側変換が必要なら、Pandoc をローカルで実行してください。このサイトが使っているのと同じエンジンです。"
+        ]
+      },
+      {
+        "h2": "5. それでも納得できない方へ：検証を再現する",
+        "body": [
+          "ターミナルで curl -s https://wordtomarkdown.com/en/ | grep -oE 'https://[a-zA-Z0-9.-]+' | sort -u を実行すると、そのページが参照するホストがすべて列挙されます。表示されるのはこのドメインと https://schema.org——後者は検索エンジンが読む JSON-LD の識別子で、通信ではありません——そしてアップロード先はありません。",
+          "DevTools の Network タブでファイルを変換し、任意のリクエストをクリックして Payload タブを確認してください。すべてのリクエストの payload が空なら、何も送信されていません。通信はコードとモデルのダウンロードだけです。",
+          "このページと矛盾する通信を見つけたら、お問い合わせページから教えてください。議論するのではなく、ページを修正します。"
+        ]
+      }
+    ],
+    "cta": "コンバーターを開いて試す"
+  },
+  "hub": {
+    "formatsTitle": "入力形式を選択",
+    "editorsTitle": "オンラインエディタ",
+    "universalTitle": "万能 Pandoc コンバーター",
+    "privacyTitle": "100% プライベート",
+    "privacyDesc": "ファイルはブラウザから出ません。Pandoc は WebAssembly 経由でローカルに動作します。",
+    "engineTitle": "Pandoc 3.9 エンジン",
+    "engineDesc": "Quarto、Jupyter、R Markdown が使うのと同じエンジン — 利用可能な最高の忠実度。",
+    "speedTitle": "アップロードなし、待ち時間なし",
+    "speedDesc": "キューもサインアップもゼロ。ドロップ、変換、ダウンロード — すべてローカルで。",
+    "engineBadge": "本物の Pandoc エンジン · 14 形式",
+    "reverseNudge": "Markdown から変換したい場合は？",
+    "reverseNudgeCta": "Markdown → Word、ODT、HTML に変換",
+    "steps": {
+      "title": "3 ステップで Word を Markdown に変換",
+      "items": [
+        {
+          "title": "ファイルをドロップ",
+          "desc": "代表的な DOCX を一つ選ぶか、Word から内容をコピーします。"
+        },
+        {
+          "title": "ローカルで変換",
+          "desc": "用途に合う Markdown の設定を選び、ブラウザで変換します。"
+        },
+        {
+          "title": "コピーまたはダウンロード",
+          "desc": "見出し・表・画像リンクを確認し、.md または ZIP を保存します。"
+        }
+      ]
+    },
+    "conversionTable": {
+      "title": "変換できるもの・できないもの",
+      "subtitle": "よくある Word 要素が Markdown にどうマッピングされるかのクイックリファレンス。",
+      "head": [
+        "Word の要素",
+        "Markdown 出力",
+        "備考"
+      ],
+      "rows": [
+        [
+          "見出し 1〜6",
+          "# / ## / ### ...",
+          "ATX または Setext スタイル、設定可能"
+        ],
+        [
+          "段落",
+          "プレーンテキストブロック",
+          "1 行または 2 行の改行"
+        ],
+        [
+          "太字 / 斜体",
+          "**bold** / *italic*",
+          "標準の Markdown 強調"
+        ],
+        [
+          "箇条書きリスト",
+          "- item / * item",
+          "箇条書き記号は設定可能"
+        ],
+        [
+          "番号付きリスト",
+          "1. item",
+          "自動採番"
+        ],
+        [
+          "ハイパーリンク",
+          "[text](url)",
+          "インラインリンクを保持"
+        ],
+        [
+          "画像",
+          "![alt](media/image.png)",
+          "ZIP に抽出または base64 埋め込み"
+        ],
+        [
+          "表",
+          "パイプ表 (GFM)",
+          "GFM オプションの有効化が必要"
+        ],
+        [
+          "ブロック引用",
+          "> quote",
+          "ネストした引用に対応"
+        ],
+        [
+          "脚注",
+          "[^1] 参照 + 定義",
+          "Pandoc 形式の脚注"
+        ],
+        [
+          "テキストボックス",
+          "削除または簡略化",
+          "Markdown に相当物なし"
+        ],
+        [
+          "変更履歴",
+          "承認または却下",
+          "最終状態のみ"
+        ]
+      ]
+    },
+    "useCases": {
+      "title": "AI、ドキュメント、コンテンツワークフローのために",
+      "items": [
+        {
+          "title": "AI / RAG 向け文書準備",
+          "desc": "Word の書式を剥がしてクリーンな Markdown にし、LLM のコンテキストウィンドウ、ベクトルデータベース、RAG パイプラインへ。LLM 最適化モードはトークンを節約する 1 行段落を出力します。"
+        },
+        {
+          "title": "静的サイト & ブログパイプライン",
+          "desc": "Word で書かれた下書きを Hugo、Jekyll、Astro、Next.js、VitePress へ — 画像は media/ フォルダにまとめられ、すぐにコピーできます。"
+        },
+        {
+          "title": "Docs-as-code",
+          "desc": "Word の設計仕様、議事録、RFC を Markdown に変換し、Docusaurus、MkDocs、Quarto などの Git ベースのドキュメンテーションシステムへ。"
+        },
+        {
+          "title": "ナレッジベース移行",
+          "desc": "何年分もの .docx アーカイブを一括変換し、Notion、Obsidian、Confluence、Markdown をネイティブに扱う wiki プラットフォームへ。"
+        }
+      ]
+    }
+  },
+  "markdownEditor": {
+    "meta": {
+      "title": "無料 Markdown エディター — ライブプレビュー",
+      "description": "ライブプレビュー付きで Markdown を執筆。画像はローカルから追加し、.md ファイルの読み込みとダウンロードも可能。すべてブラウザ内で完結します。構文の補助や文字数表示、エクスポート機能も備え、メモや下書き、技術文書の作成に適しています。作業内容はこまめに保存してください。"
+    },
+    "hero": {
+      "badge": "ブラウザでMarkdown",
+      "title": "オンラインMarkdownエディター",
+      "subtitle": "ライブプレビューとローカル画像追加に対応したMarkdownエディター。サーバーに送信せず、.mdファイルを読み込み・ダウンロードできます。"
+    },
+    "page": {
+      "hint": "ダウンロードするまで、Markdownと画像はブラウザ内に保存されます。"
+    },
+    "editor": {
+      "toolbar": {
+        "newDocument": "新規文書",
+        "open": ".mdを開く",
+        "download": "Markdownをダウンロード",
+        "clear": "クリア"
+      },
+      "placeholder": "Markdownエディター",
+      "fileName": "document.md"
+    },
+    "featuresTitle": "プライベートなMarkdownワークスペース",
+    "features": [
+      "ライブ分割プレビュー",
+      "Markdownに埋め込むローカル画像追加",
+      "Markdownファイルの読み込みとダウンロード"
+    ],
+    "faq": {
+      "title": "よくある質問",
+      "items": [
+        {
+          "q": "Markdownはアップロードされますか？",
+          "a": "いいえ。編集、プレビュー、読み込み、画像変換はすべてブラウザ内で実行されます。"
+        },
+        {
+          "q": "画像を追加できますか？",
+          "a": "はい。ツールバーの画像ボタンを使用してください。画像はBase64データURLとして埋め込まれます。"
+        },
+        {
+          "q": "既存のMarkdownファイルを開けますか？",
+          "a": "はい。.mdを開くボタンから、端末上のMarkdownファイルを読み込めます。"
+        }
+      ]
+    }
+  },
+  "docxEditor": {
+    "meta": {
+      "title": "オンライン DOCX エディタ — Word を編集",
+      "description": "ブラウザで .docx ファイルを開いて編集し、表・ヘッダー・コメントをプレビューして Word に再エクスポート。アップロード不要、100% ローカル。届いた文書の確認や軽微な修正に適し、サーバーにコピーを残しません。複雑な書式は書き出した後に Word でもう一度確認してください。"
+    },
+    "hero": {
+      "badge": "ブラウザ内 DOCX",
+      "title": "オンライン DOCX エディタ",
+      "subtitle": "ブラウザで .docx ファイルを直接開いて編集。ドラッグ＆ドロップでインポートし、ヘッダー・フッター・表・コメントなどの複雑なレイアウトをプレビュー、Word にエクスポートし直せます — すべてアップロード不要。"
+    },
+    "page": {
+      "hint": "ヒント：任意の .docx ファイルをこのページにドラッグするとすぐにインポートされます。"
+    },
+    "status": {
+      "init": "初期化中…",
+      "loadingDoc": "文書を読み込み中…",
+      "loaded": "読み込み完了：{name}",
+      "createFailed": "文書の作成に失敗しました",
+      "loadFailed": "読み込み失敗：{msg}",
+      "importing": "インポート中…",
+      "importFailed": "インポート失敗：{msg}",
+      "notDocx": "このファイルは .docx 形式ではありません（旧 .doc バイナリを検出）。Word または WPS で開いて最初に .docx として保存してください。",
+      "unsupported": "この文書にはプレビューできない要素（グラフ、SmartArt、未対応の図形）が {n} 件あります — .docx エクスポートでは完全に保持されます。",
+      "newEmpty": "空白文書を作成しました",
+      "restored": "前回の編集を復元しました（{time}）",
+      "autosaveFailed": "文書が大きすぎるため自動保存を一時停止しました"
+    },
+    "toolbar": {
+      "import": ".docx をインポート",
+      "export": ".docx をエクスポート",
+      "exporting": "エクスポート中…",
+      "importing": "インポート中…",
+      "newEmpty": "空白を作成",
+      "clearDraft": "下書きを削除",
+      "loadSample": "サンプルを読み込む"
+    },
+    "drag": {
+      "overlayTitle": "ドロップして .docx をインポート",
+      "overlayHint": "ページ上の任意の場所で離してください — ファイルはご使用の端末に残ります。"
+    },
+    "featuresTitle": "この DOCX エディタの特長",
+    "features": [
+      "ドラッグ＆ドロップで .docx を開く — アップロード不要",
+      "ヘッダー、フッター、表、コメントまで完全プレビュー",
+      "編集後は書式を保ったまま Word にエクスポート"
+    ],
+    "faq": {
+      "title": "よくある質問",
+      "items": [
+        {
+          "q": "自分のファイルでも使えますか？",
+          "a": "現代の .docx ファイル（Office 2007 以降、WPS）に対応しています。旧 .doc 形式（Word 2003 以前）は直接解析できません — Word/WPS で最初に .docx として保存してください。"
+        },
+        {
+          "q": "ファイルはどこかにアップロードされますか？",
+          "a": "いいえ。解析とエクスポートはすべてブラウザ内で実行されます。文書は端末から一切外に出ません。"
+        },
+        {
+          "q": "一部の図形が見えないのはなぜ？",
+          "a": "グラフ、SmartArt、未対応の埋め込みオブジェクトはプレビューに表示されませんが、エクスポートされた .docx には完全に保持されます。"
+        }
+      ]
+    },
+    "label": "DOCX エディタ",
+    "ext": ".docx"
+  }
+}

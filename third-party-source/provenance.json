@@ -1,0 +1,30 @@
+{
+  "wasm": {
+    "url": "https://github.com/jgm/pandoc/releases/download/3.10/pandoc-3.10.wasm.zip",
+    "bytes": 58580800,
+    "sha256": "b47c9de52b5b45f103c2dac6fea52591aeafe3dd6cafed13331b67575233a2ff",
+    "matchesProject": true,
+    "releaseZipSha256": "e0865674db6fa2698d29811ca2fcb91ab00a2f8b7d0220eae4ea28405d9cab2b",
+    "officialZipVerified": true
+  },
+  "third-party-source/pandoc-3.10-source.tar.gz": {
+    "url": "https://github.com/jgm/pandoc/archive/refs/tags/3.10.tar.gz",
+    "bytes": 8759054,
+    "sha256": "fc82815542c29802d087c25e2c1421146030806b71255ec40fc0e828fe1df877"
+  },
+  "third-party-source/pandoc-COPYING.md": {
+    "url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYING.md",
+    "bytes": 17787,
+    "sha256": "9d56cac92294e206af026a5502bee0fed77200b08b51ec28aa63c9efda4dcfdd"
+  },
+  "third-party-source/pandoc-COPYRIGHT": {
+    "url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYRIGHT",
+    "bytes": 9598,
+    "sha256": "842e33ef01625e93f85bebb8bac83aa570186b7aa77a09971257cc29f8f60740"
+  },
+  "LICENSE": {
+    "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+    "bytes": 35149,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  }
+}

@@ -1,0 +1,20 @@
+# Third-party software notices / 第三方软件许可
+
+Application license: GNU GPL-3.0-only (see GPL-3.0.txt). Each listed third-party component retains its own license, copyright and attribution.
+
+## Direct browser engines
+
+- **Pandoc 3.10** — GNU GPL-2.0-or-later, John MacFarlane and contributors. The exact distributed public/pandoc.wasm is 58,580,800 bytes, SHA-256 b47c9de52b5b45f103c2dac6fea52591aeafe3dd6cafed13331b67575233a2ff. Verified byte-for-byte against the WASM from the official Pandoc 3.10 release ZIP and the ZIP's official SHA-256. Version: https://github.com/jgm/pandoc/releases/tag/3.10 ; source: https://github.com/jgm/pandoc/tree/3.10 . COPYING and COPYRIGHT are in this directory, with the official release-tag source and build recipes included in the corresponding source package. No changes to the engine binary. The source distribution includes 93 verified package-version/pinned-repository source archives for 96 GHC unit records observed in the binary. See the Pandoc linked source inventory and accompanying README. A complete original Cabal build plan was not published with the release; optimized binary identifiers alone do not prove the complete dependency closure.
+- **pandoc-wasm 1.1.0 JavaScript wrapper** — MIT, Tweag I/O Limited, Johannes Wilm and contributors; project: https://github.com/pandoc/pandoc-wasm . The exact unmodified npm JavaScript files and original license are included in the source package. Our adapter lib/worker/pandocWasmCore.js modifies the wrapper to accept cached WebAssembly.Module values; the separate compiled Pandoc engine remains GPL-2.0-or-later.
+- **@bjorn3/browser_wasi_shim 0.4.2** — MIT OR Apache-2.0, original license files preserved.
+- **@firecrawl/pdf-inspector-wasm 1.25.2** — MIT, Firecrawl; public/pdf-inspector.wasm equals the installed package WASM (SHA-256 1375058c1b3c8037f3c9a42307856ce3fd7c2d4304ec60b4027780065538ca0d). https://github.com/firecrawl/pdf-inspector . Version v1.25.2 embedded Adobe CMap and Adobe Glyph List attribution materials are included, together with the WASM Cargo.lock and source references in third-party-source/.
+- **pdfjs-dist 5.4.624** — Apache-2.0, Mozilla; public/pdf.worker.min.mjs is identical to installed worker after normalizing CRLF, and contains its copyright notice. Preserve PDF.js CMap, ICC, standard font, and decoder notices as applicable. https://github.com/mozilla/pdf.js
+- **Tesseract.js 7.0.0** and tesseract.js-core 7.0.0 — Apache-2.0. OCR language models are fetched on demand; official tessdata license is Apache-2.0. https://github.com/naptha/tesseract.js ; https://github.com/tesseract-ocr/tessdata
+- **Univer open-source components 1.2.0** — Apache-2.0; no @univerjs-pro package in the lockfile. https://github.com/dream-num/univer
+- **SheetJS Community Edition 0.20.3** — Apache-2.0. https://docs.sheetjs.com/docs/miscellany/license/
+- **JSZip 3.10.2** — dual MIT OR GPL-3.0-or-later; MIT selected. https://github.com/Stuk/jszip
+- **Next.js 16.3.6, React/React DOM 19.2.8, Vditor 4.0.1, React Markdown 10.1.0** — MIT; preserve original notices and source-specific licenses.
+- **RxJS 7.8.2** — Apache-2.0. Optional Sharp/libvips LGPL packages in the lockfile are not distributed as browser runtime in the examined static build; inspect if distributing a build tool or server image.
+- External CDN: Vditor 4.0.1 resources (MIT with bundled third-party notices), KaTeX 0.16.11 (MIT, check font notices), Mermaid 11.x (MIT, selected by CDN major-version then subject to upstream updates), Tesseract worker/core/models (Apache-2.0 and their third-party notices). These resources are fetched from the upstream CDN, not bundled in this source archive. Their own license terms continue to apply. For bitwise-pinned external packages, pin the resolved release and maintain notices when updating.
+
+[Dependency inventory (lockfile)](dependencies.json) and the original included [license files](third-party/) provide additional details. Some optional packages are not installed on the review machine. The complete source package also records the notice coverage; this is a technical inventory, not a legal certification.

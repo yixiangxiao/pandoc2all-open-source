@@ -1,0 +1,2797 @@
+{
+  "meta": {
+    "title": "Word 转 Markdown 免费在线工具｜DOCX 批量转换",
+    "description": "将一个或多个 Word（.docx）转换为 Markdown，预览标题、列表、表格后保存 .md，图片可一起打包。文档在浏览器本地处理。"
+  },
+  "common": {
+    "home": "首页",
+    "language": "语言",
+    "skipToContent": "跳到主内容",
+    "relatedConverters": "相关转换工具",
+    "supportedFormats": "支持的输入格式",
+    "otherFormats": "还能转成其他格式",
+    "markdownToAny": "Markdown 转任意格式",
+    "clickToStart": "点击开始转换",
+    "startNow": "立即开始",
+    "ctaHintOutput": "已预选输出格式：{label}",
+    "ctaHintPrint": "跳转到转换器 —— 粘贴或拖入 Markdown，再从打印对话框另存为 PDF（{label}）",
+    "badgePandoc": "Pandoc 引擎 · 浏览器内运行 · 不上传",
+    "badgePdfInspector": "pdf-inspector 引擎 · 浏览器内运行 · 不上传",
+    "badgeSheetjs": "SheetJS 引擎 · 浏览器内运行 · 不上传",
+    "badgeWasm": "WASM · 不上传",
+    "tableFormat": "格式",
+    "tableExtension": "扩展名",
+    "tableNotes": "说明",
+    "relatedGuides": "相关指南"
+  },
+  "hero": {
+    "title": "Word 转 Markdown 在线转换",
+    "subtitle": "选取 Word 文件并转换为 .md。处理完可检查源码和预览；如果文中含图片，下载 ZIP 一起保存。"
+  },
+  "dropzone": {
+    "title": "拖拽 Word 文件到这里",
+    "hint": "或点击选择文件 · 支持多个 .docx",
+    "pasteHint": "提示：在 Word 中复制内容后，在本页任意位置按 Ctrl+V 即可转换",
+    "dragActive": "松开即可添加文件"
+  },
+  "options": {
+    "title": "转换选项",
+    "outputFormat": "输出格式",
+    "outputMarkdown": "Markdown (.md)",
+    "outputHtml": "HTML (.html)",
+    "outputRst": "reStructuredText (.rst)",
+    "outputLatex": "LaTeX (.tex)",
+    "outputDocx": "Word (.docx)",
+    "outputOdt": "OpenDocument (.odt)",
+    "headingStyle": "标题风格",
+    "atx": "ATX（# 标题）",
+    "setext": "Setext（下划线式）",
+    "gfm": "GitHub 风格 Markdown（表格、删除线）",
+    "llmOptimize": "LLM/AI 优化输出（单行段落、更省 token）",
+    "imageMode": "图片处理",
+    "imageZip": "独立文件（打包 ZIP 下载）",
+    "imageBase64": "以 base64 内嵌到 Markdown",
+    "frontMatter": "生成 YAML front matter（标题/作者/日期，取自文档属性）",
+    "xlsxSheets": "工作表（Excel）",
+    "xlsxSheetsAll": "全部工作表（每张前加名称标题）",
+    "xlsxSheetsFirst": "仅第一个工作表",
+    "advanced": {
+      "title": "Pro：引用、Lua filter 与模板",
+      "active": "项生效",
+      "characters": "字符",
+      "clear": "清空",
+      "bibTitle": "参考文献库（.bib / .json / .ris）",
+      "bibHint": "粘贴 BibTeX、CSL-JSON 或 RIS 内容，或上传文件。正文中 [@smith2020] 形式的引用完全在你的浏览器内解析，并自动生成参考文献列表。RIS 文件的引用 key 取自 ID 字段。",
+      "bibPlaceholder": "@article{smith2020,\n  author = {Smith, John},\n  title = {A Study},\n  year = {2020}\n}",
+      "uploadBib": "上传文献库文件",
+      "cslTitle": "CSL 样式（.csl）— 可选",
+      "cslHint": "自定义引用样式，留空使用默认 Chicago author-date。",
+      "cslPlaceholder": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<style xmlns=\"http://purl.org/net/xbiblio/csl\" version=\"1.0\">…",
+      "uploadCsl": "上传 .csl",
+      "bibEntries": "条文献",
+      "bibInvalid": "未识别到文献条目——支持 BibTeX、CSL-JSON、RIS",
+      "cslValid": "CSL 有效",
+      "cslInvalid": "CSL 无效——缺少 <style> 根节点或 version 属性",
+      "cslNeedsBib": "仅填样式不会生效——请先在上方提供参考文献库。",
+      "browseStyles": "在 Zotero 样式库浏览 10000+ 种样式",
+      "luaTitle": "Lua filter",
+      "luaHint": "粘贴 Lua 源码或上传 .lua 文件。filter 会在转换时作用于每个元素——改写文本、调整标题、删除内容等。",
+      "luaPlaceholder": "function Str(el)\n  el.text = el.text:gsub(\"TODO\", \"DONE\")\n  return el\nend",
+      "uploadLua": "上传 .lua",
+      "templateTitle": "自定义模板",
+      "templateHint": "粘贴或上传 pandoc 模板。输出将成为经你的模板渲染的独立文档（html / rst / latex）。",
+      "templatePlaceholder": "<!DOCTYPE html>\n<html>\n<head><title>$title$</title></head>\n<body>\n$body$\n</body>\n</html>",
+      "uploadTemplate": "上传模板"
+    }
+  },
+  "files": {
+    "title": "文件列表",
+    "clear": "清空全部",
+    "remove": "移除",
+    "retry": "重试",
+    "pasteBadge": "粘贴",
+    "status": {
+      "queued": "排队中",
+      "converting": "转换中…",
+      "done": "完成",
+      "error": "失败",
+      "unsupported": "不支持"
+    }
+  },
+  "result": {
+    "preview": "预览",
+    "source": "源码",
+    "sourceFormat": "{format} 源码",
+    "empty": "转换文件后在这里查看结果。",
+    "emptyHint": "拖放文件到上方，或粘贴 HTML 文本即可开始。",
+    "converting": "转换中…",
+    "copy": "复制",
+    "copied": "已复制！",
+    "copyFailed": "复制失败",
+    "downloadFile": "下载文件",
+    "downloadFormat": "下载 {ext}",
+    "downloadZip": "下载 ZIP（{ext} + 图片）",
+    "downloadAllZip": "全部打包下载 ZIP",
+    "binaryHint": "该输出为二进制文档 —— 请使用上方的下载按钮保存。没有可编辑的文本预览。",
+    "imageCount": "已收集 {n} 张图片",
+    "warningCount": "{n} 条转换警告",
+    "pdfQuality": {
+      "title": "PDF 提取质量",
+      "confidence": "文本层可信度",
+      "tables": "检测到表格的页面（请核对表格行）",
+      "ocr": "无文本层的页面（需 OCR）：{pages}",
+      "ocrCta": "对其运行 OCR →"
+    },
+    "editHint": "编辑会同步到预览与下载；重新转换将覆盖编辑内容。"
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": "不支持的文件格式。Pandoc 支持：.docx、.odt、.epub、.html、.md、.rst、.tex（LaTeX）、.org、.csv、.tsv、.mediawiki、.docbook、.opml、.ipynb、.xlsx、.xls。旧版二进制 .doc 请先在 Word 中另存为 .docx。",
+    "EMPTY_FILE": "文件为空。",
+    "INVALID_DOCX": "无法读取此文件 —— 文件可能已损坏或设有密码保护。",
+    "WORKER_ERROR": "转换过程意外中断，请重试。",
+    "PANDOC_FAILED": "Pandoc 无法转换此文件。可能包含 Pandoc 不支持的特性（密码保护、加密内容或极少见的文档结构）。请尝试在 Word 或 LibreOffice 中另存为支持的格式后重试。",
+    "PANDOC_WASM_LOAD_FAILED": "加载 Pandoc WebAssembly 引擎失败。请检查网络连接后刷新页面。",
+    "REVERSE_FAILED": "反向转换失败。Pandoc 无法从此 Markdown 生成所选输出格式。",
+    "PDF_NO_TEXT": "该 PDF 没有可提取的文本层 —— 可能是扫描件或纯图片文档。请改用「图片/PDF OCR 转 Markdown」工具识别成 Markdown。",
+    "PDF_ENGINE_LOAD_FAILED": "PDF 引擎加载失败。请检查网络连接后重试。",
+    "OCR_EMPTY": "未识别到任何文本。请尝试更清晰的扫描件、更高分辨率的图片，或更换 OCR 语言。",
+    "OCR_PDF_LOAD_FAILED": "无法打开该 PDF 进行 OCR —— 文件可能已损坏或设有密码保护。",
+    "OCR_ENGINE_FAILED": "OCR 引擎加载失败。请检查网络连接后重试。",
+    "OCR_NO_INPUT": "未提供图片或 PDF。",
+    "OCR_FAILED": "OCR 失败。",
+    "CANCELLED": "已取消。",
+    "CITATIONS_EMPTY_BIBLIOGRAPHY": "文献库中没有可识别的条目。请确认格式为 BibTeX、CSL-JSON 或 RIS——CSL-JSON 必须是 JSON 数组。",
+    "CITATIONS_INVALID_CSL": "无法解析 CSL 样式——需要带 version 属性的 <style> 根节点（例如 version=\"1.0\"）。",
+    "GENERIC": "转换失败。",
+    "OCR_PDF_RENDER_FAILED": "PDF 中有页面无法渲染，未生成可能缺页的 OCR 文件。请重新保存 PDF 副本，或将页面转为图片后分别识别。"
+  },
+  "privacy": {
+    "badge": "100% 本地转换 · 不上传文件",
+    "note": "所有处理都在你的浏览器中完成，断开网络也能正常使用。"
+  },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "features": {
+    "title": "为什么选择这个 Word 转 Markdown 工具？",
+    "items": [
+      {
+        "title": "隐私安全",
+        "desc": "转换完全在浏览器内进行，文档不会经过任何服务器——适合合同、书稿和机密笔记。"
+      },
+      {
+        "title": "干净的 Markdown 输出",
+        "desc": "标题、列表、表格、链接、图片、引用都会映射为标准 Markdown，并支持 GitHub 风格（表格、删除线）。"
+      },
+      {
+        "title": "批量转换与图片打包",
+        "desc": "一次拖入多个 .docx 文件，提取的图片与 .md 一起打包成 ZIP，直接对接博客或文档流水线。"
+      },
+      {
+        "title": "免费、无需注册",
+        "desc": "没有账号、没有水印、除设备内存外没有文件大小限制。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      {
+        "q": "我的文件会被上传到服务器吗？",
+        "a": "不会。转换器使用 JavaScript 100% 在浏览器内运行，.docx 文件不会离开你的设备，页面加载完成后断开网络也能正常转换。"
+      },
+      {
+        "q": "支持哪些文件格式？",
+        "a": "支持 Microsoft Word .docx 格式（Word 2007 及更新版本）。不支持老式二进制 .doc 格式——请先在 Word 中另存为 .docx。Google Docs、LibreOffice、Pages 导出的 .docx 同样适用。"
+      },
+      {
+        "q": "文档中的图片如何处理？",
+        "a": "默认将图片提取为独立文件，Markdown 中以 media/image1.png 相对路径引用；下载 ZIP 即可获得 .md 文件和 media/ 文件夹。也可以切换为 base64 内嵌模式，全部内容保存在单个文件中。"
+      },
+      {
+        "q": "输出的 Markdown 是什么语法？",
+        "a": "兼容 CommonMark 的 Markdown，可选启用 GitHub 风格：管道表格、删除线、任务列表。标题支持 ATX（# 标题）和 Setext（下划线式）两种风格，列表符号可选。"
+      },
+      {
+        "q": "可以一次转换多个文档吗？",
+        "a": "可以。将多个 .docx 文件拖入页面即可逐个转换，点击“全部打包下载 ZIP”获取所有结果，每个文档独立成目录并附带图片。"
+      },
+      {
+        "q": "为什么文本框、公式等复杂元素转换后不正常？",
+        "a": "Markdown 没有与 Word 文本框、公式、批注、修订对应的语法，这些内容会被简化或丢弃。建议使用 Word 内置标题样式组织文档结构，可获得最佳转换效果。"
+      },
+      {
+        "q": "可以用这个工具为 AI 工具和 RAG 管线准备文档吗？",
+        "a": "可以。干净的 Markdown 是喂给 LLM 和检索增强生成系统的理想格式。开启 LLM 优化选项可输出单行段落以节省 token，批量转换功能可将整个文档库一次性转为 .md 文件 ZIP 包，方便后续分块和向量化。"
+      },
+      {
+        "q": "有文件大小限制或每日转换次数上限吗？",
+        "a": "没有服务器端的每日次数限制。转换需要浏览器内存；特别大的文件或含大量图片的文档可能失败，建议先单文件测试或拆分处理。"
+      },
+      {
+        "q": "如何在不丢表格和格式的情况下把 Word 转成 Markdown？",
+        "a": "保持 GitHub Flavored Markdown 开启即可：标题、列表、链接、脚注、管道表格和围栏代码都会写成标准 Markdown。Word 独有的元素——文本框、SmartArt、修订记录和公式——没有 Markdown 对应语法，会被简化或丢弃，重要的部分请手动重建。"
+      },
+      {
+        "q": "它比 Pandoc 命令行或 CloudConvert 这类在线转换器更好吗？",
+        "a": "它运行的是与命令行相同的 Pandoc 引擎（编译为 WebAssembly），输出结果与 pandoc -f docx -t gfm 一致。与云端转换器不同，文件从不离开浏览器，没有配额，页面加载后还能离线使用。命令行在批量脚本处理和通过 LaTeX 生成 PDF 方面依然更强。"
+      },
+      {
+        "q": "能把 Google Docs 文档转成 Markdown 吗？",
+        "a": "可以。在 Google Docs 中选择 文件 → 下载 → Microsoft Word (.docx)，再把下载的文件拖到这里。标题、表格和列表都能保留；导出为 .odt 或 .html 也同样可行。"
+      }
+    ]
+  },
+  "vs": {
+    "back": "返回转换器",
+    "linksTitle": "对比评测",
+    "pandoc": {
+      "linkTitle": "浏览器 Pandoc vs CLI Pandoc",
+      "metaTitle": "浏览器内 Pandoc 与 CLI Pandoc 对比 — 该选哪个？",
+      "metaDescription": "两者运行同一个 Pandoc 引擎。对比 WebAssembly 浏览器 Pandoc（零安装、隐私、Pro 引文与 Lua）与 Pandoc CLI（脚本化、LaTeX 出 PDF、Shell 集成）。本页从安装成本、隐私、批量处理、引文与 LaTeX 输出等角度逐项对照，帮你在浏览器与命令行之间做出选择。",
+      "h1": "浏览器 Pandoc vs Pandoc CLI",
+      "intro": [
+        "两者运行同一个 Pandoc 引擎——文档转换的黄金标准，已维护二十年。差异在于运行位置和可用能力。",
+        "本站通过 WebAssembly 在浏览器内运行 Pandoc——与 CLI 同一个引擎，Pro 选项同样支持 citeproc 和 Lua filter。免安装、免服务器、免上传。CLI 版本安装在本机，额外有 Shell 脚本化、LaTeX 出 PDF 和深度文件系统集成。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "浏览器 Pandoc（本站）",
+          "Pandoc CLI"
+        ],
+        "rows": [
+          [
+            "安装",
+            "无需——打开网页即用",
+            "需安装二进制（brew、apt、chocolatey 等）"
+          ],
+          [
+            "隐私",
+            "文件不离开本机",
+            "本地运行，同样隐私"
+          ],
+          [
+            "保真度",
+            "同一 Pandoc 引擎——脚注、公式、引文、表格、修订痕迹全部保留",
+            "同一引擎——额外有 LaTeX 出 PDF、真实文件系统、完整脚本化"
+          ],
+          [
+            "批量",
+            "拖入文件夹",
+            "自行编写脚本（bash、PowerShell、Make）"
+          ],
+          [
+            "离线可用",
+            "不支持",
+            "支持（本地安装）"
+          ],
+          [
+            "CSL 引文",
+            "Pro 选项支持——虚拟文件挂载（.bib + 可选 .csl）",
+            "支持——磁盘上的引文文件 + CSL 样式"
+          ],
+          [
+            "Lua 过滤器",
+            "Pro 选项支持——上传 .lua 文件或粘贴源码",
+            "支持——可串联多个 filter，任意文档变换"
+          ],
+          [
+            "价格",
+            "免费、无配额",
+            "免费开源"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "什么时候选浏览器 Pandoc",
+          "body": [
+            "需要 Pandoc 的保真度但无法安装软件——受限办公电脑、学校 Chromebook、借用的机器。",
+            "隐私敏感内容：合同、未公开手稿、法律文档，绝不能经过任何服务器。",
+            "快速批量转换：拖入整个文件夹的 Word 或 ODT 文件，一次拿到 Markdown。"
+          ]
+        },
+        {
+          "h2": "什么时候 CLI Pandoc 更合适",
+          "body": [
+            "PDF 输出：CLI 可路由到 pdflatex、xelatex、lualatex 或 ConTeXt 生成出版级 PDF。浏览器 WASM 构建没有 LaTeX 引擎，PDF 工作需要另寻出路。",
+            "自动化与脚本：把 Pandoc 嵌入 Shell 脚本、Makefile、CI/CD。CLI 还支持串联多个 Lua filter，文件路径直接映射到本机文件系统，无需上传。",
+            "自定义输入/输出：CLI 支持浏览器 UI 未暴露的格式（ZimWiki、Muse、Jira 等），还有 --reference-doc、--include-in-header、--highlight-style 等细粒度参数。"
+          ]
+        },
+        {
+          "h2": "保真度对比",
+          "body": [
+            "核心转换引擎完全相同——两者都用 Pandoc 的内部文档模型。脚注、引文、LaTeX 公式、嵌套表格、修订痕迹——无论哪个版本，转换结果同等保真。",
+            "真正的分歧在周边工具链。浏览器 Pro 选项把 .bib、.csl、.lua 作为虚拟文件挂载——结果与 CLI 完全相同，但需要先上传。CLI 的真正优势是 LaTeX 出 PDF（WASM 里没有 LaTeX 引擎）和 Shell 集成：管道、`pandoc file1.md file2.md -o out.docx` 多文件串联、以及和其他命令行工具链接。"
+          ]
+        }
+      ],
+      "cta": "试用浏览器 Pandoc"
+    },
+    "cloudconvert": {
+      "linkTitle": "对比 CloudConvert",
+      "metaTitle": "不上传文件的文档转换：本站与 CloudConvert 对比",
+      "metaDescription": "CloudConvert 需要把文件上传到服务器，本站通过 Pandoc WASM 在浏览器内完成转换。对比隐私、配额、离线与批量处理差异，并说明各自适合的文件规模、格式范围与工作流；如果你更在意文档不外传或需要离线使用，浏览器方案通常更合适。",
+      "h1": "文档转换：浏览器 Pandoc vs CloudConvert",
+      "intro": [
+        "CloudConvert 是成熟的服务器端转换服务，支持上千种格式组合。质量不错、体验流畅——但你转换的每个文件都要经过它们的基础设施。",
+        "本站通过 WebAssembly 在浏览器内运行 Pandoc。14 种输入格式 × 4 种输出格式。不上传、不排队、不留存，也没有每日免费配额。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "浏览器 Pandoc（本站）",
+          "CloudConvert"
+        ],
+        "rows": [
+          [
+            "文件位置",
+            "始终留在本机",
+            "上传到服务器处理"
+          ],
+          [
+            "账号/配额",
+            "无需账号、无限制",
+            "免费档每日限次"
+          ],
+          [
+            "离线",
+            "仅限已打开的标签页",
+            "必须联网"
+          ],
+          [
+            "批量",
+            "不限，客户端完成",
+            "按套餐限制"
+          ],
+          [
+            "格式广度",
+            "14 输入 × 4 输出（docx、odt、epub、html、csv、rst、latex、org、ipynb 等）",
+            "1000+ 种转换"
+          ],
+          [
+            "保真度",
+            "Pandoc WASM——与 CLI 同一引擎",
+            "因转换路径而异"
+          ],
+          [
+            "价格",
+            "免费",
+            "免费档后用付费"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "h2": "隐私差异的具体含义",
+          "body": [
+            "服务器端转换必须先收到你的文档才能转换。公开的博客草稿无所谓；但涉及保密协议的规格书或敏感内部数据时，这就成了一个你不想面对的合规问题。",
+            "浏览器转换消解了这个问题：文件在本地解析、转换、打包的整个过程中，网络请求面板始终是空的。"
+          ]
+        },
+        {
+          "h2": "CloudConvert 的优势场景",
+          "body": [
+            "老式二进制格式：.doc、.xls、.ppt、Pages——Pandoc 不读这些，任何纯 WASM 转换器也不读。必须用 LibreOffice 或 Microsoft Word 先打开。",
+            "超大或损坏文件：基于 LibreOffice 的服务端管线能救回严格解析器拒绝的文档。"
+          ]
+        },
+        {
+          "h2": "折中方案",
+          "body": [
+            "老式 .doc 文件可先在 Word 或 LibreOffice 中另存为 .docx，再拖到本站用 Pandoc 私密转换。若文件损坏到客户端无法解析，一次性使用服务器转换是合理的兜底——但请清楚文件去了哪里。"
+          ]
+        }
+      ],
+      "cta": "试用浏览器 Pandoc"
+    }
+  },
+  "guide": {
+    "linkTitle": "使用教程",
+    "metaTitle": "Word 转 Markdown 完整教程：图片、批量、Obsidian 工作流",
+    "metaDescription": "分步教程：浏览器内转换 .docx 为 Markdown、ZIP 保留图片、批量转换、从 Word 直接粘贴、为 Obsidian 生成 YAML front matter，以及 .doc 与公式问题排查。每个步骤都配有可复现的操作说明和排错建议，适合第一次接触 Markdown 的办公用户。",
+    "h1": "Word 转 Markdown 完整教程",
+    "intro": [
+      "本教程覆盖转换器的全部功能：从单次拖拽转换，到带图片与 front matter 的发布级 Markdown。"
+    ],
+    "sections": [
+      {
+        "h2": "一、转换单个文档",
+        "body": [
+          "把 .docx 拖入拖放区（或点击选择文件）。转换立即开始并在后台线程执行，大文件也不会卡住页面。",
+          "在“预览”和“Markdown 源码”两个 Tab 间切换检查结果，然后复制或下载 .md 文件。"
+        ]
+      },
+      {
+        "h2": "二、用 ZIP 下载保留图片",
+        "body": [
+          "默认情况下图片被提取为独立文件，Markdown 中以 media/image1.png 相对引用——这是静态站点生成器和 Obsidian 库最期待的目录结构。",
+          "“下载 ZIP”一次得到 .md 与 media/ 文件夹。若需要单文件自包含，可把图片处理切换为 base64 内嵌（文件体积会变大）。"
+        ]
+      },
+      {
+        "h2": "三、批量转换",
+        "body": [
+          "一次拖入多个 .docx：任务排队逐个转换，各自显示状态与耗时。“全部打包下载 ZIP”把每个结果放入独立子目录，不同文档的图片不会互相冲突。"
+        ]
+      },
+      {
+        "h2": "四、从 Word 直接粘贴",
+        "body": [
+          "在 Word 中选中内容复制，然后在本页任意位置（输入框除外）按 Ctrl+V。剪贴板中的富文本会就地转换——适合不想先存成文件的片段和表格。"
+        ]
+      },
+      {
+        "h2": "五、发布级输出",
+        "body": [
+          "开启 YAML front matter 后，会从文档属性读取标题、作者、日期置于文首——可直接用于 Obsidian、Hugo、Jekyll。",
+          "GitHub 风格 Markdown（默认开启）输出管道表格、删除线、任务列表；关闭则输出严格 CommonMark。"
+        ]
+      },
+      {
+        "h2": "六、问题排查",
+        "body": [
+          "老式 .doc 文件会被拒绝并给出提示：先在 Word 或 LibreOffice 中另存为 .docx。",
+          "损坏或加密文件会报可读错误，并提供重试按钮。",
+          "Word 公式、文本框、批注、修订在 Markdown 中无对应语法，会被简化——高保真需求参见 Pandoc 对比页。"
+        ]
+      },
+      {
+        "h2": "七、隐私",
+        "body": [
+          "所有处理都在浏览器内完成：不上传、无账号、服务器不留存任何内容。"
+        ]
+      }
+    ],
+    "cta": "返回转换器"
+  },
+  "articles": {
+    "linkTitle": "文章",
+    "back": "返回文章列表",
+    "relatedTitle": "继续阅读",
+    "indexTitle": "文章与指南",
+    "metaTitle": "文章 — Word、Markdown 与 Pandoc 深度指南 | Word→MD",
+    "metaDescription": "深度指南：Word 迁移 Markdown、Obsidian 图片工作流、Pandoc 引用与 Lua 过滤器、浏览器端转换隐私分析、格式对比评测。每篇文章都从真实使用场景出发，给出可复现的操作步骤、常见问题与验证方法，帮助你在文档工作流中安全、稳定地使用 Markdown。",
+    "indexH1": "Word→MD 文章与指南",
+    "indexIntro": "关于文档转换的实战型深度文章——写给作者、开发者、研究人员和文档团队。文中描述的所有操作都可以用本站的免费浏览器工具完成。",
+    "readArticle": "阅读全文",
+    "relatedToolsTitle": "试试工具"
+  },
+  "pandocConverter": {
+    "meta": {
+      "title": "Pandoc 在线转换器 — 浏览器内 14 种格式互转",
+      "description": "用 WebAssembly 在浏览器内运行真实的 Pandoc 引擎，支持 14 种输入格式转为 Markdown、HTML、RST 或 LaTeX。纯本地、无需上传、无需 API Key，也不需要安装命令行工具；转换结果可逐项预览并下载，适合处理隐私敏感的文档或离线环境。"
+    },
+    "hero": {
+      "title": "Pandoc 万能文档转换器",
+      "subtitle": "浏览器内私密运行 · 14 种输入格式 · Pandoc WASM 引擎 · 文件不离开你的设备",
+      "badge": "Pandoc 引擎 · 高保真"
+    },
+    "loadingEngine": "正在加载 Pandoc 引擎…",
+    "compilingEngine": "正在初始化引擎（一次性，约 10-60 秒）…",
+    "cachedEngine": "正在从缓存加载引擎（秒级完成）…",
+    "preparingEngine": "正在准备 Pandoc 引擎…",
+    "engineConversionHint": "引擎初始化完成后才能转换，请稍候。",
+    "engineLoadFailed": "Pandoc 引擎加载失败，请检查网络后重试。",
+    "retryEngine": "重新加载引擎",
+    "cancelConversion": "取消转换",
+    "dropzone": {
+      "title": "拖入文档到这里",
+      "hint": "或点击选择 · 支持 docx / odt / epub / html / md / rst / latex / org / csv / tsv / mediawiki / docbook / opml / ipynb / pdf / xlsx / xls"
+    },
+    "errors": {
+      "unsupportedFormat": "不支持的格式。支持：.docx、.odt、.epub、.html、.md、.rst、.tex（LaTeX）、.org、.csv、.tsv、.mediawiki、.docbook、.opml、.ipynb、.xlsx、.xls，以及文本型 .pdf。旧版二进制 .doc 请先在 Word 中另存为 .docx。"
+    },
+    "guide": [
+      {
+        "h2": "Pandoc 引擎是怎么转换的",
+        "body": [
+          "首次转换会下载编译为 WebAssembly 的 Pandoc 编译器（约 58 MB）并缓存在浏览器中——之后的转换立即复用。拖入的文件由真正的 Pandoc reader 解析为文档 AST，再由 writer 渲染成你选择的输出格式。",
+          "解析和渲染都在后台 Worker 线程运行，处理大文档时页面也不会卡住。转换时打开 Network 面板看：引擎加载完成后没有任何网络请求——文档从不离开你的设备。",
+          "由于 reader 和 writer 相互独立，同一个引擎覆盖 14 种输入格式和 4 种输出格式——外加 Markdown 到 Word、ODT、HTML、RST、LaTeX 的反向转换。"
+        ]
+      },
+      {
+        "h2": "获得最佳转换结果",
+        "body": [
+          "开启 GitHub Flavored Markdown 以获得管道表格、删除线和任务列表——大多数发布目标都期望这些。批量转换多个文档时，ZIP 下载会给每个文档单独的子目录，media 文件夹互不冲突。",
+          "打开 YAML front matter，把从文档属性读到的 title、author、date 写在文件头——静态站点生成器会自动识别。",
+          "Pro 选项解锁引用处理（.bib 加 .csl 样式）、自定义 Lua 过滤器和 Word/ODT 的 reference 模板——全部在同一个 Worker 里本地完成。"
+        ]
+      },
+      {
+        "h2": "隐私",
+        "body": [
+          "没有账号、没有上传接口、也没有针对文件的遥测。页面加载后你甚至可以断网继续转换——引擎完全在你的设备上运行。"
+        ]
+      },
+      {
+        "h2": "先试一份文件再批量处理",
+        "body": [
+          "该页面有 Pandoc 文档输出，以及独立的文本 PDF、Excel 读取器。先用一个 DOCX 或 Markdown 试样，网页用 HTML、代码仓库用 Markdown。若需要脚本批处理、整个目录或额外 TeX 宏包，使用 Pandoc 命令行更合适。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Pandoc 引擎常见问题",
+      "items": [
+        {
+          "q": "为什么用 Pandoc 引擎？",
+          "a": "Pandoc 是文档转换的金标准。脚注、引文、LaTeX 公式的保留远胜基于 HTML 的管线——现在通过 WebAssembly 完全在浏览器内运行，文件依然不离开你的设备。"
+        },
+        {
+          "q": "为什么第一次转换需要等一下？",
+          "a": "Pandoc 的 WebAssembly 二进制（约 58MB）只有在本页首次触发转换时才会下载。加载后会缓存在 worker 中，同一会话内的后续转换无需重新下载。"
+        },
+        {
+          "q": "与主转换器有何区别？",
+          "a": "两页都使用同一个 Pandoc WASM 引擎。首页包装为通用多格式工具，本页聚焦 Pandoc 专属选项和高级用法。保真度与隐私完全一致。"
+        },
+        {
+          "q": "文件会被上传吗？",
+          "a": "不会。所有处理都在浏览器内：.docx 由你设备上的 Pandoc WebAssembly worker 解析，转换过程中网络面板始终为空。"
+        }
+      ]
+    },
+    "entryLink": "试用 Pandoc 引擎（更高保真度）",
+    "cta": "全部格式转换",
+    "formatListTitle": "Pandoc 还能转这些格式",
+    "relatedTitle": "Pandoc 还能转成这些格式",
+    "reverseOutputLabel": "把 Markdown 转为",
+    "reverseCitationsTitle": "引用处理（可选）",
+    "reverseDropzoneTitle": "拖入 Markdown 文件",
+    "reverseDropzoneHint": ".md、.markdown、.txt — 在浏览器内转为所选格式",
+    "reversePreview": "预览输出",
+    "reversePasteLabel": "…或粘贴 Markdown",
+    "reversePastePlaceholder": "# 你的 Markdown\n\n在此粘贴内容，然后点击转换。",
+    "reversePasteButton": "转换",
+    "reversePasteEmpty": "请先输入或粘贴 Markdown。",
+    "pasteHtmlLabel": "…或粘贴 HTML",
+    "pasteHtmlPlaceholder": "在此粘贴 HTML — 从网页或 Word 复制的都可以。",
+    "pasteHtmlHint": "从网页或 Word 复制的富文本 HTML 都可以",
+    "pasteHtmlButton": "转换",
+    "pasteHtmlNudge": "有 Markdown 想转 Word？",
+    "pasteHtmlNudgeLink": "Markdown → Word/ODT",
+    "reverseQueued": "排队中…",
+    "reverseConverting": "转换中…",
+    "reverseDownloadButton": "↓ 下载",
+    "reverseBinaryReady": "二进制文件已生成，点击下载按钮保存。",
+    "reversePrintButton": "另存为 PDF",
+    "reversePrintHint": "浏览器会打开打印对话框 —— 目标选择「另存为 PDF」即可。文本保持可选中、可搜索。",
+    "reverseLoadingEngine": "正在下载 Pandoc 引擎",
+    "reverseCompilingEngine": "正在编译 Pandoc 引擎…",
+    "reverseCachedEngine": "正在从缓存加载 Pandoc 引擎…",
+    "reverseInitializing": "正在初始化…"
+  },
+  "targetPages": {
+    "markdown": {
+      "slug": "to-markdown",
+      "label": "Markdown",
+      "ext": ".md",
+      "meta": {
+        "title": "DOCX 转 Markdown 转换器 — 批量、表格与图片",
+        "description": "用 Pandoc 批量将 Word DOCX 转为 Markdown，保留 GFM 表格、脚注和图片，可将 .md 与媒体文件打包为 ZIP 下载。全程在浏览器内完成，文件无需上传；支持一次拖入多个文档排队转换，并在预览中核对标题层级与表格结构。"
+      },
+      "hero": {
+        "title": "DOCX 转 Markdown",
+        "subtitle": "将 Word 文档转为 Markdown，保留标题、链接和 GFM 表格。可以单独下载 .md 文件，也可以将提取的图片一起打包为 ZIP。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "标题、表格、脚注、图片、修订痕迹"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落样式、母版页、内嵌媒体"
+        },
+        {
+          "ext": ".epub",
+          "label": "电子书 (epub)",
+          "note": "章节结构、书籍元数据、图片"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "标题、列表、表格、链接——真正的 HTML reader"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数学、环境、引文"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "指令、role、表格"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "标题、属性、抽屉块"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc 渲染为 GFM 管道表格"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "制表符分隔，渲染为管道表格"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "模板、链接、表格"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "文章、章节、媒体对象"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML 大纲",
+          "note": "嵌套大纲 → 标题层级"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter notebook",
+          "note": "代码 cell、输出、Markdown cell"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "转换是怎么工作的",
+          "body": [
+            "这个页面背后运行的是真正的 Pandoc 编译器（编译为 WebAssembly）。当你拖入 .docx 文件，Pandoc 的 docx reader 会把 Word 样式映射为文档语义——Heading 1 变成一级标题、列表段落变成列表、表格网格变成抽象语法树中的表格节点。",
+            "随后 Markdown writer 遍历语法树，输出 GitHub Flavored Markdown：管道表格、围栏代码块、脚注和任务列表。因为映射走的是语义树而不是 HTML 启发式规则，嵌套结构的还原度远高于复制粘贴式转换器。",
+            "全部处理都发生在浏览器标签页里的后台 Worker 中。文档不会被上传——转换一份 50 MB 的报告时，你可以看到 Network 面板始终是空的。"
+          ]
+        },
+        {
+          "h2": "常见问题与解决办法",
+          "body": [
+            "旧版二进制 .doc 文件不受支持——请先用 Word 或 LibreOffice 打开并另存为 .docx。带密码的文件需要先解锁再转换。",
+            "图片会被提取到 .md 文件旁边的 media/ 文件夹。用 ZIP 下载可以把两者一起拿到；如果需要单个自包含文件（Obsidian 或某些 CMS 不喜欢外部资源），把图片模式切换为 base64 内嵌。",
+            "批注和修订没有 Markdown 对应物，会被平铺为普通文本。想要干净的结果，先在 Word 里接受或拒绝修订。公式会被简化为文本——数学密集的文档请改用 LaTeX 输出。",
+            "转换 CSV 或 TSV 时，Pandoc 把首行当表头并渲染成管道表格，正好是 GitHub 认识的格式。请保持选项面板中的 GFM 开关开启。"
+          ]
+        },
+        {
+          "h2": "谁在用这个页面",
+          "body": [
+            "把 Word 存档迁移进 Obsidian 或 Logseq 仓库的笔记用户——media/image1.png 约定让引用在文件进入仓库后依然有效。",
+            "把旧规格文档迁到 MkDocs、Docusaurus 或 GitHub Wiki 的文档团队，以及把 Word 草稿导出后发布到 Hugo、Jekyll、Astro 等静态站点生成器的博主。"
+          ]
+        },
+        {
+          "h2": "批量转换：面向 AI 与文档管线",
+          "body": [
+            "一次拖入多份 DOCX，每份文件独立排队、独立转换。ZIP 下载会把每份文档连同它的媒体文件放进各自文件夹，一批 Word 报告下载下来就能直接入库，而不是一堆需要重命名的 Markdown 文件。",
+            "面向检索或 LLM 工作流时，打开 LLM 优化选项输出单行段落，并开启 front matter 从文档属性带入标题、作者和日期。保持 GFM 开启，让表格以管道表格形式保留；这样输出可以直接按标题切块，而不必先修复换行。"
+          ]
+        },
+        {
+          "h2": "引用、参考文献与 CSL 样式",
+          "body": [
+            "如果你的 Word 文件带有 Zotero、EndNote 或 Mendeley 引用，Pandoc 会把它们识别为引用字段，并可解析成格式化的参考文献列表。在选项面板的 Pro 区域加入文献库——BibTeX（.bib）、CSL-JSON（.json）或 RIS（.ris）——以及可选的 CSL 样式（.csl）。正文中的 [@smith2020] 等标记会与文献库匹配，并自动生成 References 参考文献段。",
+            "引用处理由 citeproc 在同一个 WebAssembly 引擎内完成，文献库与样式文件同样不会离开浏览器。可以从 Zotero 样式库下载期刊对应的 CSL 样式；留空则使用默认 Chicago author-date。如果某个 key 无法解析，转换器现在会直接报错，而不是静默输出“smith2020?”。"
+          ]
+        },
+        {
+          "h2": "批量转换前先试一个样本",
+          "body": [
+            "用含标题、嵌套列表、数字表格的小 Word 试转；预览中逐项核对。含图片时下载 ZIP，而不只复制 Markdown；修订、文本框等内容请先在 Word 中检查。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "转换为 Markdown 常见问题",
+        "items": [
+          {
+            "q": "哪些格式可以转为 Markdown？",
+            "a": "14 种：docx、odt、epub、html、latex、rst、org、csv、tsv、mediawiki、docbook、opml、ipynb 以及 Markdown 本身。全部由 Pandoc 引擎处理——文档转换的事实标准。"
+          },
+          {
+            "q": "为什么用 Pandoc 而不是 Turndown 或 Mammoth？",
+            "a": "Pandoc 为每种格式提供真正的 reader——不是基于 HTML 的启发式转换。它直接理解 LaTeX 数学环境、EPUB 章节树、Org-mode 属性和 DocBook 语义。结果更干净，尤其是复杂文档。"
+          },
+          {
+            "q": "我的文件会被上传到服务器吗？",
+            "a": "永远不会。Pandoc 以 WebAssembly 二进制运行在你的浏览器内。转换过程中网络请求面板始终为空——文件不离开你的设备。"
+          },
+          {
+            "q": "图片能保留吗？",
+            "a": "能。docx、odt、epub 和 ipynb 的图片会被提取到 media/ 文件夹并在 Markdown 中引用。可以下载 ZIP 打包，或切换为 base64 内嵌模式以获得单文件自包含输出。"
+          },
+          {
+            "q": "能批量转换多个文件吗？",
+            "a": "能。一次拖入多个文件——排队逐个转换，各自显示状态。全部结果打包下载为 ZIP。"
+          },
+          {
+            "q": "支持 GFM（GitHub 风格 Markdown）吗？",
+            "a": "是的，默认开启 GFM——管道表格、删除线、任务列表和围栏代码块。关闭则输出严格 CommonMark。"
+          },
+          {
+            "q": "带引用的 Word 文档能转换并生成参考文献列表吗？",
+            "a": "可以。在 Pro 区域填入与引用 key 对应的文献库（BibTeX、CSL-JSON 或 RIS），可选再提供 CSL 样式。Pandoc 的 citeproc 会解析引用并在文末生成 References 段——全程在浏览器内完成，文献库不会被上传。"
+          },
+          {
+            "q": "支持哪些文献库与引用样式？",
+            "a": "支持 BibTeX（.bib）、CSL-JSON（.json）与 RIS（.ris）文献库，以及任意 CSL 1.0 样式（.csl），例如 APA、MLA、Chicago 或 Zotero 样式库中的特定期刊样式。RIS 文件的引用 key 取自 ID 字段。"
+          }
+        ]
+      }
+    },
+    "html": {
+      "slug": "to-html",
+      "label": "HTML",
+      "ext": ".html",
+      "meta": {
+        "title": "Word 转 HTML 在线转换器：免费，无需上传",
+        "description": "在浏览器内将 Word .docx 转为干净的 HTML，保留标题、表格、链接和脚注。HTML 与图片可打包 ZIP 下载，文件在本地处理。转换结果可直接粘贴到网站、邮件或内容管理系统，也可以先预览再决定下载哪些资源，无需安装 Office 或任何插件。"
+      },
+      "hero": {
+        "title": "Word 转 HTML 转换器",
+        "subtitle": "将 Word（.docx）转为 HTML，保留标题、链接、表格和脚注。预览转换结果后，可以将 HTML 和提取的图片一并下载。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "标题、表格、脚注、图片、修订痕迹"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落样式、母版页、内嵌媒体"
+        },
+        {
+          "ext": ".epub",
+          "label": "电子书 (epub)",
+          "note": "章节结构、书籍元数据、图片"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "标题、列表、表格、链接——真正的 HTML reader"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数学、环境、引文"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "指令、role、表格"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "标题、属性、抽屉块"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc 渲染为 GFM 管道表格"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "制表符分隔，渲染为管道表格"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "模板、链接、表格"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "文章、章节、媒体对象"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML 大纲",
+          "note": "嵌套大纲 → 标题层级"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter notebook",
+          "note": "代码 cell、输出、Markdown cell"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "转换是怎么工作的",
+          "body": [
+            "Pandoc 的 reader 先把文档解析成语义树，HTML writer 再把它序列化为干净的标准标记：真正的 h1–h6 标题、table 元素、带题注图片的 figure 元素、语义化的强调标签，而不是一堆内联样式。",
+            "转换后的 HTML 包含文档正文和结构。你可以在浏览器中打开 .html 文件，也可以将代码嵌入现有网页。",
+            "和本站所有转换一样，它在浏览器内的 WebAssembly Worker 中运行，文件始终留在你的设备上。"
+          ]
+        },
+        {
+          "h2": "常见问题与解决办法",
+          "body": [
+            "输出的 HTML 是刻意不带样式的——纯语义标记、没有 CSS。直接粘进 CMS，或套上你自己的样式表；需要内联样式的话在转换后加 class。",
+            "LaTeX 公式可以用 MathJax、KaTeX 或 MathML 渲染——转换前在选项面板里选好方式；如果目标系统自带公式渲染，也可以选纯文本保留。",
+            "围栏代码块由 Pandoc 按你选择的主题做语法高亮。图片以相对路径引用；从 docx 转换时请用 ZIP 下载，media/ 文件夹会随 HTML 一起打包。"
+          ]
+        },
+        {
+          "h2": "谁在用这个页面",
+          "body": [
+            "把排好版的 Word 内容粘进接受 HTML 的 CMS 编辑器的作者、把操作手册变成帮助中心文章的客服团队，以及把生成的文档片段嵌入 Web 应用或邮件简报的开发者。"
+          ]
+        },
+        {
+          "h2": "复制到 CMS 前检查 HTML",
+          "body": [
+            "Word 里的标题 1 应生成 HTML 标题标签，而不只是加粗放大。预览列表、链接、表格后复制源码；有图时下载 ZIP。Word 页眉页脚、分页和完整样式不会照搬，请另加网站样式。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "转换为 HTML 常见问题",
+        "items": [
+          {
+            "q": "下载的 HTML 包含什么？",
+            "a": "下载的文件包含文档正文的 HTML 代码，可以插入已有网页或粘贴到内容管理系统。如果 Word 文档带有图片，可下载 ZIP，一并保存 HTML 和图片。"
+          },
+          {
+            "q": "能将 Word 文档转为 HTML 吗？",
+            "a": "能。拖入 .docx 选择 HTML 输出，标题、表格、脚注、图片全部保留。结果是干净的语义化 HTML，不是 Word 的导出混乱。"
+          },
+          {
+            "q": "LaTeX 数学公式怎么处理？",
+            "a": "Pandoc 可将 LaTeX 数学渲染为 MathJax、KaTeX、MathML 或纯文本，在选项面板中选择渲染方式。"
+          },
+          {
+            "q": "支持语法高亮吗？",
+            "a": "支持。Pandoc 用所选主题高亮围栏代码块——pygments、kate、monochrome 等。"
+          }
+        ]
+      }
+    },
+    "rst": {
+      "slug": "to-rst",
+      "label": "reStructuredText",
+      "ext": ".rst",
+      "meta": {
+        "title": "转换为 reStructuredText — 免费 Pandoc 转换器（14 种格式）",
+        "description": "在浏览器内将 docx、odt、epub、html、latex 等转为干净的 reStructuredText。Pandoc WASM 引擎，100% 私密，不上传文件。输出可直接用于 Sphinx 文档项目，保留指令、角色、表格与代码块结构，适合 Python 项目与需要长期维护的技术文档。"
+      },
+      "hero": {
+        "title": "转换为 reStructuredText",
+        "subtitle": "将 14 种文档格式转为 Sphinx 可用的 reStructuredText。Pandoc 的 RST writer 处理指令、role 和表格——Python 文档项目的理想选择。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "标题、表格、脚注、图片、修订痕迹"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落样式、母版页、内嵌媒体"
+        },
+        {
+          "ext": ".epub",
+          "label": "电子书 (epub)",
+          "note": "章节结构、书籍元数据、图片"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "标题、列表、表格、链接——真正的 HTML reader"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数学、环境、引文"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "指令、role、表格"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "标题、属性、抽屉块"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc 渲染为 GFM 管道表格"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "制表符分隔，渲染为管道表格"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "模板、链接、表格"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "文章、章节、媒体对象"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML 大纲",
+          "note": "嵌套大纲 → 标题层级"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter notebook",
+          "note": "代码 cell、输出、Markdown cell"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "转换是怎么工作的",
+          "body": [
+            "Pandoc 的 RST writer 把文档树映射为 reStructuredText 的书写惯例：标题层级变成统一风格的下划线、无序列表变成短横线、定义列表保留结构，表格则按复杂度输出为 grid 或 simple 语法。",
+            "因为 writer 面向标准 RST，产物可以直接放进 Sphinx 项目——toctree、code-block 指令和 note 提示块都能无人工修整地通过编译。这是把 Word 规格文档搬进 Read the Docs 的最短路径。",
+            "转换完全在你的浏览器里通过 WebAssembly 完成，不上传任何内容。"
+          ]
+        },
+        {
+          "h2": "常见问题与解决办法",
+          "body": [
+            "RST 对标题下划线的要求比 Markdown 严格，但 Pandoc 生成的风格是一致的——如果你事后手工调整标题层级，注意下划线长度至少要与标题文字等长。",
+            "Word 内容本身不携带交叉引用语义，:ref:、:doc: 这类 role 不会替你生成——转换后再补。代码块可能需要在 code-block 指令后显式写语言，Pygments 才会高亮。",
+            "特别宽的 Word 表格可能超出 RST 可读的网格宽度；建议拆分表格，或事后把该节改写成 list-table。"
+          ]
+        },
+        {
+          "h2": "谁在用这个页面",
+          "body": [
+            "把需求文档和设计文档迁入 Sphinx 的 Python 团队、把 Wiki 导出搬到 Read the Docs 的维护者，以及为标准采用 docutils 而非 Markdown 的项目准备 reStructuredText 的技术写作者。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "转换为 RST 常见问题",
+        "items": [
+          {
+            "q": "输出兼容 Sphinx 吗？",
+            "a": "兼容。Pandoc 的 RST writer 产出标准 reStructuredText，Sphinx 直接处理——指令、role 和代码块都能工作。"
+          },
+          {
+            "q": "能将 Word 文档转为 RST 吗？",
+            "a": "能。拖入 .docx 选择 reStructuredText 输出，得到 Sphinx 可用的 .rst 文件。标题、表格、脚注全部保留。"
+          },
+          {
+            "q": "为什么用 RST 而不是 Markdown？",
+            "a": "RST 支持指令（.. note::、.. code-block::）、role（:ref:、:doc:）和扩展表格——Markdown 没有这些特性。它是 Python 和科学文档的标准。"
+          }
+        ]
+      }
+    },
+    "latex": {
+      "slug": "to-latex",
+      "label": "LaTeX",
+      "ext": ".tex",
+      "meta": {
+        "title": "Word 转 LaTeX 在线转换｜下载 .tex 文件",
+        "description": "在浏览器中将 Word（.docx）、Markdown 等文档转为 LaTeX。下载可编辑的 .tex 文件，在 Overleaf 或本地 TeX 编辑器中打开。标题、表格、脚注与公式会尽量保留原有结构，转换后可逐段核对再编译成 PDF，全程无需安装 TeX 环境或上传文件。"
+      },
+      "hero": {
+        "title": "Word 转 LaTeX",
+        "subtitle": "使用 Pandoc 将 Word 文档中的标题、表格、脚注和公式转为 LaTeX。下载可编辑的 .tex 源文件，检查后再编译。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word (docx)",
+          "note": "标题、表格、脚注、图片、修订痕迹"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice (odt)",
+          "note": "段落样式、母版页、内嵌媒体"
+        },
+        {
+          "ext": ".epub",
+          "label": "电子书 (epub)",
+          "note": "章节结构、书籍元数据、图片"
+        },
+        {
+          "ext": ".html",
+          "label": "HTML",
+          "note": "标题、列表、表格、链接——真正的 HTML reader"
+        },
+        {
+          "ext": ".tex",
+          "label": "LaTeX",
+          "note": "数学、环境、引文"
+        },
+        {
+          "ext": ".rst",
+          "label": "reStructuredText",
+          "note": "指令、role、表格"
+        },
+        {
+          "ext": ".org",
+          "label": "Org-mode",
+          "note": "标题、属性、抽屉块"
+        },
+        {
+          "ext": ".csv",
+          "label": "CSV",
+          "note": "Pandoc 渲染为 GFM 管道表格"
+        },
+        {
+          "ext": ".tsv",
+          "label": "TSV",
+          "note": "制表符分隔，渲染为管道表格"
+        },
+        {
+          "ext": ".mediawiki",
+          "label": "MediaWiki",
+          "note": "模板、链接、表格"
+        },
+        {
+          "ext": ".docbook",
+          "label": "DocBook",
+          "note": "文章、章节、媒体对象"
+        },
+        {
+          "ext": ".opml",
+          "label": "OPML 大纲",
+          "note": "嵌套大纲 → 标题层级"
+        },
+        {
+          "ext": ".ipynb",
+          "label": "Jupyter notebook",
+          "note": "代码 cell、输出、Markdown cell"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "转换是怎么工作的",
+          "body": [
+            "Pandoc 的 LaTeX writer 把文档树变成可编译的源码：Word 标题变成 section、subsection 命令，表格变成 tabular 环境，脚注变成 footnote 命令，强调文本变成 emph 调用。",
+            "从文档属性读到的标题、作者、日期会输出为 title、author、date 命令——在导言区加一行 maketitle 就能得到扉页。",
+            "转换在浏览器里完成——LaTeX 源码由 WebAssembly 引擎本地生成，不经过任何服务器。"
+          ]
+        },
+        {
+          "h2": "常见问题与解决办法",
+          "body": [
+            "如果文档包含非拉丁文字或中文，请用 xelatex 或 lualatex 编译而不是 pdflatex——pandoc 的输出是 UTF-8，需要支持 Unicode 的引擎。",
+            "图片以相对路径和 includegraphics 引用，编译时请把提取出的 media/ 文件夹放在 .tex 旁边，或者直接用同时打包两者的 ZIP 下载。",
+            "特别长的表格会输出为 longtable 以便跨页。表格超出列宽时，在模板里改用 tabularx 覆盖或调小字号。",
+            "需要引用文献时，把同一份 references.bib 通过 Pro 区的引用处理选项传入，cite 命令就能解析成参考文献。"
+          ]
+        },
+        {
+          "h2": "谁在用这个页面",
+          "body": [
+            "在 Word 里写论文初稿、需要 arXiv 或期刊可用的 LaTeX 骨架的研究者，把课堂笔记转成论文章节的学生，以及从基于 Word 的工具链生成 LaTeX 报告的工程师。"
+          ]
+        },
+        {
+          "h2": "编译前检查 .tex 源码",
+          "body": [
+            "保存 .tex 后核对特殊字符、引用、公式和图片路径。本工具输出 LaTeX 源码，不包含完整 TeX 排版环境。把导出的媒体文件放到源码对应路径，再在本机编译。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "转换为 LaTeX 常见问题",
+        "items": [
+          {
+            "q": "能将 Word 文档转为 LaTeX 吗？",
+            "a": "能。拖入 .docx 选择 LaTeX 输出。标题变成 \\section{}，表格变成 tabular，脚注变成 \\footnote{}。结果可被 pdflatex 或 xelatex 编译。"
+          },
+          {
+            "q": "数学公式怎么处理？",
+            "a": "完美处理。源文档中有 LaTeX 数学（如带 MathJax 的 HTML）时，Pandoc 保留数学环境。Word 的公式编辑器映射为 LaTeX 数学模式。"
+          },
+          {
+            "q": "能用于学术论文吗？",
+            "a": "能。Pandoc 的 LaTeX writer 产出干净可编译的 LaTeX，带正确的文档结构。加入自己的前言和参考文献即可出版级输出。"
+          }
+        ]
+      }
+    }
+  },
+  "pdfPage": {
+    "slug": "pdf-to-markdown",
+    "label": "PDF 转 Markdown",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDF 转 Markdown 在线转换｜提取表格和标题",
+      "description": "免费在线将带文本层的 PDF 转为 Markdown。可批量添加论文、报告等 PDF，预览提取的标题、列表和表格，核对多栏内容的阅读顺序后下载 .md 文件。转换在浏览器本地完成，扫描件可先用 OCR 识别文字；支持一次添加多个 PDF 并分别导出，适合论文、合同与报告的批量整理。"
+    },
+    "hero": {
+      "title": "PDF 转 Markdown",
+      "subtitle": "添加能选中文字的 PDF，转换后可下载 Markdown 文件。在预览中核对表格和多栏内容的阅读顺序。扫描件可使用 OCR 工具识别文字。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "文本型 PDF",
+        "note": "原生数字 PDF —— 报告、论文、规格书、发票"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混合型 PDF",
+        "note": "文本页正常转换；纯图片页标记需 OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "扫描型 PDF",
+        "note": "没有可提取的文本层：请使用图片/PDF OCR 工具。"
+      },
+      {
+        "ext": ".pdf",
+        "label": "多栏 PDF",
+        "note": "跨报纸式分栏重建正确阅读顺序"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "PDF 转 Markdown 是怎么工作的",
+        "body": [
+          "PDF 是打印格式而非文档格式 —— 它只记录坐标上的字形绘制，没有标题、段落或表格的概念。转换器必须从几何信息重建语义：字号映射为标题层级，对齐的矩形映射为表格单元格，栏位坐标映射为阅读顺序。",
+          "本页运行 pdf-inspector 引擎 —— 一个编译为 WebAssembly 的 Rust 解析器。它先对 PDF 分类（文本型 / 扫描型 / 混合型），通过 ToUnicode CMap 解码内嵌字体（含 CJK 中日韩），为多栏版面重建阅读顺序，从矩形和线格恢复表格结构，最后输出 GitHub 风格 Markdown。",
+          "所有处理都在浏览器标签页本地完成。PDF 永远不离开你的设备 —— 无上传、无账号、无服务端处理。"
+        ]
+      },
+      {
+        "h2": "获得最佳转换效果",
+        "body": [
+          "先在 PDF 阅读器里选取并复制一句话。扫描件请打开图片/PDF OCR，选择文档语言。混合型 PDF 转换后要查看提示中的页码，文本转换器可能只输出部分内容。",
+          "开启「LLM/AI 优化输出」选项会切换到 compact 档案：更少的冗余 token、单行段落、可用于引用定位的页码标记。把文档喂给 ChatGPT、Claude 或 RAG 管线时推荐开启。",
+          "实测中，Item / Qty 的简单网格转成了 Markdown 表格（Paper | 3）；“1. Review”下缩进的“a. Check totals”虽提取出来，却没有可靠地保留嵌套层级。使用前请对照原文核对列表缩进和表格行。"
+        ]
+      },
+      {
+        "h2": "谁在用 PDF 转 Markdown",
+        "body": [
+          "AI 工程师为 RAG 管线准备上下文 —— Markdown 结构为分块器提供天然边界，compact 档案降低每次请求的 token 成本。",
+          "研究人员和分析师把论文、财报和发票迁移到 Obsidian、Notion 或版本化的 docs-as-code 仓库 —— Markdown 可干净 diff，随处渲染。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF 转 Markdown 常见问题",
+      "items": [
+        {
+          "q": "我的 PDF 会上传到服务器吗？",
+          "a": "首次使用可能需要下载引擎或 OCR 语言数据。这是加载资源，文档本身仍在设备上处理，不会作为上传文件发送。"
+        },
+        {
+          "q": "能保留表格吗？",
+          "a": "规则网格表通常可以转成 Markdown 管道表格。合并单元格、跨页续表和缩进依赖推断，不保证准确，请逐行核对。"
+        },
+        {
+          "q": "能转换扫描版 PDF 吗？",
+          "a": "纯图片扫描件请使用本站图片/PDF OCR。它在浏览器内渲染页面并识别文字；文本转换器不会自动运行 OCR，可能需要识别的页面会有提示。"
+        },
+        {
+          "q": "支持多栏版面吗？",
+          "a": "支持。版面分析器从文本坐标重建逻辑阅读顺序，双栏学术论文和杂志式 PDF 都能按正确顺序输出。"
+        },
+        {
+          "q": "中文 PDF 效果如何？",
+          "a": "引擎内嵌了 CJK 字符映射（ToUnicode CMap），中日韩文本无需系统字体即可正确解码。"
+        },
+        {
+          "q": "能把 PDF 转成 HTML、RST 或 LaTeX 吗？",
+          "a": "可以。在转换器里选择输出格式 —— PDF 先转为 Markdown，再经 Pandoc 引擎转到目标格式，全程浏览器本地完成。"
+        },
+        {
+          "q": "能保留多级列表吗？",
+          "a": "通常能提取文字，但 PDF 的缩进不能可靠表示列表层级。发布前核对 Markdown 的缩进及预览。"
+        }
+      ]
+    }
+  },
+  "xlsxPage": {
+    "slug": "excel-to-markdown",
+    "label": "Excel 转 Markdown",
+    "ext": ".xlsx .xls",
+    "meta": {
+      "title": "Excel 转 Markdown —— 免费在线转换器（全部工作表 · 浏览器本地）",
+      "description": "在浏览器中将 Excel xlsx / xls 电子表格转换为干净的 Markdown 表格 —— 导出全部工作表、合并单元格自动展开、日期按 Excel 显示文本保留。SheetJS 引擎，100% 私密，零上传；无需安装 Excel，也无需逐张工作表手动复制，适合把财务表、数据清单和统计结果快速整理进文档或知识库。"
+    },
+    "hero": {
+      "title": "Excel 转 Markdown 转换器",
+      "subtitle": "拖入 .xlsx 或 .xls 工作簿，即可获得 GitHub 风格 Markdown 表格 —— 每张工作表以其名称作为标题导出，合并单元格自动展开，日期与数字完全按 Excel 显示内容保留。由 SheetJS 引擎驱动，全程在浏览器本地运行。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".xlsx",
+        "label": "Excel 工作簿（xlsx）",
+        "note": "Excel 2007+ 格式 —— 一次转换全部工作表"
+      },
+      {
+        "ext": ".xls",
+        "label": "旧版 Excel（xls）",
+        "note": "Excel 97–2003 二进制格式，完整支持"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "合并单元格",
+        "note": "展开为重复值 —— Markdown 表格没有合并语法"
+      },
+      {
+        "ext": ".xlsx",
+        "label": "公式",
+        "note": "转换为 Excel 中显示的计算结果"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "Excel 转 Markdown 的工作原理",
+        "body": [
+          "Excel 工作簿是复杂的二进制或 XML 包：多工作表、合并单元格区域、公式、日期序列号与显示格式。而 Markdown 表格刻意保持简单 —— 纯文本的行与列。好的转换器必须忠实地跨越这个鸿沟。",
+          "本页使用 SheetJS 社区版引擎读取工作簿：每张工作表按 Excel 实际显示的文本（如 1/15/26 这样的日期、货币、百分比）转换为行网格，合并区域展开后每个单元格都带上合并值，空表自动跳过。随后由 Pandoc 引擎一次性将网格转换为 GitHub 风格 Markdown 管道表格。",
+          "一切都在浏览器标签页本地运行。工作簿不会离开你的设备 —— 无上传、无账号、无服务器处理。SheetJS 库本身也只有在你真正拖入 Excel 文件时才会下载。"
+        ]
+      },
+      {
+        "h2": "多工作表、合并单元格与日期",
+        "body": [
+          "默认导出全部工作表，每张表前以其名称作为标题。如果只需要第一张表，在转换器面板中切换「工作表（Excel）」选项即可。",
+          "Markdown 表格语法无法表达合并单元格，因此转换器会把合并值复制到区域内的每个单元格 —— 横跨三列的「2026 年销售」标题会出现在全部三列中。这样表格保持矩形，可直接粘贴到 GitHub、Notion 和 Obsidian。",
+          "日期、时间与数字完全按 Excel 显示内容导出，而不是原始序列值 —— 你在电子表格中看到什么，Markdown 单元格里就是什么。"
+        ]
+      },
+      {
+        "h2": "谁在用 Excel 转 Markdown",
+        "body": [
+          "开发者与技术文档作者：把规格表、价格矩阵和功能对比从电子表格迁入 docs-as-code 仓库，Markdown 在 git 中 diff 清晰。",
+          "AI 工程师：把表格数据喂给 ChatGPT、Claude 或 RAG 管线 —— 管道表格是 LLM 解析最可靠的格式。开启「为 LLM / AI 优化」选项可获得紧凑输出。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Excel 转 Markdown 常见问题",
+      "items": [
+        {
+          "q": "我的 Excel 文件会上传到服务器吗？",
+          "a": "不会。SheetJS 引擎在你的浏览器标签页内运行，工作簿在本地解析。转换过程中 Network 面板看不到任何上传流量 —— 唯一的下载是库代码本身。"
+        },
+        {
+          "q": "合并单元格会怎么处理？",
+          "a": "Markdown 表格无法表达合并单元格，因此转换器会展开它们：合并区域内的每个单元格都会得到合并值。生成的表格保持矩形，在 GitHub、Notion 和 Obsidian 中都能正常渲染。"
+        },
+        {
+          "q": "公式会被转换吗？",
+          "a": "公式会导出为其最近一次计算结果 —— 与 Excel 单元格中显示的文本一致。公式本身（=SUM(A1:A10)）不会保留，因为 Markdown 没有公式语法。"
+        },
+        {
+          "q": "多工作表怎么处理？",
+          "a": "全部工作表一次转换，每张表前加工作表名称作为标题；空表自动跳过。如果只需要第一张表，在转换器面板中切换「工作表（Excel）」选项。"
+        },
+        {
+          "q": "日期和数字如何处理？",
+          "a": "完全按 Excel 显示内容处理 —— 显示为 1/15/26 或 ¥1,234.00 的单元格，会以同样的文本进入 Markdown 表格，而不是原始序列号。"
+        },
+        {
+          "q": "能把 Excel 转成 HTML、RST 或 LaTeX 吗？",
+          "a": "可以。在转换器中选择输出格式即可 —— 工作簿先变成 Markdown 表格网格，再由 Pandoc 引擎渲染为目标格式，全程在浏览器内完成。"
+        }
+      ]
+    }
+  },
+  "ocrTool": {
+    "languageLabel": "OCR 语言",
+    "dropTitle": "拖入图片或扫描版 PDF",
+    "dropHint": "支持 PNG、JPG、WebP、BMP、GIF、TIFF 或 PDF —— 支持多页 PDF",
+    "queued": "排队中…",
+    "loadingOcrEngine": "正在加载 OCR 引擎",
+    "renderingPage": "正在渲染第 {n} / {total} 页…",
+    "recognizingPage": "正在识别第 {n} / {total} 页…",
+    "converting": "正在转换输出…",
+    "downloadButton": "↓ 下载",
+    "preview": "预览识别结果",
+    "structureLabel": "输出布局",
+    "structureOn": "结构化（重建表格）",
+    "structureOff": "仅纯文本",
+    "structureHint": "结构化模式下，列间隙清晰的行会重建为 Markdown 表格；版面不明确时仍按普通文本行输出。若表格判断有误，可切回纯文本。",
+    "preprocessLabel": "图像预处理",
+    "preprocessHint": "灰度化 + 对比度拉伸，去除语法高亮等彩色干扰，同时保留抗锯齿，提升代码与彩色扫描件的识别准确率。",
+    "note": "首次使用会从 CDN 下载 OCR 语言数据（约 2–15 MB），之后由浏览器缓存。图片与 PDF 文件本身不会上传。"
+  },
+  "ocrPage": {
+    "slug": "image-to-markdown",
+    "label": "图片/PDF OCR 转 Markdown",
+    "ext": ".png .jpg .pdf",
+    "meta": {
+      "title": "图片和扫描 PDF 转 Markdown｜免费 OCR 识别",
+      "description": "在浏览器中识别图片和扫描 PDF 的文字，转为可编辑的 Markdown。选择文档语言后，即可预览并下载 .md 文件。识别过程完全在本地进行，图片不会上传，也无需注册或安装 OCR 软件；适合处理收据、截图、扫描合同与纸质资料，转换后可逐段校对再保存。"
+    },
+    "hero": {
+      "title": "图片和扫描 PDF 转 Markdown",
+      "subtitle": "添加图片或扫描 PDF，选择文档语言后开始 OCR 识别。核对结果后可下载 Markdown 文件。图片和 PDF 在你的设备上处理。",
+      "badge": "OCR · tesseract.js · 浏览器内运行 · 不上传"
+    },
+    "guide": [
+      {
+        "h2": "浏览器 OCR 的工作原理",
+        "body": [
+          "OCR（光学字符识别）把像素变成文字。识别效果取决于源文件的质量：扫描件、手机拍摄的文档照片、截图，各自带有不同程度的噪点、倾斜与模糊。",
+          "本页在本地运行两个引擎：扫描版 PDF 先由 pdf.js 逐页渲染到 canvas，再由编译为 WebAssembly 的 Tesseract 逐页（或逐张图片）识别。二者都运行在你的浏览器标签页内，所选文件全程不会上传。",
+          "识别结果会合并为一份 Markdown 文档。若输出格式选择 HTML、RST 或 LaTeX，这份 Markdown 会再交由 Pandoc 引擎转换为目标格式 —— 依然完全在你的设备上完成。"
+        ]
+      },
+      {
+        "h2": "如何获得准确的 OCR 结果",
+        "body": [
+          "扫描分辨率建议 300 DPI 以上，并尽量保持页面端正。分辨率过低与画面倾斜是识别错误的两大主因；引擎会把每页最长边渲染到最高 2200 像素，以保证足够的细节。",
+          "请选择与文档一致的语言。识别器一次只加载一种语言模型，若用错语种（例如用英语识别德语扫描件），错误率与处理时间都会上升。",
+          "结构化模式根据词框尝试还原对齐清楚的表格、标题和列表。复杂表单或列关系不明时，切换纯文本模式后手动整理，尤其要核对数字、姓名及编号。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "图片 / PDF OCR 常见问题",
+      "items": [
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "首次使用可能需要下载引擎或 OCR 语言数据。这是加载资源，文档本身仍在设备上处理，不会作为上传文件发送。"
+        },
+        {
+          "q": "支持哪些语言识别？",
+          "a": "英语、德语、法语、西班牙语、意大利语、葡萄牙语、简体中文与日语。在「OCR 语言」下拉框中选择与文档一致的语言可获得最佳准确率。"
+        },
+        {
+          "q": "能识别扫描版 PDF 吗？",
+          "a": "可以。多页 PDF 会逐页渲染并按顺序识别 —— 这正是「PDF 转 Markdown」页面会提示需要 OCR 的场景。"
+        },
+        {
+          "q": "会保留原始版式吗？",
+          "a": "无法原样保留版式。结构化模式可尝试还原简单表格和列表；纯文本模式不推断版面。合并单元格和多栏文档仍需人工核对。"
+        },
+        {
+          "q": "识别准确率如何？",
+          "a": "取决于源文件。清晰的 300 DPI 扫描件通常效果很好；模糊的手机照片或倾斜页面则需要人工修正。提高分辨率并使用正确语言，收益最大。"
+        }
+      ]
+    }
+  },
+  "pdfOutPage": {
+    "slug": "markdown-to-pdf",
+    "label": "Markdown 转 PDF",
+    "ext": ".pdf",
+    "meta": {
+      "title": "Markdown 转 PDF 在线转换｜粘贴文本或添加 .md",
+      "description": "粘贴 Markdown 或添加 .md 文件，在浏览器中转换。核对标题、表格和代码后，保存为可搜索的 PDF。输出支持调整页边距与分页，文字可选中、可复制，适合简历、报告与文档归档；全程无需上传，也不用安装 LaTeX 或 Office，适合日常文档输出。"
+    },
+    "hero": {
+      "title": "Markdown 转 PDF",
+      "subtitle": "粘贴 Markdown 或添加 .md 文件，转换后查看结果，再通过浏览器的打印窗口保存为可搜索的 PDF。",
+      "badge": "打印为 PDF · 文字可选中 · 浏览器内运行 · 不上传"
+    },
+    "guide": [
+      {
+        "h2": "保存 PDF 的步骤",
+        "body": [
+          "在下方粘贴 Markdown，或添加 .md、.markdown、.txt 文件。",
+          "粘贴后点击「转换」。在结果下方打开「预览输出」，检查标题、表格和代码块。",
+          "点击结果旁的「另存为 PDF」。在浏览器的打印窗口中选择 PDF 作为目标，并在保存前检查分页。"
+        ]
+      },
+      {
+        "h2": "保存前检查排版",
+        "body": [
+          "在标题、表格和代码块的前后留空行，方便工具识别 Markdown 结构。",
+          "在打印预览中检查宽表格和较长的代码行。横向纸张可以提供更多空间。",
+          "如果粘贴的内容包含外部图片链接，浏览器可能会请求这些图片。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Markdown 转 PDF 常见问题",
+      "items": [
+        {
+          "q": "PDF 里的文字真的可以选中吗？",
+          "a": "可以。PDF 由浏览器打印引擎从带样式的 HTML 生成，文本可选中、可搜索、可复制 —— 并非截图。"
+        },
+        {
+          "q": "PDF 文件保存在哪里？",
+          "a": "浏览器会打开打印对话框。目标选择「另存为 PDF」并选择文件夹，文件会直接写入该处。服务端不会保存任何内容。"
+        },
+        {
+          "q": "可以自定义纸张与页边距吗？",
+          "a": "可以，在打印对话框中设置纸张大小（A4、Letter 等）与页边距。转换器已默认应用 A4 与标题、表格、代码块的分页规则。"
+        },
+        {
+          "q": "Markdown 会上传吗？",
+          "a": "转换在浏览器中完成，Markdown 文件留在你的设备上。文档中的外部图片可能由浏览器发起请求。"
+        },
+        {
+          "q": "Markdown 中的图片会出现在 PDF 里吗？",
+          "a": "远程图片（https 链接）由浏览器请求，通常可以正常显示；相对路径的本地图片可能缺失，因为这里没有服务器。使用绝对图片地址最可靠。"
+        }
+      ]
+    }
+  },
+  "pdfDocxPage": {
+    "slug": "pdf-to-docx",
+    "label": "PDF 转 Word（docx）",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDF 转 Word 在线转换｜下载可编辑的 DOCX",
+      "description": "在浏览器中将可选中文字的 PDF 转为可编辑的 Word 文档。下载 .docx 后，可在 Word 或 LibreOffice 中核对版式和表格。转换会重建标题、列表与表格结构，扫描件需要先做 OCR；文件全程在本地处理，适合合同、报告与论文草稿的二次编辑。"
+    },
+    "hero": {
+      "title": "PDF 转 Word（DOCX）",
+      "subtitle": "将带文本层的 PDF 转为可编辑的 Word 文档，重建标题、列表和表格。打开 .docx 后请核对排版。文件在浏览器本地处理。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "文本型 PDF",
+        "note": "带真实文本层的原生数字 PDF —— 报告、合同、论文"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混合型 PDF",
+        "note": "文本页可转换；纯图片页会被标记为待 OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "扫描型 PDF",
+        "note": "无文本层 —— 自动识别并标记；请改用 OCR 页面"
+      },
+      {
+        "ext": ".pdf",
+        "label": "多栏 PDF",
+        "note": "导出前从坐标重建阅读顺序"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "如何将 PDF 转为 Word",
+        "body": [
+          "打开上方的转换工具并添加 PDF。如果能在阅读器里选中单个词语，说明 PDF 含有文本层。",
+          "选择 Word（.docx）作为输出格式，转换并下载文件。",
+          "用 Word、LibreOffice 或 Google 文档打开 .docx，对照原始 PDF 核对分页和复杂表格。"
+        ]
+      },
+      {
+        "h2": "PDF 转 Word 是怎么工作的",
+        "body": [
+          "PDF 以固定坐标存储绘制的字形 —— 它并不知道什么是段落、标题或表格。因此转为 Word 意味着要从几何信息恢复结构：字号成为标题层级，对齐的矩形成为表格单元格，栏位坐标决定阅读顺序。",
+          "两个引擎依次运行。pdf-inspector 解析器（Rust 编译为 WebAssembly）提取文本层并输出结构化 Markdown；随后 Pandoc 的 docx writer 把该 Markdown 变成真正的 Word 文件，包含标题样式、有序与无序列表以及表格对象。",
+          "一切都发生在你的浏览器标签页内。PDF 和生成的 .docx 永不接触服务器 —— 无上传、无账号、无排队任务。"
+        ]
+      },
+      {
+        "h2": "如何获得最佳的 Word 输出",
+        "body": [
+          "标题、段落、列表、链接、加粗与斜体片段以及简单的管道表格都会作为真正的 Word 样式保留下来，因此文档可立即编辑，并与 Word 自带的主题保持一致。",
+          "像素级页面版式不会被保留，也永远无法保留：Word 会用自己的字体、纸张尺寸和页边距重排文本。内容会正确，但分页会与原 PDF 不同。",
+          "带合并单元格的复杂表格由启发式算法恢复，因此转换后请通读表格行。扫描型 PDF 完全没有文本层 —— 引擎会识别它们并指向 OCR 页面，而不是输出一份空文档。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF 转 Word 常见问题",
+      "items": [
+        {
+          "q": "我的 PDF 会上传到服务器吗？",
+          "a": "首次使用可能需要下载引擎或 OCR 语言数据。这是加载资源，文档本身仍在设备上处理，不会作为上传文件发送。"
+        },
+        {
+          "q": "生成的 .docx 文件真的可以编辑吗？",
+          "a": "可以。Pandoc 写出的是标准的 Office Open XML 文档，带有真正的标题和列表样式，因此 Word、Google Docs 和 LibreOffice 都能直接编辑 —— 它不是被包裹在 Word 文件里的图片。"
+        },
+        {
+          "q": "版式会和 PDF 完全一致吗？",
+          "a": "不会。文本和结构会保留，但 Word 会用自带的字体和页边距重排内容，因此分页和精确位置会有差异。这是换取可编辑文件所付出的代价。"
+        },
+        {
+          "q": "能处理扫描型 PDF 吗？",
+          "a": "不能直接处理 —— 它们没有文本层。引擎会识别它们并建议改用 OCR 页面，后者会识别页面图像，而不是静默失败。"
+        },
+        {
+          "q": "可以改成输出 HTML 或 Markdown 吗？",
+          "a": "可以。同一条管线也支撑「PDF 转 Markdown」和「PDF 转 HTML」页面 —— PDF 总是先解析为 Markdown，再按你选择的格式写出。"
+        }
+      ]
+    }
+  },
+  "pdfHtmlPage": {
+    "slug": "pdf-to-html",
+    "label": "PDF 转 HTML",
+    "ext": ".pdf",
+    "meta": {
+      "title": "PDF 转 HTML 在线转换器：免费，无需上传",
+      "description": "免费在线将文本型 PDF 转为 HTML5，在浏览器本地重建标题、列表和表格。文件无需上传；扫描版 PDF 需要先做 OCR。输出的 HTML 可直接嵌入网站或邮件，保留基本结构与阅读顺序，转换后可预览再下载，适合内容迁移与网页发布，无需安装任何软件或插件。"
+    },
+    "hero": {
+      "title": "PDF 转 HTML 转换器",
+      "subtitle": "将能选中文字的 PDF 转为带标题、列表和表格的 HTML 页面。下载后，可在浏览器中打开并检查阅读顺序。"
+    },
+    "supportedFormats": [
+      {
+        "ext": ".pdf",
+        "label": "文本型 PDF",
+        "note": "数字 PDF —— 网络文章、报告、文档、规格说明"
+      },
+      {
+        "ext": ".pdf",
+        "label": "混合型 PDF",
+        "note": "文本页可转换；纯图片页会被标记为待 OCR"
+      },
+      {
+        "ext": ".pdf",
+        "label": "扫描型 PDF",
+        "note": "无文本层 —— 自动识别并标记；请改用 OCR 页面"
+      },
+      {
+        "ext": ".pdf",
+        "label": "多栏 PDF",
+        "note": "重建阅读顺序，使 HTML 以单一线性分栏输出"
+      }
+    ],
+    "guide": [
+      {
+        "h2": "如何在线将 PDF 转为 HTML",
+        "body": [
+          "1. 打开上方转换器，添加文本型 .pdf 文件，并选择 HTML 输出。可先在 PDF 阅读器里尝试选中文字；只有图片的扫描件需要先做 OCR。",
+          "2. 在浏览器本地转换文件。预览结果，对照原 PDF 检查标题层级、表格单元格和多栏文档的阅读顺序。",
+          "3. 下载 HTML 文件，在浏览器打开，或将内容用于 CMS。输出是可重排的语义化 HTML5，不保留原始页面定位，也不提取内嵌图片。"
+        ]
+      },
+      {
+        "h2": "PDF 转 HTML 是怎么工作的",
+        "body": [
+          "转换器不会照搬 PDF 内部的绘制指令，而是重建语义：pdf-inspector 解析器读取文本层，从字号推断标题，从表格线重建表格网格，并输出结构化 Markdown。",
+          "随后 Pandoc 的 HTML writer 把该 Markdown 变成语义化的 HTML5 —— h1 到 h6 标题、段落、有序与无序列表、引用块、代码块和表格 —— 因此结果是真正的网页，而不是一堆定位的方块。",
+          "输出是可保存、可托管的独立 HTML，也可粘贴进 CMS。由于解析在标签页内的 WebAssembly 中完成，PDF 永不上传。"
+        ]
+      },
+      {
+        "h2": "何时使用 PDF 转 HTML",
+        "body": [
+          "结构优先：标题层级、列表、链接、引用块和表格都被正确标记，这正是搜索引擎和屏幕阅读器所需要的。",
+          "把仅有 PDF 的文章搬到网上的发布方，以及从规格说明中提取内容以搭建文档站点的文档团队，得到的都是可索引、可链接、可自适应的页面，而不是一个静态文件。",
+          "文本内容完整且可选中，但 PDF 中内嵌的图片不会被提取 —— 本页是文本优先的转换器，因此面对图片较多或扫描型文档时，请配合 OCR 页面使用。"
+        ]
+      },
+      {
+        "h2": "用于网站时先检查一段正文和表格",
+        "body": [
+          "使用可选中文字的 PDF，核对 HTML 标题顺序和表格单元格。测试的 Item/Qty 网格先转成 Markdown 表，再交给 Pandoc 输出 HTML。不保证原页坐标或提取嵌入照片。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "PDF 转 HTML 常见问题",
+      "items": [
+        {
+          "q": "生成的 HTML 是语义化的，还是只是一张文字表？",
+          "a": "是语义化的。Pandoc 写出真正的 HTML5 元素 —— 标题、段落、列表、表格和代码块 —— 而不是绝对定位的 div，因此这些标记对浏览器、爬虫和辅助技术都有意义。"
+        },
+        {
+          "q": "PDF 中的图片会包含吗？",
+          "a": "OCR 识别图片中的文字，不会提取 PDF 中的原始嵌入图片。整页是图片时可使用独立 OCR 工具，识别后核对结果。"
+        },
+        {
+          "q": "文件会上传到某处吗？",
+          "a": "首次使用可能需要下载引擎或 OCR 语言数据。这是加载资源，文档本身仍在设备上处理，不会作为上传文件发送。"
+        },
+        {
+          "q": "可以改成输出 Word 或 Markdown 吗？",
+          "a": "可以。「PDF 转 Word」和「PDF 转 Markdown」页面运行的是完全相同的管线 —— 先解析为 Markdown，再写出你选择的格式。"
+        },
+        {
+          "q": "能处理扫描型 PDF 吗？",
+          "a": "不能 —— 它们没有文本层，因而没有可标记的内容。引擎会识别它们并引导你走 OCR 路线。"
+        }
+      ]
+    }
+  },
+  "scenarioPages": {
+    "chatgpt-to-pdf": {
+      "slug": "chatgpt-to-pdf",
+      "label": "ChatGPT 转 PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "ChatGPT 对话转 PDF｜保存回答和聊天记录",
+        "description": "将 ChatGPT 回答或选定的聊天消息保存为可搜索的 PDF。复制文字并粘贴到转换器，核对打印预览后保存。你可以把多轮对话按顺序合并成一份文档，并补上发言人名称与时间；适合归档研究记录、会议准备与学习笔记，全程本地处理不上传，无需安装任何软件。"
+      },
+      "hero": {
+        "title": "ChatGPT 回答和对话转 PDF",
+        "subtitle": "可以保存一条回答，也可以把多条消息合在一份 PDF 里。按对话顺序粘贴，需要时补上发言人。"
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "粘贴的 Markdown",
+          "note": "直接在转换器里粘贴文本。"
+        },
+        {
+          "ext": ".md",
+          "label": "Markdown 文件",
+          "note": "添加已有的 .md 或 .markdown 文件。"
+        },
+        {
+          "ext": ".txt",
+          "label": "纯文本文件",
+          "note": "添加包含要保存的消息或笔记的 .txt 文件。"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "保存 PDF 的步骤",
+          "body": [
+            "复制一条回答或要保留的消息，按对话顺序粘贴。消息之间留一行空白。",
+            "粘贴后点击「转换」。在结果下方打开「预览输出」，检查标题、表格和代码块。",
+            "点击结果旁的「另存为 PDF」。在浏览器的打印窗口中选择 PDF 作为目标，并在保存前检查分页。"
+          ]
+        },
+        {
+          "h2": "保存前检查排版",
+          "body": [
+            "在标题、表格和代码块的前后留空行，方便工具识别 Markdown 结构。",
+            "在打印预览中检查宽表格和较长的代码行。横向纸张可以提供更多空间。",
+            "如果粘贴的内容包含外部图片链接，浏览器可能会请求这些图片。"
+          ]
+        },
+        {
+          "h2": "只输出你选择保存的内容",
+          "body": [
+            "复制想保留的回答或 artifact，粘贴到 Markdown 转换器预览。代码或宽表超出页宽时先调整，或者在打印对话框中选择合适纸张。工具不会登录账号或自动读取私有聊天记录。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "ChatGPT 转 PDF 常见问题",
+        "items": [
+          {
+            "q": "能保存整个 ChatGPT 历史记录吗？",
+            "a": "PDF 包含你粘贴的消息。要保存一段对话，复制所需部分，转换前检查消息顺序。"
+          },
+          {
+            "q": "标题、表格和代码能保留格式吗？",
+            "a": "如果粘贴的文本包含相应的 Markdown 语法，标题、表格和代码块会按对应格式显示。"
+          },
+          {
+            "q": "输入的内容会发送到服务器吗？",
+            "a": "转换在浏览器中完成，Markdown 文件留在你的设备上。文档中的外部图片可能由浏览器发起请求。"
+          },
+          {
+            "q": "PDF 里的文字真的可以选中吗？",
+            "a": "可以。PDF 由浏览器打印引擎从带样式的 HTML 生成，文本可选中、可搜索、可复制 —— 并非截图。"
+          }
+        ]
+      }
+    },
+    "claude-to-pdf": {
+      "slug": "claude-to-pdf",
+      "label": "Claude 转 PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "Claude 转 PDF｜保存回答和文本 Artifact",
+        "description": "将 Claude 回答或 Markdown Artifact 保存为可搜索的 PDF。粘贴文字或添加 .md 文件，核对结果后保存。输出保留标题、列表、表格与代码块，文字可选中、可复制；适合归档长回答、设计文档与技术笔记，转换在浏览器本地完成，无需上传或注册。"
+      },
+      "hero": {
+        "title": "Claude 回答和 Artifact 转 PDF",
+        "subtitle": "复制 Claude 的回答或 Artifact 中的文本，转换成可以搜索、选中和复制文字的 PDF。"
+      },
+      "supportedFormats": [
+        {
+          "ext": "Markdown",
+          "label": "粘贴的 Markdown",
+          "note": "直接在转换器里粘贴文本。"
+        },
+        {
+          "ext": ".md",
+          "label": "Markdown 文件",
+          "note": "添加已有的 .md 或 .markdown 文件。"
+        },
+        {
+          "ext": ".txt",
+          "label": "纯文本文件",
+          "note": "添加包含要保存的消息或笔记的 .txt 文件。"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "保存 PDF 的步骤",
+          "body": [
+            "复制回答或 Artifact 中的文字。如果手头已有 Markdown 文件，也可以直接添加到转换器。",
+            "粘贴后点击「转换」。在结果下方打开「预览输出」，检查标题、表格和代码块。",
+            "点击结果旁的「另存为 PDF」。在浏览器的打印窗口中选择 PDF 作为目标，并在保存前检查分页。"
+          ]
+        },
+        {
+          "h2": "保存前检查排版",
+          "body": [
+            "在标题、表格和代码块的前后留空行，方便工具识别 Markdown 结构。",
+            "在打印预览中检查宽表格和较长的代码行。横向纸张可以提供更多空间。",
+            "如果粘贴的内容包含外部图片链接，浏览器可能会请求这些图片。"
+          ]
+        },
+        {
+          "h2": "只输出你选择保存的内容",
+          "body": [
+            "复制想保留的回答或 artifact，粘贴到 Markdown 转换器预览。代码或宽表超出页宽时先调整，或者在打印对话框中选择合适纸张。工具不会登录账号或自动读取私有聊天记录。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Claude 转 PDF 常见问题",
+        "items": [
+          {
+            "q": "哪些 Claude Artifact 可以这样保存？",
+            "a": "可以处理文本或 Markdown 类型的 Artifact。对于交互式 Artifact，可以提取其中的文字或源代码作为转换内容。"
+          },
+          {
+            "q": "标题、表格和代码能保留格式吗？",
+            "a": "如果粘贴的文本包含相应的 Markdown 语法，标题、表格和代码块会按对应格式显示。"
+          },
+          {
+            "q": "输入的内容会发送到服务器吗？",
+            "a": "转换在浏览器中完成，Markdown 文件留在你的设备上。文档中的外部图片可能由浏览器发起请求。"
+          },
+          {
+            "q": "可以自定义纸张与页边距吗？",
+            "a": "可以，在打印对话框中设置纸张大小（A4、Letter 等）与页边距。转换器已默认应用 A4 与标题、表格、代码块的分页规则。"
+          }
+        ]
+      }
+    },
+    "resume-to-pdf": {
+      "slug": "resume-to-pdf",
+      "label": "简历转 PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "简历转 PDF —— 把 Markdown 简历转成干净的 PDF",
+        "description": "把 Markdown 或纯文本简历转成可搜索、可复制文字的单栏 PDF。粘贴内容或添加简历文件，预览工作经历、教育背景和技能板块，在浏览器打印窗口检查 A4 分页后保存。简历在本地转换，无需上传或注册，也支持从 Markdown 文件批量生成不同岗位的版本。"
+      },
+      "hero": {
+        "title": "简历转 PDF",
+        "subtitle": "把 Markdown 简历转成干净、兼容 ATS 的 PDF。标题映射为各板块，列表保持整洁，打印版式已预设为 A4 —— 全部在本地完成。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Markdown 简历",
+          "note": "用标题划分板块、项目符号写成就、加粗突出强调"
+        },
+        {
+          "ext": ".txt",
+          "label": "纯文本简历",
+          "note": "粘贴现有文本；添加标题行来引出各板块标题"
+        },
+        {
+          "ext": ".md",
+          "label": "多页简历",
+          "note": "较长的经历会自动分页，标题与内容保持在一起"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "打造一份干净的简历 PDF",
+          "body": [
+            "用 Markdown 撰写简历：用标题写工作经历、教育背景和技能，用项目符号列表写成就，用加粗突出职位和量化指标。Markdown 让你专注于措辞，而不用和文字处理器的版式较劲。",
+            "把它粘贴到转换器并查看预览。标题、间距和项目符号对齐保持一致，你可以精简措辞，直到页数合适为止。",
+            "用 A4 纵向打印为 PDF —— 求职的标准。输出是真正的文本，因此申请人跟踪系统能解析你的姓名、职位和日期。"
+          ]
+        },
+        {
+          "h2": "为什么这里纯文本胜过设计工具",
+          "body": [
+            "许多简历生成器会导出图片或多栏版式，申请人跟踪系统难以读取。基于文本的单栏 PDF 能被可靠解析，这正是让你进入候选名单的关键。",
+            "把源文件保留为 Markdown，意味着下一次投递只需五分钟微调，而不是彻底重排版 —— 换掉简介、调整一条项目符号、再次打印。",
+            "无需账号、无需上传、无水印。你的简历全程留在你的设备上。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "简历转 PDF 常见问题",
+        "items": [
+          {
+            "q": "PDF 能被申请人跟踪系统（ATS）读取吗？",
+            "a": "可以。该 PDF 由单栏中的真实文本生成，这是 ATS 软件解析最可靠的版式 —— 不同于截图式的导出。"
+          },
+          {
+            "q": "我的简历会上传吗？",
+            "a": "不会。转换和打印完全在你的浏览器中完成；文件永不离开你的设备。"
+          },
+          {
+            "q": "如何控制间距和页数？",
+            "a": "撰写紧凑的 Markdown 并查看预览。纸张大小和页边距可在打印对话框中调整，因此你可以在留白和保持单页之间取得平衡。"
+          },
+          {
+            "q": "可以放入照片或图标吗？",
+            "a": "Markdown 中引用的远程图片由浏览器请求，通常可以显示；相对本地路径可能缺失，因为这里没有服务器。不过大多数兼容 ATS 的简历本来就不放照片。"
+          }
+        ]
+      }
+    },
+    "report-to-pdf": {
+      "slug": "report-to-pdf",
+      "label": "报告转 PDF",
+      "ext": ".pdf",
+      "meta": {
+        "title": "报告转 PDF —— 把 Markdown 报告转成适合打印的 PDF",
+        "description": "在浏览器中把 Markdown 报告变成适合打印、文字可选的 PDF。表格、标题和代码保持完整 —— 本地导出，不上传、免注册。你可以先预览分页效果，再调整页边距与标题层级，适合周报、分析文档与项目总结的正式交付，无需安装排版软件，导出前可先预览整体效果。"
+      },
+      "hero": {
+        "title": "报告转 PDF",
+        "subtitle": "把 Markdown 报告、分析和文档转成带真实表格、可导航标题和可选中文字的打印就绪 PDF —— 在你的浏览器中本地生成。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".md",
+          "label": "Markdown 报告",
+          "note": "标题成为 PDF 大纲条目；管道表格成为带边框的表格"
+        },
+        {
+          "ext": ".md",
+          "label": "AI 生成的分析",
+          "note": "粘贴 ChatGPT 或 Claude 生成的报告 —— 它本身就是 Markdown"
+        },
+        {
+          "ext": ".txt",
+          "label": "草稿笔记",
+          "note": "粘贴粗略文本，添加小节标题赋予其报告结构"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "从 Markdown 报告到 PDF",
+          "body": [
+            "结构决定最终 PDF 的可读性：用嵌套标题划分章节和小节，让读者获得清晰的大纲，并用管道表格呈现数字或对比。",
+            "把 Markdown 粘贴到转换器并查看预览 —— 表格边框、代码块和标题间距都会按打印时的样子呈现。",
+            "从打印对话框另存为 PDF。标题不与后一段落分离，表格和代码块也不会被拆到两页，因此文档读起来很顺畅。"
+          ]
+        },
+        {
+          "h2": "无需出版工具链即可打印就绪",
+          "body": [
+            "获得专业的 PDF 并不需要 LaTeX、无头浏览器或构建管线：本页应用 A4 打印样式表，由浏览器自身的引擎完成渲染。",
+            "由于输出是文本，报告保持可搜索，审阅者可以引用或批注 —— 否则这些内容会被困在截图里。",
+            "宽表格在横向或较小页边距下最好看，两者在打印对话框中都是一项设置。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "报告转 PDF 常见问题",
+        "items": [
+          {
+            "q": "表格和图表会保留吗？",
+            "a": "Markdown 管道表格变成带边框的表格并保持在单页内，代码块保持等宽。通过绝对 URL 引用的图表图片通常可以显示，而相对本地路径可能缺失。"
+          },
+          {
+            "q": "会有大纲或书签吗？",
+            "a": "在大多数 PDF 阅读器中，标题会成为可跳转的大纲条目 —— 这正是结构化 Markdown 在长报告中显价值的原因。"
+          },
+          {
+            "q": "我的报告会上传到服务器吗？",
+            "a": "不会。Pandoc 以 WebAssembly 形式在你的浏览器中运行，打印步骤也在本地；没有任何数据离开你的设备。"
+          },
+          {
+            "q": "可以改为把报告发布为网页吗？",
+            "a": "可以 —— 使用「Markdown 转 HTML」转换器获得干净的语义化 HTML，或从同一源文件保留两种输出。"
+          }
+        ]
+      }
+    },
+    "word-to-obsidian": {
+      "slug": "word-to-obsidian",
+      "label": "Word → Obsidian",
+      "ext": ".md",
+      "meta": {
+        "title": "Word 转 Obsidian Markdown 转换器 — 免费、本地、不上传",
+        "description": "把 Word .docx 文件转换成 Obsidian 可直接使用的 Markdown：相对图片路径、ATX 标题，可选 YAML front matter。全程在浏览器本地运行，文件不上传。"
+      },
+      "hero": {
+        "title": "Word 转 Obsidian Markdown 转换器",
+        "subtitle": "把 .docx 变成知识库里的整洁笔记：相对图片路径、供大纲面板使用的 ATX 标题，以及从文档属性生成的可选 YAML front matter。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word 文档",
+          "note": "标题、列表、表格、链接与行内格式映射为标准 Markdown"
+        },
+        {
+          "ext": ".docx",
+          "label": "整库笔记",
+          "note": "一次拖入多个文件——每个文件各自生成 .md 与 media/ 目录，打包为 ZIP"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice 或 Google Docs 导出",
+          "note": "保存为 .docx 或 .odt 都可以，使用同一个 Pandoc 引擎"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "让 Markdown 适配 Obsidian 的要点",
+          "body": [
+            "Obsidian 读取标准 Markdown 文件，所以差别都在细节上：把图片放在笔记旁边并用相对路径引用，使用 ATX 标题让大纲面板正常工作；如果希望在笔记顶部写标签、别名或日期，再开启 YAML front matter。",
+            "在选项面板中选择 图片 → 单独文件、标题样式 ATX，并开启 YAML front matter，即可把 .docx 属性里的标题、作者和创建日期带到文件顶部。表格、任务列表和围栏代码块保持 GitHub Flavored Markdown 形式，阅读视图可直接渲染。",
+            "Word 独有的内容——文本框、SmartArt、修订记录和公式——在 Markdown 里没有对应语法，会被简化或丢弃。如果这些内容重要，请手动迁移。"
+          ]
+        },
+        {
+          "h2": "把已有的 Word 文档库搬进知识库",
+          "body": [
+            "先转换一个文件，在 Obsidian 中打开，确认图片能正常显示、标题出现在大纲里。再把其余文件一次性批量转换：下载的压缩包为每个文档保留独立目录和 media/ 子目录，文件名不会互相覆盖。",
+            "可以在转换前设置好知识库目录，也可以在完成后移动笔记——两种方式都可行，因为图片引用是相对于笔记文件的，而不是绝对路径。",
+            "标准 Markdown 链接仍然是标准链接。要变成 [[双链]]，请使用 Obsidian 自带的转换命令或查找替换；转换器无法猜测哪些词该加链接。"
+          ]
+        },
+        {
+          "h2": "机密笔记始终留在本机",
+          "body": [
+            "Pandoc 以 WebAssembly 运行在浏览器标签页里。没有上传接口、没有账号，也没有可读的留存政策，因为文件从未离开这台机器。",
+            "你可以自行验证：打开网络面板，转换一个文档并观察请求列表。引擎只加载一次；转换过程本身不会产生携带文档内容的请求。",
+            "因为不上传，所以在受限的内网机器上或引擎加载完成后离线状态下，同一页面依然可用。"
+          ]
+        },
+        {
+          "h2": "放进 Obsidian 前核对图片路径",
+          "body": [
+            "把 .md 和 media 目录一起解压到库中的测试文件夹。如果文中是 media/photo.png，就保持该路径或主动修改链接。切到阅读视图确认图片，再移动一次笔记检查链接；含文本框等复杂内容时保留 Word 原件。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word 转 Obsidian 常见问题",
+        "items": [
+          {
+            "q": "图片在 Obsidian 里还能正常显示吗？",
+            "a": "可以，只要笔记保留 media 目录。在选项中选择单独文件，解压后把 .md 和 media/ 目录放在同一个知识库文件夹里，相对路径即可生效。"
+          },
+          {
+            "q": "会自动生成 [[双链]] 吗？",
+            "a": "不会。原有链接会变成标准 Markdown 链接。要用 Obsidian 自带的链接转换命令或查找替换，才能改成双链。"
+          },
+          {
+            "q": "能生成标签和日期用的 YAML front matter 吗？",
+            "a": "转换器可以写入包含标题、作者和创建日期的 YAML 块，这些信息取自文档属性。标签和别名请在 Obsidian 里补充，它们与具体知识库相关。"
+          },
+          {
+            "q": "知识库有大小限制吗？",
+            "a": "没有配额，也没有文件数量限制：转换在你的浏览器里完成，唯一限制是设备内存。超大文档分批转换会更快。"
+          },
+          {
+            "q": "可以离线使用吗？",
+            "a": "可以。页面和 WebAssembly 引擎加载完成后，断网也能完成转换。"
+          }
+        ]
+      }
+    },
+    "word-to-notion": {
+      "slug": "word-to-notion",
+      "label": "Word → Notion",
+      "ext": ".md",
+      "meta": {
+        "title": "Word 转 Notion Markdown 转换器 — 免费、本地、无需注册",
+        "description": "把 Word .docx 转换成可直接粘贴进 Notion 的 Markdown。标题、表格和代码块在导入后依然保留——全程在浏览器本地转换。"
+      },
+      "hero": {
+        "title": "Word 转 Notion Markdown 转换器",
+        "subtitle": "Word 文件直接粘进 Notion 往往格式很乱。先把 .docx 转成 Markdown，再粘贴结果，标题、表格、列表和代码都会成为 Notion 原生区块。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word 文档",
+          "note": "标题变成 Notion 标题区块；管道表格变成 Notion 表格"
+        },
+        {
+          "ext": ".docx",
+          "label": "多个文档",
+          "note": "批量转换后得到 ZIP，每个文件一个 .md 及对应图片"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice 或 Google Docs 导出",
+          "note": ".docx 与 .odt 都走同一个 Pandoc 引擎"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "为什么粘贴进 Notion 前先转换",
+          "body": [
+            "从 Word 粘贴富文本通常会带上字体栈、行内颜色和错乱的表格。Markdown 体积更小、行为更可预测：Notion 会把它的语法解析成原生区块，标题就是标题区块，而不是一段带样式的文字。",
+            "保持 GitHub Flavored Markdown 开启，表格、删除线和任务列表才能映射到 Notion 的对应结构；标题使用 ATX 样式，层级才能被正确识别。",
+            "长文档建议分段粘贴。Notion 编辑器对几百个区块的处理远好于一次性塞进一整本书。"
+          ]
+        },
+        {
+          "h2": "图片、嵌套与代码块",
+          "body": [
+            "Notion 无法读取粘贴文本中的本地路径，所以图片需要在粘贴后重新上传。ZIP 里的 media/ 目录按原顺序保留了原图，这一步会快很多。",
+            "围栏代码会变成 Notion 代码区块，代码块标记里的语言也会保留，高亮照常生效。嵌套列表会作为嵌套区块导入；层级很深的 Word 大纲可能被压平一层，粘贴后检查前几节。",
+            "表格需要表头行才能变成真正的 Notion 表格——转换后的 Word 表格保留了表头，这也是走 Markdown 比直接导入 .docx 更可靠的原因。"
+          ]
+        },
+        {
+          "h2": "默认不上传",
+          "body": [
+            "一切都在浏览器里运行，Pandoc 编译为 WebAssembly。文件不会上传，草稿、客户笔记和内部文档都留在你的设备上。",
+            "引擎加载完成后，离线也能转换——在受限网络环境下很有用。"
+          ]
+        },
+        {
+          "h2": "导入 Notion 前先试一份",
+          "body": [
+            "拿含标题、待办事项和两列表格的小 Word，转为 Markdown 后使用 Notion 的 Markdown 导入，核对标题是否变成独立块、数据是否在对应列。如果相对图片路径无法导入，就单独复制媒体。不要期望 Word 批注、分页和页边距会直接变成 Notion 数据库属性。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word 转 Notion 常见问题",
+        "items": [
+          {
+            "q": "可以把 .docx 直接导入 Notion 吗？",
+            "a": "Notion 自带 .docx 导入器，但复杂格式常常变成带样式的文字。Markdown 体积更小、结果可预测，你能在进入工作区前先检查一遍。"
+          },
+          {
+            "q": "表格能保留吗？",
+            "a": "当表格是带表头的标准 Markdown 管道表格时，会变成 Notion 表格。Markdown 不支持合并单元格，合并会被展开。"
+          },
+          {
+            "q": "图片会怎样？",
+            "a": "请选择单独的图片文件：ZIP 中每个文档对应一个 media/ 目录。Notion 不读取本地路径，粘贴后需要重新附上图片。"
+          },
+          {
+            "q": "文档会被上传吗？",
+            "a": "不会。转换在浏览器中用 WebAssembly 版 Pandoc 完成，没有服务器，也不需要账号。"
+          },
+          {
+            "q": "免费版 Notion 能用吗？",
+            "a": "可以。输出是纯 Markdown，任何 Notion 套餐都能用，其他 Markdown 编辑器也一样。"
+          }
+        ]
+      }
+    },
+    "word-to-github-readme": {
+      "slug": "word-to-github-readme",
+      "label": "Word → README",
+      "ext": ".md",
+      "meta": {
+        "title": "Word 转 GitHub README Markdown — 免费 .docx 转换器",
+        "description": "把 Word 文档转换成适合 README 的 GitHub Flavored Markdown：管道表格、任务列表、围栏代码和标题锚点。不上传，全程在浏览器运行。"
+      },
+      "hero": {
+        "title": "Word 转 GitHub README Markdown 转换器",
+        "subtitle": "把 .docx 规格书、手册或更新日志变成可直接提交的 README Markdown，表格、任务列表和代码块都能正常渲染。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "规格书或手册",
+          "note": "标题、列表、表格和代码转换为 GitHub Flavored Markdown"
+        },
+        {
+          "ext": ".docx",
+          "label": "多个文件",
+          "note": "批量转换后得到 ZIP，每个文档一个 .md 及图片"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice 或 Google Docs 导出",
+          "note": ".docx 与 .odt 使用同一个 Pandoc 引擎"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "README 用的 Markdown 就是 GFM",
+          "body": [
+            "GitHub 渲染的是 GFM：管道表格、任务列表、删除线、带语言高亮的围栏代码，以及自动生成的标题锚点。请在选项面板开启 GFM——关闭时纯 Markdown writer 可能退回 GitHub 不渲染的表格写法。",
+            "标题使用 ATX 样式，GitHub 生成的锚点才可预测，便于做目录；顶部保留一个 H1。仓库 README 通常让仓库名充当标题，所以可以直接从简短描述和第一个 H2 开始。",
+            "相对图片路径很关键：把解压出来的 media/ 目录和 README.md 一起提交，否则 GitHub 会显示图片加载失败。"
+          ]
+        },
+        {
+          "h2": "从 Word 手册到可维护的 README",
+          "body": [
+            "长 Word 文档里有封面页、修订表和手工目录，这些放进 README 都不合适。先转换，再删掉仓库不需要的内容——改 Markdown 比在 Word 里排两遍版更快。",
+            "Word 里的代码示例通常只是等宽样式的文字，不是代码块。转换后会变成普通段落：用三个反引号包起来并加上语言标记，GitHub 才会高亮。",
+            "站内跳转链接需要使用 GitHub 的锚点格式（小写、连字符）。标题文字会原样保留，但锚点由 GitHub 生成，保留的少量链接记得核对。"
+          ]
+        },
+        {
+          "h2": "未发布的文档也安全",
+          "body": [
+            "转换完全在浏览器里进行，文件不会上传。当文档描述尚未发布的功能、内部 API 或安全相关工作时，这一点尤其重要。",
+            "引擎就是命令行版的同一个 Pandoc，所以得到的 Markdown 与本地执行 pandoc -f docx -t gfm 的结果一致。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word 转 README 常见问题",
+        "items": [
+          {
+            "q": "输出是 GFM 还是普通 Markdown？",
+            "a": "两种都支持。做 README 时请保持 GFM 开启：GitHub 渲染的就是管道表格、任务列表和围栏代码。"
+          },
+          {
+            "q": "表格在 GitHub 上能正常显示吗？",
+            "a": "能，前提是开启 GFM 且表格带表头行。转换后的 Word 表格保留了表头，因此会渲染为 GitHub 表格。"
+          },
+          {
+            "q": "可以一次转换多个文档吗？",
+            "a": "可以。拖入多个 .docx，下载的 ZIP 中每个文档对应一个 .md 及图片。"
+          },
+          {
+            "q": "图片会一起打包吗？",
+            "a": "选择单独文件后，ZIP 中每个文档都有 media/ 目录。把它和 README.md 一起提交，相对路径才能生效。"
+          },
+          {
+            "q": "文档会被上传到服务器吗？",
+            "a": "不会。所有处理都在浏览器本地完成，Pandoc 以 WebAssembly 运行。"
+          }
+        ]
+      }
+    },
+    "word-to-hugo": {
+      "slug": "word-to-hugo",
+      "label": "Word → Hugo",
+      "ext": ".md",
+      "meta": {
+        "title": "Word 转 Hugo Markdown 转换器 — 静态站点 Front Matter",
+        "description": "把 Word .docx 转换成带 YAML front matter 的 Markdown，适用于 Hugo、Jekyll 和 Docusaurus。标题、表格和图片可直接提交，不上传。"
+      },
+      "hero": {
+        "title": "Word 转 Hugo、Jekyll、Docusaurus Markdown",
+        "subtitle": "把 Word 草稿搬进静态站点：干净的 Markdown，加上 Hugo、Jekyll 和 Docusaurus 都能读取的可选 YAML front matter（标题、作者、日期）。"
+      },
+      "supportedFormats": [
+        {
+          "ext": ".docx",
+          "label": "Word 草稿",
+          "note": "生成带 YAML front matter 的 Markdown，元数据取自文档属性"
+        },
+        {
+          "ext": ".docx",
+          "label": "批量内容",
+          "note": "每个文件一个 .md，图片抽取到 media/ 目录"
+        },
+        {
+          "ext": ".odt",
+          "label": "LibreOffice 或 Google Docs 导出",
+          "note": "由同一个 Pandoc 引擎转换"
+        }
+      ],
+      "guide": [
+        {
+          "h2": "不用把 Front Matter 再抄一遍",
+          "body": [
+            "静态站点生成器要求每个文件顶部带元数据。开启 YAML front matter 后，转换器会从 .docx 属性中复制标题、作者和创建日期，不必在每个文件里重新输入。",
+            "主题需要的其他字段——draft、标签、描述、slug——在转换后补充即可。这只是在任意编辑器里改两行，或对目录跑一次脚本。",
+            "Hugo 支持 TOML、YAML 和 JSON front matter；Jekyll 与 Docusaurus 读取 YAML。这里写出的 YAML 块在三者中都能用。"
+          ]
+        },
+        {
+          "h2": "路径、图片与短代码",
+          "body": [
+            "Hugo 的内容放在 content/，Jekyll 放在 posts/ 或集合目录。把抽出的 media/ 目录放在 .md 旁边，或者移到 static/ 下再统一调整一次路径。",
+            "任何转换器都无法自动生成短代码、partial 或 JSX 组件。先转换，再替换少数需要 Hugo shortcode 或 Docusaurus 组件的区块——通常比想象中少得多。",
+            "围栏代码块保留语言标记，主题的语法高亮无需额外标记即可生效。"
+          ]
+        },
+        {
+          "h2": "草稿保持私密",
+          "body": [
+            "未发布的文章和内部文档不该上传到第三方转换器。这里的 Pandoc 引擎在浏览器内运行，文件不会离开你的设备。",
+            "输出就是普通 Markdown 加一个 YAML 块，提交前可以先审阅 diff。"
+          ]
+        },
+        {
+          "h2": "发布到 Hugo 前先本地预览",
+          "body": [
+            "在测试文章里把有效 YAML front matter 放在 Markdown 开头，按页面包实际使用的路径保存图片。发布前在本地预览标题、代码围栏、图片与表格。若渲染器屏蔽原始 HTML，仅对可信内容谨慎配置，或改成 Markdown。"
+          ]
+        }
+      ],
+      "faq": {
+        "title": "Word 转 Hugo 常见问题",
+        "items": [
+          {
+            "q": "输出包含 front matter 吗？",
+            "a": "在选项面板开启 YAML front matter 即可。标题、作者和日期取自文档属性；draft、标签等字段需要你自行补充。"
+          },
+          {
+            "q": "Hugo 默认用 TOML，YAML 可以吗？",
+            "a": "可以。Hugo 同样支持 YAML front matter；只有主题或工具链强制要求时才需要 TOML。"
+          },
+          {
+            "q": "移动文件后图片会失效吗？",
+            "a": "把 media/ 目录放在 .md 旁边，或移到 static/ 下并调整路径。相对路径是相对于内容文件解析的。"
+          },
+          {
+            "q": "可以转换整个内容目录吗？",
+            "a": "没有服务器也没有配额，所以可以批量转换：拖入多个 .docx，得到包含 .md 和图片的 ZIP。"
+          },
+          {
+            "q": "对未发布草稿安全吗？",
+            "a": "安全。转换完全在浏览器中进行，文件不会离开你的设备。"
+          }
+        ]
+      }
+    }
+  },
+  "reversePage": {
+    "slug": "from-markdown",
+    "label": "Markdown 转 Word、HTML、ODT、LaTeX、RST",
+    "ext": ".md",
+    "relatedTitle": "也可以把各种格式转成这些",
+    "meta": {
+      "title": "Markdown 转 Word、HTML、LaTeX — 免费转换",
+      "description": "在浏览器内用 Pandoc 将 Markdown 转为 .docx、.odt、.html、.rst 或 .latex。无需安装与上传，永久免费。支持批量处理多个 .md 文件，输出保留标题、列表、表格、代码块与图片链接，适合把文档交给同事、发布到网站或提交给期刊。"
+    },
+    "hero": {
+      "title": "Markdown 转任意格式",
+      "subtitle": "将 .md 文件转为 Word 文档、HTML 页面、LaTeX 论文、RST 文档或 ODT 文件——全部在浏览器内完成，由 Pandoc WebAssembly 驱动。"
+    },
+    "guide": [
+      {
+        "h2": "Markdown 转 Word 是怎么工作的",
+        "body": [
+          "Pandoc 的 docx writer 从你的 Markdown 构建真正的 Word 文档：标题映射到 Word 内置的 Heading 1–6 样式，GFM 管道表格变成原生 Word 表格，脚注变成真脚注，围栏代码变成等宽段落。",
+          "默认输出基于 Pandoc 的 reference 模板，干净整洁。通过模板选项传入你自己的 reference.docx，所有样式——字体、页边距、标题颜色、公司品牌——就都来自你的文件。",
+          "和本站所有功能一样，转换通过 WebAssembly 在浏览器里完成，你的 Markdown 永远不会被上传。"
+        ]
+      },
+      {
+        "h2": "常见问题与解决办法",
+        "body": [
+          "如果标题或题注的样式不对，不要手工逐个改——在 reference.docx 里改一次样式，之后每次转换都会自动继承。",
+          "文件顶部的 YAML front matter（title、author、date）会写进文档属性而不是打印成正文——在 Word 的「文件 → 信息」里能看到。",
+          "美元符号记号写的公式会转成 Word 公式，相对路径引用的图片会内嵌进 .docx——转换时请确保图片文件在旁边可用。"
+        ]
+      },
+      {
+        "h2": "谁在用这个页面",
+        "body": [
+          "向只收 Word 稿的编辑和出版方交付书稿的作者、按企业模板给客户交报告的咨询顾问，以及从基于 Markdown 的文档流水线生成 .docx 导出的开发者。"
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Markdown 转换常见问题",
+      "items": [
+        {
+          "q": "支持哪些输出格式？",
+          "a": "五种：.docx（Microsoft Word）、.odt（LibreOffice）、.html（独立网页）、.rst（reStructuredText，Sphinx 用）和 .tex（LaTeX）。全部由 Pandoc writer 产出——出版级质量。"
+        },
+        {
+          "q": "用的是真 Pandoc 吗？",
+          "a": "是的。Pandoc 通过 WebAssembly 完全在浏览器内运行——与 Pandoc CLI 是同一个引擎，输出质量完全相同。"
+        },
+        {
+          "q": "我的文件会被上传到服务器吗？",
+          "a": "永远不会。一切在本地浏览器运行，网络请求面板始终为空。"
+        },
+        {
+          "q": "表格、代码块、脚注能保留吗？",
+          "a": "能——Pandoc 在所有输出格式中完整保留 GFM 表格、围栏代码块、脚注、引文和 LaTeX 数学。"
+        }
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "linkTitle": "隐私政策",
+      "metaTitle": "隐私政策 — 文档永不离开你的浏览器 | Word→MD",
+      "metaDescription": "Word→MD 隐私政策：所有文档转换均通过 WebAssembly 在你的浏览器本地完成。无上传、无账号、不追踪你的文件。页面说明本站收集哪些最少量的访问信息、广告与第三方脚本如何处理，以及你可以如何在断网状态下完成全部转换，自行验证文档从未离开设备；政策会随功能更新而调整。",
+      "h1": "隐私政策",
+      "intro": [
+        "Word→MD 以隐私为先。本站的每一次文档转换都完全在你的浏览器内通过 WebAssembly 完成——你的文件永远不会被上传到任何服务器。",
+        "本政策说明我们处理哪些数据、绝不收集哪些数据，以及第三方服务（如广告）如何与本站交互。"
+      ],
+      "sections": [
+        {
+          "h2": "1. 你的文档永不离开你的设备",
+          "body": [
+            "转换引擎是真正的 Pandoc 编译器——编译为 WebAssembly 后在首次访问时下载到你的浏览器。拖入文件后，读取与转换都在你自己的计算机上于后台线程本地完成。",
+            "你可以自行验证：打开浏览器开发者工具，转换时观察 Network 面板，看不到任何文件传输。"
+          ]
+        },
+        {
+          "h2": "2. 我们不收集的数据",
+          "body": [
+            "本站不需要账号，也不收集：你的文档及其内容、转换结果、姓名、电子邮箱（除非你主动来信）、支付信息或任何个人资料。",
+            "我们不出售、不出租、不共享任何与文档相关的数据——你的文件在机制上就不可能到达我们这里。"
+          ]
+        },
+        {
+          "h2": "3. Cookie 与第三方广告",
+          "body": [
+            "本站可能展示由第三方广告合作伙伴（可能包括 Google AdSense）投放的广告。启用广告后，Google 的广告 Cookie（如 __gads、__gpi 和 test_cookie）可能写入你的浏览器，用于广告投放、频次控制与欺诈检测，其依据部分来自你对此网站或其他网站的访问记录。",
+            "Google 使用广告 Cookie 使其及其合作伙伴能够基于你访问本站和/或互联网上其他网站的记录向你展示广告。你可以访问 Google 广告设置（adssettings.google.com）关闭个性化广告，或在 aboutads.info 关闭第三方服务商 Cookie。",
+            "在法律有要求的地区（如欧盟/欧洲经济区），广告脚本加载前会显示同意横幅，你可以选择接受或拒绝非必要 Cookie。"
+          ]
+        },
+        {
+          "h2": "4. 本地存储与缓存",
+          "body": [
+            "为了让再次访问更快，转换引擎二进制（约 58 MB）会存入浏览器的 Cache API。这只是应用数据——不含任何个人信息，可随时在浏览器设置中清除。",
+            "你的主题偏好（浅色/深色）保存在设备的 localStorage 中。"
+          ]
+        },
+        {
+          "h2": "5. 儿童隐私",
+          "body": [
+            "本站不面向 13 岁以下儿童，我们也不会有意收集儿童的任何个人信息。"
+          ]
+        },
+        {
+          "h2": "6. 政策变更",
+          "body": [
+            "如果我们变更本政策——例如将来引入统计或新的广告合作伙伴——会在本页面发布更新版本并注明生效日期。",
+            "有疑问？请通过「联系我们」页面与我们取得联系。"
+          ]
+        }
+      ],
+      "cta": "返回转换器"
+    },
+    "terms": {
+      "linkTitle": "使用条款",
+      "metaTitle": "使用条款 — 免费浏览器端文档转换的许可范围与免责声明 | Word→MD",
+      "metaDescription": "Word→MD 使用条款：免费浏览器端文档转换、可接受使用、知识产权、免责声明与责任限制。继续使用本站即表示你同意这些条款；条款可能随功能更新调整，重要变更会在页面上标注日期，建议在批量处理重要文档前阅读完整内容，如有疑问可先联系我们，完整条款以页面正文为准。",
+      "h1": "使用条款",
+      "intro": [
+        "使用 Word→MD 即表示你同意以下条款。条款有意保持简短，用平实的语言书写。",
+        "如果你不同意其中任何部分，请不要使用本站。"
+      ],
+      "sections": [
+        {
+          "h2": "1. 服务说明",
+          "body": [
+            "Word→MD 是一款免费、基于浏览器的文档转换工具。它将 Pandoc 引擎编译为 WebAssembly，可在 Word（.docx）、OpenDocument（.odt）、EPUB、Markdown、HTML、reStructuredText 与 LaTeX 等格式之间互转。",
+            "服务免费提供，无需注册。"
+          ]
+        },
+        {
+          "h2": "2. 可接受使用",
+          "body": [
+            "你同意不将本站用于任何非法目的，不试图破坏、过载或干扰本站运行，不使用自动化手段抓取或镜像本站页面。",
+            "你有责任确保对所处理的文档拥有合法权利。"
+          ]
+        },
+        {
+          "h2": "3. 你的内容与权利",
+          "body": [
+            "你的文档在浏览器本地处理，从不传输给我们。我们不对你的内容主张任何所有权或许可。",
+            "你转换的文档及生成的输出文件的所有权利均归你所有。"
+          ]
+        },
+        {
+          "h2": "4. 免责声明",
+          "body": [
+            "本服务按「现状」和「可用」提供，不附任何形式的明示或默示保证，包括适销性、特定用途适用性与不侵权。",
+            "格式之间的文档转换本质上是有损的。在依赖转换结果之前请务必自行审阅；复杂版式、修订记录与特殊格式可能无法完美保留。"
+          ]
+        },
+        {
+          "h2": "5. 责任限制",
+          "body": [
+            "在法律允许的最大范围内，Word→MD 及其维护者不对因使用或无法使用本服务而导致的任何间接、附带、特殊或后果性损害（包括数据或利润损失）承担责任。",
+            "请自行保留备份。本站从不接收你的文件，因此不会弄丢它们——但也无法帮你找回。"
+          ]
+        },
+        {
+          "h2": "6. 条款变更",
+          "body": [
+            "我们可能不定期更新这些条款。变更发布后继续使用本站即视为接受修订后的条款。"
+          ]
+        },
+        {
+          "h2": "7. 开源许可",
+          "body": [
+            "本站的转换引擎是 Pandoc，一款自由软件，版权 © John MacFarlane 及各位贡献者，以 GNU 通用公共许可证第 2 版或更高版本（GPL v2+）发布。许可证全文：https://www.gnu.org/licenses/old-licenses/gpl-2.0.html —— 对应源代码：https://github.com/jgm/pandoc",
+            "Pandoc 3.10 WebAssembly 采用 GPL-2.0-or-later 协议，pandoc-wasm 1.1.0 的 JavaScript 包装层采用 MIT。分发的结合程序采用 GPL-3.0-only。请通过页脚的「开源许可与源代码」获取对应源码、完整许可证和构建材料。",
+            "PDF 输入功能由 pdf-inspector-wasm 驱动，版权 © Firecrawl Team，以 MIT 许可证发布。许可证全文：https://opensource.org/license/mit —— 对应源代码：https://github.com/firecrawl/pdf-inspector",
+            "Excel 电子表格输入（xlsx、xls）由 SheetJS Community Edition 驱动，版权 © SheetJS LLC，基于 Apache License 2.0 发布。许可证全文：https://www.apache.org/licenses/LICENSE-2.0 —— 对应源代码：https://git.sheetjs.com/sheetjs/sheetjs",
+            "本站为独立项目，与 Pandoc 项目无关联，亦未获得其认可或背书。",
+            "本网站服务条款不限制接收者依据适用开源许可证所享有的权利。"
+          ]
+        }
+      ],
+      "cta": "返回转换器"
+    },
+    "about": {
+      "linkTitle": "关于",
+      "metaTitle": "关于 Word→MD — 浏览器里的真 Pandoc，零上传",
+      "metaDescription": "了解 Word→MD 如何把开源 Pandoc 编译为 WebAssembly，在浏览器中转换 Word、Markdown 等文档。查看本地转换的工作原理、文件如何留在设备上，以及工具如何处理引用、脚注和自定义模板。这个项目为什么坚持免费、开源与零上传，以及未来计划支持哪些格式，也可以在这里了解。",
+      "h1": "关于 Word→MD",
+      "intro": [
+        "Word→MD 是一款隐私优先的文档转换器。它把 Pandoc——学者、作者与开发者都在使用的开源通用文档转换器——的完整能力带进浏览器：零上传、零账号。",
+        "它存在的理由：转换文档不应该要求你把文件托付给陌生人的服务器。"
+      ],
+      "sections": [
+        {
+          "h2": "为什么做这个",
+          "body": [
+            "大多数在线转换器的工作方式都一样：把文档上传到服务器，脚本转换后你下载结果。你的文件——可能包含未发表的研究、商业计划或私人笔记——就躺在别人的机器上。",
+            "我们想要另一种选择：完全相同的转换质量，文件却从不离开你的手。"
+          ]
+        },
+        {
+          "h2": "工作原理",
+          "body": [
+            "底层上，本站运行的是编译为 WebAssembly 的 Pandoc（行业标准转换器）。首次访问时引擎（约 58 MB）下载一次并缓存；此后每次转换都在 Web Worker 线程中本地完成。",
+            "因为它是真正的 Pandoc——而非部分功能的重新实现——引用、脚注、表格、数学公式与元数据的行为都与命令行完全一致。本站支持 14 种输入格式，还可以在浏览器内完成 CSL 引用解析、运行 Lua filter 与应用自定义模板。"
+          ]
+        },
+        {
+          "h2": "原则",
+          "body": [
+            "隐私优先：你的文档永不离开你的设备——不是上传、不是遥测、也不是日志。",
+            "免费且快：核心转换器免费、无需账号，完全在浏览器内运行。站点本身刻意保持轻量——基本全是静态页面，客户端没有重型框架。"
+          ]
+        },
+        {
+          "h2": "谁在做 Word→MD",
+          "body": [
+            "Word→MD 是一个独立项目，由一位有十多年内容工具开发经验的开发者发起并持续维护。本站与 Pandoc 项目无关联、无背书，没有投资方，也没有团队内的广告客户——除了覆盖托管成本之外没有任何营收目标。",
+            "所有决策都来自文档作者、研究者和技术写作者的真实需求，而非账单压力或 stakeholder 要求。发现 bug 或想要新功能，通过「联系我们」页面告诉我们——反馈直接决定路线图。"
+          ]
+        }
+      ],
+      "cta": "试试转换器"
+    },
+    "contact": {
+      "linkTitle": "联系我们",
+      "metaTitle": "联系 Word→MD — 支持、Bug 反馈与建议",
+      "metaDescription": "与 Word→MD 团队取得联系：无论是使用问题、Bug 反馈、功能建议还是合作洽谈，都可以通过页面上的邮箱联系我们。提交问题时请附上浏览器版本、操作系统和文件类型，这些信息能帮助我们更快复现并定位问题；我们通常会在几个工作日内回复，感谢你的反馈与建议。",
+      "h1": "联系我们",
+      "intro": [
+        "疑问、Bug 反馈、功能想法或合作洽谈——我们都会阅读，反馈将直接决定路线图。",
+        "最快的联系方式是邮件。"
+      ],
+      "sections": [
+        {
+          "h2": "电子邮件",
+          "body": [
+            "写信到 support@wordtomarkdown.com，我们通常会在几个工作日内回复。",
+            "报告问题时请尽量包含：转换的内容（输入与输出格式）、浏览器及版本、预期与实际结果的区别。"
+          ]
+        },
+        {
+          "h2": "关于附件的说明",
+          "body": [
+            "由于转换器完全在客户端运行，仅凭文档本身我们无法复现大多数问题——也请不要在邮件中发送机密或未发表的文档。请改为描述文档结构（例如「一个带三级标题、表格和脚注的 .docx」）。",
+            "报 Bug 时，浏览器控制台报错（F12 → Console）会非常有帮助。"
+          ]
+        },
+        {
+          "h2": "功能建议",
+          "body": [
+            "想要更多输出格式、更多引用样式或批量工具？告诉我们——转换引擎早已支持远超界面所暴露的能力，路线图由用户的真实需求驱动。"
+          ]
+        }
+      ],
+      "cta": "给我们写信"
+    }
+  },
+  "verify": {
+    "linkTitle": "验证是否本地",
+    "metaTitle": "真的在本地跑吗？亲自验证每一个网络请求 | Word→MD",
+    "metaDescription": "断网运行转换器、观察 DevTools 的 Network 面板、查看本站发起的全部请求清单（包括例外情况）。没有 API key、不需要账号、没有上传接口。你也可以用自己的文件重复这些测试，确认文档始终留在设备上；页面列出了每一步的预期结果与判断标准。",
+    "h1": "自己验证：你在这里拖入的文件不会被上传",
+    "intro": [
+      "这件事不该只凭我们一句话。本站关于本地处理的每一条说法，都能用浏览器自带的工具在一分钟内验证。",
+      "下面包含：如何自己验证引擎、本站发起的全部网络请求清单（包括离开本站域名的那些）、各功能背后的开源引擎，以及我们承认的局限。"
+    ],
+    "meter": {
+      "title": "实时自检：本页资源的来源",
+      "sameOrigin": "同源请求",
+      "crossOrigin": "跨域请求",
+      "listTitle": "出现的来源",
+      "none": "本页没有任何资源来自其他域名。",
+      "scopeCumulative": "本页加载至今",
+      "scopeSinceReset": "自上次清零起",
+      "cumulative": "本页累计",
+      "reset": "清零重新计数",
+      "note": "仅统计主线程可见的请求（PerformanceResourceTiming）。Web Worker 内部发起的请求不在此列——要查看完整列表，请在转换时打开 DevTools 的 Network 面板。"
+    },
+    "sections": [
+      {
+        "h2": "1. 三种自己验证的方法",
+        "body": [
+          "断网测试：先打开一次转换页，然后切换飞行模式——或在 DevTools → Network 里勾选「Offline」——再转换一个 .docx。它依然能转换，因为引擎已经在你本机运行。任何依赖我们服务器的工具在这一步都会立刻失败。",
+          "Network 面板：打开 DevTools → Network，清空列表，然后转换一个文件。你只会看到同源的引擎下载（/pandoc.wasm、/pdf-inspector.wasm、/pdf.worker.min.mjs），此外没有任何请求。按 Fetch/XHR 过滤——上传会以发往外部域名的 POST 形式出现。这里没有。",
+          "根本不存在接收文件的后端：本站只是 HTML、JavaScript 和 WebAssembly 组成的静态文件包。在页面源码里搜上传接口或 API key——两者都没有。若你哪天找到一个携带你文档的请求，那我们就无话可说。"
+        ]
+      },
+      {
+        "h2": "2. 本站会发起的每一个请求",
+        "body": [
+          "与其让你自己发现例外，不如我们主动列出来。引擎二进制由本站域名提供，之后缓存在你的浏览器：/pandoc.wasm（约 56 MB，真正的 Pandoc 编译器，只下载一次）、/pdf-inspector.wasm（约 6 MB，PDF 引擎）、/pdf.worker.min.mjs（约 1 MB，OCR 用的 pdf.js worker）。SheetJS 电子表格库（约 470 KB）也从本站域名加载，且仅在你拖入 Excel 文件时才会下载。",
+          "另有三类资源来自 jsDelivr CDN：tesseract.js 的 worker、core 与语言模型——只在你使用 OCR 时获取，且只取你选择的那一种语言；KaTeX（约 340 KB）用于在 HTML 预览和 Markdown → PDF 中渲染数学公式；Mermaid（约 1 MB）仅当文档里含 Mermaid 图表代码块时才加载。",
+          "这些请求都不携带你的文档或其内容，只是对库代码和 OCR 语言数据的普通 GET 请求。你可以在 DevTools 里验证：选中该请求，确认 Payload / Request body 为空。"
+        ]
+      },
+      {
+        "h2": "3. 到底在你的浏览器里跑什么",
+        "body": [
+          "Word、ODT、EPUB、HTML、reStructuredText、LaTeX、CSV 等格式由编译成 WebAssembly 的 Pandoc 转换——与命令行版本同一个引擎，在后台线程中运行。PDF 输入由 pdf-inspector（Rust → WebAssembly）与 pdf.js 处理；扫描件或拍照文字由 tesseract.js 识别。Markdown → PDF 使用浏览器自带的打印为 PDF 功能。Excel xlsx 与 xls 工作簿由 SheetJS 解析，再交由 Pandoc 转换。",
+          "Pandoc WebAssembly 采用 GPL-2.0-or-later，JavaScript 包装层采用 MIT；分发的结合程序采用 GPL-3.0-only。页脚「开源许可与源代码」提供源码发行包及许可声明。PDF Inspector 为 MIT，PDF.js、Tesseract.js 和 SheetJS CE 为 Apache-2.0。",
+          "中间没有任何私有转换服务、没有按量计费的 API key、不需要账号。正因如此，批量转换和 Pro 选项（引文、Lua 过滤器、自定义模板）在拔掉网线时依然可用。"
+        ]
+      },
+      {
+        "h2": "4. 诚实的局限",
+        "body": [
+          "首次访问需要下载引擎：约 56 MB 的 WebAssembly，之后会被缓存。网络较慢时第一次转换需要等待——服务器端转换器可以把这件事藏起来，我们藏不了。",
+          "离线只在首次访问之后才行。一台从未访问过本站、且完全没有网络的设备无法转换任何文件，因为引擎从未被缓存。",
+          "OCR 在你首次使用某种语言时会从 jsDelivr CDN 获取对应语言模型（每种约 2–15 MB），速度远低于原生文本提取。扫描页、手写体和低对比度照片是最难的情况。",
+          "文档格式互转天生有损：复杂版式、分栏、文本框、修订痕迹、批注和部分公式无法在每条路径上都保留。依赖输出之前请务必先检查。",
+          "不提供 Word → PDF。通过 LaTeX 输出 PDF 是 Pandoc 命令行独有能力，而 Markdown → PDF 受限于浏览器打印对话框能做到的事——无法设置字体嵌入，也无法编辑 PDF 元数据。",
+          "没有 REST API、没有命令行工具、没有自动化钩子。若你需要服务端的大规模转换，请在本机运行 Pandoc：本站用的就是同一个引擎。"
+        ]
+      },
+      {
+        "h2": "5. 还不信？自己复现",
+        "body": [
+          "在终端执行：curl -s https://wordtomarkdown.com/en/ | grep -oE 'https://[a-zA-Z0-9.-]+' | sort -u 会列出该页面引用的全部主机。你会看到本站域名和 https://schema.org——后者是给搜索引擎读取的 JSON-LD 标识符，不是请求——以及没有任何上传接口。",
+          "在 DevTools 里打开 Network 面板，转换一个文件，然后逐个点击请求查看 Payload 标签。每个请求的 payload 都是空的，就说明没有发送任何内容：唯一的流量是下载代码和模型。",
+          "如果你发现任何与本页说法相矛盾的请求，请通过联系页告诉我们。我们会改正页面，而不是争辩。"
+        ]
+      }
+    ],
+    "cta": "打开转换器试试"
+  },
+  "hub": {
+    "formatsTitle": "选择你的输入格式",
+    "editorsTitle": "在线编辑器",
+    "universalTitle": "Pandoc 万能转换器",
+    "privacyTitle": "100% 私密",
+    "privacyDesc": "文件不离开浏览器。Pandoc 通过 WebAssembly 本地运行。",
+    "engineTitle": "Pandoc 3.9 引擎",
+    "engineDesc": "Quarto、Jupyter、R Markdown 同款引擎——保真度最高。",
+    "speedTitle": "零上传 · 零等待",
+    "speedDesc": "无排队、无注册。拖入、转换、下载——全部本地完成。",
+    "engineBadge": "真 Pandoc 引擎 · 14 种格式",
+    "reverseNudge": "反过来，手里是 Markdown？",
+    "reverseNudgeCta": "Markdown → Word / ODT / HTML",
+    "steps": {
+      "title": "3 步完成 Word 转 Markdown",
+      "items": [
+        {
+          "title": "拖入文件",
+          "desc": "先选个有代表性的 Word 文件，或将 Word 内容复制到页面。"
+        },
+        {
+          "title": "本地转换",
+          "desc": "根据用途选择 Markdown 选项；引擎在浏览器中运行。"
+        },
+        {
+          "title": "复制或下载",
+          "desc": "确认标题、表格、图片链接后下载 .md 或 ZIP。"
+        }
+      ]
+    },
+    "conversionTable": {
+      "title": "哪些能转，哪些不能",
+      "subtitle": "Word 常见元素到 Markdown 的映射速查表。",
+      "head": [
+        "Word 元素",
+        "Markdown 输出",
+        "说明"
+      ],
+      "rows": [
+        [
+          "标题 1–6",
+          "# / ## / ### ...",
+          "ATX 或 Setext 风格，可配置"
+        ],
+        [
+          "段落",
+          "纯文本块",
+          "单行或双行换行"
+        ],
+        [
+          "粗体 / 斜体",
+          "**bold** / *italic*",
+          "标准 Markdown 强调语法"
+        ],
+        [
+          "无序列表",
+          "- 项 / * 项",
+          "列表符号可配置"
+        ],
+        [
+          "有序列表",
+          "1. 项",
+          "自动编号"
+        ],
+        [
+          "超链接",
+          "[文本](url)",
+          "内联链接保留"
+        ],
+        [
+          "图片",
+          "![alt](media/image.png)",
+          "提取为 ZIP 或 base64 内嵌"
+        ],
+        [
+          "表格",
+          "管道表格（GFM）",
+          "需开启 GFM 选项"
+        ],
+        [
+          "引用块",
+          "> 引用",
+          "支持嵌套引用"
+        ],
+        [
+          "脚注",
+          "[^1] 引用 + 定义",
+          "Pandoc 风格脚注"
+        ],
+        [
+          "文本框",
+          "丢弃或简化",
+          "Markdown 无对应语法"
+        ],
+        [
+          "修订痕迹",
+          "接受或拒绝",
+          "仅保留最终状态"
+        ]
+      ]
+    },
+    "useCases": {
+      "title": "为 AI、文档和内容工作流而生",
+      "items": [
+        {
+          "title": "AI / RAG 文档预处理",
+          "desc": "将 Word 格式剥离为干净 Markdown，喂给 LLM 上下文窗口、向量数据库和 RAG 管线。LLM 优化模式输出单行段落，节省 token。"
+        },
+        {
+          "title": "静态网站与博客流水线",
+          "desc": "将 Word 撰写的稿件拖入 Hugo、Jekyll、Astro、Next.js 或 VitePress——图片打包到 media/ 文件夹，直接复制即可。"
+        },
+        {
+          "title": "Docs-as-code",
+          "desc": "将 Word 设计稿、会议纪要和 RFC 转为 Markdown，接入 Docusaurus、MkDocs、Quarto 等 Git 文档系统。"
+        },
+        {
+          "title": "知识库迁移",
+          "desc": "批量转换多年积累的 .docx 归档为 Markdown，导入 Notion、Obsidian、Confluence 等原生支持 Markdown 的平台。"
+        }
+      ]
+    }
+  },
+  "markdownEditor": {
+    "meta": {
+      "title": "在线 Markdown 编辑器 — 实时预览与本地图片上传",
+      "description": "快速、私密的在线 Markdown 编辑器，支持实时预览、本地图片上传、Markdown 文件导入和下载。无需注册，内容全程在浏览器本地处理。编辑器提供语法提示、字数统计与导出选项，适合写笔记、草稿和技术文档，刷新前记得下载备份，所有内容只保存在本机浏览器中。"
+    },
+    "hero": {
+      "badge": "浏览器内 Markdown",
+      "title": "在线 Markdown 编辑器",
+      "subtitle": "使用实时预览、本地图片上传和专注的编辑工具编写 Markdown。无需上传服务器，即可导入和下载 .md 文件。"
+    },
+    "page": {
+      "hint": "Markdown 内容和图片会留在浏览器中，直到你主动下载。"
+    },
+    "editor": {
+      "toolbar": {
+        "newDocument": "新建文档",
+        "open": "打开 .md",
+        "download": "下载 Markdown",
+        "clear": "清空"
+      },
+      "placeholder": "Markdown 编辑器",
+      "fileName": "document.md"
+    },
+    "featuresTitle": "私密的 Markdown 工作区",
+    "features": [
+      "实时分屏预览",
+      "本地图片上传并嵌入 Markdown",
+      "导入和下载 Markdown 文件"
+    ],
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "Markdown 会上传到服务器吗？",
+          "a": "不会。编辑、预览、导入和图片转换都在浏览器本地运行，内容不会发送到服务器。"
+        },
+        {
+          "q": "可以上传图片吗？",
+          "a": "可以。点击工具栏中的图片按钮即可选择图片。图片会以内嵌 Base64 Data URL 保存，让文档保持自包含。"
+        },
+        {
+          "q": "可以打开已有的 Markdown 文件吗？",
+          "a": "可以。使用“打开 .md”即可从设备加载 Markdown、.markdown、.mdown 或 .mkdn 文件。"
+        }
+      ]
+    }
+  },
+  "docxEditor": {
+    "meta": {
+      "title": "在线 Word 编辑器 — 浏览器内编辑并导出 .docx",
+      "description": "在浏览器中打开 .docx 文件，预览表格、页眉页脚与批注，再导出回 Word。无需上传，100% 本地处理。适合快速查看同事发来的文档、确认排版或做小幅修改，不会在服务器留下副本；复杂格式建议导出后用 Word 再核对一次，适合临时预览与快速修改。"
+    },
+    "hero": {
+      "badge": "浏览器内 DOCX",
+      "title": "在线 .docx 编辑器",
+      "subtitle": "直接在浏览器中打开和编辑 .docx 文件。拖拽即可导入，预览页眉页脚、表格、批注等复杂排版，再导出回 Word —— 全程无需上传服务器。"
+    },
+    "page": {
+      "hint": "提示：把任意 .docx 文件拖到本页面即可快速导入。"
+    },
+    "status": {
+      "init": "初始化中…",
+      "loadingDoc": "加载文档中…",
+      "loaded": "已加载：{name}",
+      "createFailed": "创建文档失败",
+      "loadFailed": "加载失败：{msg}",
+      "importing": "导入中…",
+      "importFailed": "导入失败：{msg}",
+      "notDocx": "该文件不是 .docx 格式（检测到旧版 .doc 二进制格式）。请先在 Word / WPS 中另存为 .docx 后再导入。",
+      "unsupported": "本文档包含 {n} 处元素（图表、SmartArt、暂不支持的形状）无法在预览中渲染，但会完整保留在 .docx 导出里。",
+      "newEmpty": "已创建空白文档",
+      "restored": "已恢复上次编辑（{time}）",
+      "autosaveFailed": "文档过大，自动保存已暂停"
+    },
+    "toolbar": {
+      "import": "导入 .docx",
+      "export": "导出 .docx",
+      "exporting": "导出中…",
+      "importing": "导入中…",
+      "newEmpty": "新建空白",
+      "clearDraft": "清除草稿",
+      "loadSample": "加载测试数据"
+    },
+    "drag": {
+      "overlayTitle": "松开以导入 .docx",
+      "overlayHint": "在页面任意位置松开即可 —— 文件始终留在你的设备上。"
+    },
+    "featuresTitle": "为什么选择这个 DOCX 编辑器",
+    "features": [
+      "拖拽导入 .docx 文件，全程无需上传",
+      "完整预览页眉、页脚、表格与批注等排版",
+      "在线编辑后导出回 Word，保留原有格式"
+    ],
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "我的文件能用吗？",
+          "a": "支持现代 .docx 文件（Office 2007+、WPS）。旧版 .doc 二进制格式（Word 2003 及更早）无法直接解析，请先在 Word/WPS 中另存为 .docx。"
+        },
+        {
+          "q": "文件会上传到服务器吗？",
+          "a": "不会。解析和导出全部在你的浏览器本地运行，文档始终留在你的设备上。"
+        },
+        {
+          "q": "为什么有些图形不见了？",
+          "a": "图表、SmartArt 和部分暂不支持的嵌入对象无法在预览中渲染，但导出的 .docx 里会完整保留。"
+        }
+      ]
+    },
+    "label": ".docx 编辑器",
+    "ext": ".docx"
+  }
+}
