@@ -104,7 +104,7 @@ export default async function MarkdownToPdfPage({ params }: PageProps) {
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">{pg.hero.subtitle}</p>
         </header>
 
-        <ReverseConverterTool dict={dict} presetFormat="pdf" />
+        <ReverseConverterTool dict={dict} locale={locale} presetFormat="pdf" />
 
         {/* ===== 教程长文 ===== */}
         {pg.guide && pg.guide.length > 0 && (

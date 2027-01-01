@@ -2,6 +2,7 @@
 export const article = {
   slug: "pdf-to-docx-html-roundtrip",
   datePublished: "2026-10-16",
+  dateModified: "2027-01-01",
   ctaPath: "/pdf-to-docx/",
   en: {
     linkTitle: "PDF to DOCX / HTML",

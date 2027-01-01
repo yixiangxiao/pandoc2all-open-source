@@ -6,6 +6,7 @@ import type {
   PandocConvertOptions,
   PandocFileMap,
   PandocConvertResult,
+  PandocInstance,
 } from "../worker/pandocWasmCore.js";
 import {
   OUTPUT_EXTENSIONS,
@@ -68,6 +69,20 @@ export class PandocWasmLoadError extends Error {
 // 两者都禁后 pandoc 输出纯 ![alt](path)，尺寸信息丢弃（跨渲染器最兼容）。
 const MD_TO_GFM = "markdown+pipe_tables+strikeout+task_lists-link_attributes-raw_html";
 const MD_TO_PLAIN = "markdown-link_attributes-raw_html";
+
+/** Prefer GitHub-readable pipe tables for DOCX. A multi-paragraph cell cannot
+ * be represented losslessly as a pipe table. If Pandoc flags lost content,
+ * use its richer writer rather than outputting a literal [TABLE] placeholder.
+ * Do not rerun a user-defined filter or other custom pipeline. */
+export async function convertWithWordTables(
+  instance: Pick<PandocInstance,"convert">, opts:PandocConvertOptions, stdin:string|null, files:PandocFileMap
+):Promise<PandocConvertResult>{
+  if(opts.from!=="docx" || opts.to!==MD_TO_GFM || opts.filters || opts.filter || opts["lua-filter"] || opts.citeproc || opts.template)
+    return instance.convert(opts,stdin,files);
+  const strict=await instance.convert({...opts,to:MD_TO_GFM+"-simple_tables-multiline_tables-grid_tables"},stdin,files);
+  const omitted=strict.warnings.some(w=>typeof w==="object" && w!==null && "type" in w && w.type==="BlockNotRendered");
+  return omitted ? instance.convert(opts,stdin,files) : strict;
+}
 
 /**
  * 按目标输出格式构造 pandoc writer 字符串。

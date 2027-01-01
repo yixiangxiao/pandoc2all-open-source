@@ -2,6 +2,7 @@
 export const article = {
   slug: "cloud-vs-local-conversion",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Cloud vs Local Conversion",
     metaTitle: "Cloud vs Local Document Conversion: Which to Use",

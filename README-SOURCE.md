@@ -7,10 +7,12 @@ This directory is a maintained reviewed source distribution, initially based on 
 1. npm ci (the lockfile pins dependencies; the review used npm ci --prefer-offline --no-audit --no-fund --ignore-scripts).
 2. Copy .env.example to .env.local only if needed. Set NEXT_PUBLIC_SITE_URL to a domain you control. Ads default disabled until valid configuration is supplied.
 3. npm run build (or npm run build:webpack on Windows if Turbopack fails). The postbuild step packs the reviewed corresponding source and places it in out/source/ for local verification. Static hosting serves out/. The production license page uses a fixed public GitHub source tag so source access is independent of host-specific postbuild artifact collection.
-4. npm run verify:seo, npm run lint, npm run fixtures, and individual regression scripts in scripts/.
+4. npm run verify:seo, npm run verify:quality, npm run lint, npm run fixtures, and individual regression scripts in scripts/.
 5. Verify out/open-source/index.html, locally generated out/source/pandoc2all-open-source.tar.gz and SHA-256. Before distributing, verify the live /open-source/ page links the exact published source tag and that its public archive is actually downloadable.
 
-The packer uses the explicit path list in SOURCE_SCOPE.json and refuses unreviewed new runtime files or recognizable private identifiers. For later releases, review any new runtime/build files, update that list and notices, re-run the scan and build; do not omit required covered source. A local audited archive is regenerated from current reviewed files after each npm build. Source package does not include its own generated archive. The production app points to the versioned public source tag https://github.com/yixiangxiao/pandoc2all-open-source/tree/source-2026-12-27-r3. Never move an existing release tag. For a later production change, publish a fresh corresponding-source snapshot/tag first, update the license page and verify the tag archive, then deploy the matching app.
+See QUALITY.md for content admission, local sample generation and release tests. The production build verifies the rendered SEO and quality gates.
+
+The packer uses the explicit path list in SOURCE_SCOPE.json and refuses unreviewed new runtime files or recognizable private identifiers. For later releases, review any new runtime/build files, update that list and notices, re-run the scan and build; do not omit required covered source. A local audited archive is regenerated from current reviewed files after each npm build. Source package does not include its own generated archive. The production app points to the versioned public source tag https://github.com/yixiangxiao/pandoc2all-open-source/tree/source-2027-01-01-r4. Never move an existing release tag. For a later production change, publish a fresh corresponding-source snapshot/tag first, update the license page and verify the tag archive, then deploy the matching app.
 
 ## Site-specific settings
 

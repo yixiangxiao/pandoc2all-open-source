@@ -2,6 +2,7 @@
 export const article = {
   slug: "extract-tables-pdf-to-markdown",
   datePublished: "2026-10-12",
+  dateModified: "2027-01-01",
   ctaPath: "/pdf-to-markdown/",
   en: {
     linkTitle: "PDF Tables to Markdown",

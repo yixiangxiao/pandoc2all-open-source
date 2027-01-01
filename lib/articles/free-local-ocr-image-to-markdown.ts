@@ -2,6 +2,7 @@
 export const article = {
   slug: "free-local-ocr-image-to-markdown",
   datePublished: "2026-10-16",
+  dateModified: "2027-01-01",
   ctaPath: "/image-to-markdown/",
   en: {
     linkTitle: "Free Local OCR",

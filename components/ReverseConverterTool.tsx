@@ -12,6 +12,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import DropZone from "./DropZone";
+import { printTask, qualityCopy } from "@/lib/qualityWorkflows";
 import {
   acquirePandocWorker,
   convertReverseInPandocWorker,
@@ -98,13 +99,17 @@ export default function ReverseConverterTool({
   presetFormat = "docx",
   sourceFormat = "markdown",
   wordOnly = false,
+  taskSlug,
 }: {
   dict: Dictionary;
   locale?: string;
   presetFormat?: ReverseUiFormat;
   sourceFormat?: "markdown" | "latex";
   wordOnly?: boolean;
+  taskSlug?: string;
 }) {
+  const task=taskSlug?printTask(taskSlug,locale):null;
+  const taskUi=qualityCopy(locale).ui;
   const ui = wordToolCopy(locale);
   const isLatex = sourceFormat === "latex";
   const [jobs, setJobs] = useState<ReverseJob[]>([]);
@@ -236,23 +241,21 @@ export default function ReverseConverterTool({
       setEngineReady(ready);
       if (ready) setEngineLoadFailed(false);
     });
-    const engineTimer = setTimeout(startEngine, 0);
     return () => {
-      clearTimeout(engineTimer);
       mountedRef.current = false;
       setPandocWasmProgressListener(null);
       releasePandocWorker();
     };
-  }, [startEngine]);
+  }, []);
 
   const handleFiles = useCallback(
     async (files: FileList | File[]) => {
       const list = Array.from(files);
-      if (!engineReady) return;
       const mdFiles = list.filter((f) =>
         (isLatex ? /\.(tex|latex)$/i : /\.(md|markdown|txt)$/i).test(f.name)
       );
       if (mdFiles.length === 0) return;
+      startEngine();
 
       const newJobs: ReverseJob[] = mdFiles.map((f) => ({
         id: seq++,
@@ -300,7 +303,7 @@ export default function ReverseConverterTool({
         }
       }
     },
-    [toFormat, citations, engineReady, isLatex, wordOptions]
+    [toFormat, citations, isLatex, wordOptions, startEngine]
   );
 
   const onDownload = async (job: ReverseJob) => {
@@ -349,7 +352,8 @@ export default function ReverseConverterTool({
 
   const handlePasteConvert = async () => {
     const text = pasteText.trim();
-    if (!text || !engineReady) return;
+    if (!text || pasteConverting) return;
+    startEngine();
     const fileName = "pasted-"+Date.now()+"."+(isLatex?"tex":"md");
     const id = seq++;
     const newJob: ReverseJob = {
@@ -510,7 +514,7 @@ export default function ReverseConverterTool({
       </details>
 
       {/* DropZone */}
-      {(!engineReady || engineLoadFailed) && (
+      {(progress || engineLoadFailed) && (
         <PandocEngineStatus
           dict={dict}
           progress={progress}
@@ -522,11 +526,9 @@ export default function ReverseConverterTool({
         dict={dict}
         accept={isLatex?".tex,.latex":".md,.markdown,.txt"}
         title={isLatex ? ui.latexDrop : dict.pandocConverter.reverseDropzoneTitle}
-        hint={engineReady
-          ? isLatex ? ui.latexHint : dict.pandocConverter.reverseDropzoneHint
-          : dict.pandocConverter.engineConversionHint}
+        hint={isLatex ? ui.latexHint : dict.pandocConverter.reverseDropzoneHint}
         onFiles={handleFiles}
-        disabled={!engineReady || readingResources}
+        disabled={readingResources}
       />
 
       {/* Paste 模式 */}
@@ -534,6 +536,7 @@ export default function ReverseConverterTool({
         <h3 id="paste-title" className="mb-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
           {isLatex ? ui.latexPaste : dict.pandocConverter.reversePasteLabel}
         </h3>
+        {task&&<section data-task-example={taskSlug} className="mb-3 rounded-lg border border-blue-200 p-3 text-sm dark:border-blue-900"><h4 className="font-semibold">{taskUi[0]}</h4><p className="mt-1 leading-relaxed">{task.note}</p><p className="mt-1 text-xs text-zinc-500">{taskUi[8]}</p><div className="mt-2 flex flex-wrap gap-3"><button type="button" className="rounded border border-blue-600 px-3 py-1 text-blue-700 dark:text-blue-300 disabled:opacity-50" disabled={pasteConverting||!!pasteText.trim()} title={taskUi[7]} onClick={()=>setPasteText(task.text)}>{taskUi[6]}</button><a href={"/examples/"+task.file} download className="text-blue-700 underline dark:text-blue-300">{taskUi[2]}</a></div></section>}
         <textarea
           aria-labelledby="paste-title"
           className="h-40 w-full resize-y rounded-lg border border-zinc-300 bg-white p-3 font-mono text-sm text-zinc-800 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
@@ -542,7 +545,7 @@ export default function ReverseConverterTool({
           onChange={(e) => setPasteText(e.target.value)}
           disabled={pasteConverting}
         />
-        <div className="mt-2 flex items-center justify-between">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-zinc-500">
             {pasteText.trim()
               ? `${pasteText.length} ${dict.options.advanced.characters}`
@@ -550,16 +553,11 @@ export default function ReverseConverterTool({
           </span>
           <button
             type="button"
-            className="rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="shrink-0 whitespace-nowrap rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             onClick={handlePasteConvert}
-            disabled={!engineReady || !pasteText.trim() || pasteConverting || readingResources}
-            title={!engineReady ? dict.pandocConverter.engineConversionHint : undefined}
+            disabled={!pasteText.trim() || pasteConverting || readingResources}
           >
-            {!engineReady
-              ? dict.pandocConverter.reverseInitializing
-              : pasteConverting
-                ? dict.pandocConverter.reverseConverting
-                : dict.pandocConverter.reversePasteButton}
+            {pasteConverting ? dict.pandocConverter.reverseConverting : dict.pandocConverter.reversePasteButton}
           </button>
         </div>
         {pasteText.length>60000 && <p className="mt-2 text-xs text-zinc-500">{ui.previewLarge}</p>}

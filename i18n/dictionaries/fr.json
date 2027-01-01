@@ -147,7 +147,7 @@
   },
   "privacy": {
     "badge": "100 % côté client · aucun envoi",
-    "note": "Tout s'exécute localement dans votre navigateur. Coupez le réseau, ça fonctionne encore."
+    "note": "Vos documents sont traités dans le navigateur. La première conversion nécessite une connexion pour charger le moteur ; les images distantes et les langues de l’OCR peuvent aussi en avoir besoin."
   },
   "theme": {
     "label": "Thème",
@@ -654,7 +654,7 @@
           "body": [
             "Sous le capot, cette page exécute le vrai compilateur Pandoc, compilé en WebAssembly. Quand vous déposez un .docx, le lecteur docx de Pandoc mappe les styles Word vers la sémantique du document — Titre 1 devient un titre de niveau 1, les paragraphes de liste deviennent des listes, et les grilles de tableau deviennent des nœuds de tableau dans un arbre de syntaxe abstraite intermédiaire.",
             "Le scripteur Markdown parcourt ensuite cet arbre et émet du GitHub Flavored Markdown : tableaux pipes, blocs de code clôturés, notes de bas de page et listes de tâches. Comme le mappage passe par un arbre sémantique au lieu d'heuristiques HTML, les structures imbriquées survivent bien plus proprement qu'avec les convertisseurs par copier-coller.",
-            "Tout se passe dans votre onglet de navigateur dans un worker en arrière-plan. Le document n'est jamais envoyé — vous pouvez regarder le panneau Network rester vide pendant qu'un rapport de 50 Mo se convertit."
+            "Le fichier Word est traité dans cet onglet. Quand vous le sélectionnez, le navigateur peut télécharger le moteur de conversion. Cette requête n’envoie pas votre document au serveur."
           ]
         },
         {
@@ -1646,17 +1646,17 @@
           ]
         },
         {
-          "h2": "Vérifier la mise en page avant d’enregistrer",
+          "h2": "Structurer un échange à plusieurs voix",
           "body": [
-            "Laissez une ligne vide avant et après les titres, les tableaux et les blocs de code pour qu’ils soient interprétés comme du Markdown.",
-            "Vérifiez les tableaux larges et les longues lignes de code dans l’aperçu d’impression. Le format paysage donne plus de place.",
-            "Le navigateur peut charger les images liées à des adresses externes dans le texte collé."
+            "Séparez chaque question et chaque réponse par un titre. Une ligne qui commence par > est une citation, pas un changement d’interlocuteur.",
+            "Si une réponse a été régénérée, ne gardez que la version à citer. Copiez le texte et la cible des liens : une capture ne conserve pas l’adresse.",
+            "Avant d’imprimer, recherchez dans l’aperçu la dernière phrase de la dernière réponse pour repérer une sélection incomplète."
           ]
         },
         {
           "h2": "Enregistrez uniquement le contenu souhaité",
           "body": [
-            "Copiez la réponse ou l’artefact à conserver, collez-le dans le convertisseur Markdown et relisez l’aperçu. Ajustez les tableaux larges et le code ou choisissez un papier différent. L’outil ne se connecte pas à votre compte et ne lit pas votre historique privé."
+            "Retirez les noms et les messages sans rapport. Un lien de partage n’importe pas une conversation privée : collez les passages à conserver."
           ]
         }
       ],
@@ -1721,17 +1721,17 @@
           ]
         },
         {
-          "h2": "Vérifier la mise en page avant d’enregistrer",
+          "h2": "Choisir ce qu’il faut garder de l’artefact",
           "body": [
-            "Laissez une ligne vide avant et après les titres, les tableaux et les blocs de code pour qu’ils soient interprétés comme du Markdown.",
-            "Vérifiez les tableaux larges et les longues lignes de code dans l’aperçu d’impression. Le format paysage donne plus de place.",
-            "Le navigateur peut charger les images liées à des adresses externes dans le texte collé."
+            "Un artefact Markdown peut être repris en texte. Pour un graphique, un tableau de bord ou une application, choisissez entre la vue et le code source.",
+            "Pour préserver le graphique, exportez une image fixe depuis l’outil d’origine ou imprimez la vue. Ici, le code interactif collé s’imprime comme du texte, sans être exécuté.",
+            "Pour documenter le code, encadrez-le de trois accents graves et indiquez sa version. Les infobulles et les onglets masqués ne sont pas copiés avec la vue."
           ]
         },
         {
           "h2": "Enregistrez uniquement le contenu souhaité",
           "body": [
-            "Copiez la réponse ou l’artefact à conserver, collez-le dans le convertisseur Markdown et relisez l’aperçu. Ajustez les tableaux larges et le code ou choisissez un papier différent. L’outil ne se connecte pas à votre compte et ne lit pas votre historique privé."
+            "Vérifiez un chiffre ou un libellé sur l’original avant d’enregistrer. Un bloc de code non exécuté ne remplace pas le graphique rendu."
           ]
         }
       ],
@@ -2312,7 +2312,7 @@
         {
           "h2": "1. Vos documents ne quittent jamais votre appareil",
           "body": [
-            "Le moteur de conversion est le vrai compilateur Pandoc, compilé en WebAssembly et téléchargé dans votre navigateur une fois. Quand vous déposez un fichier, il est lu et converti localement dans un fil d'arrière-plan sur votre propre ordinateur.",
+            "La première conversion Word, ou une conversion après effacement du cache, peut nécessiter le téléchargement du moteur. Le traitement du document reste local ; les modèles OCR et des ressources auxiliaires peuvent nécessiter une connexion, sans envoyer le document à notre serveur de conversion.",
             "Vous pouvez le vérifier vous-même : ouvrez les outils de développement de votre navigateur, observez l'onglet Network pendant la conversion, et vous ne verrez aucun transfert de fichier."
           ]
         },
@@ -2334,7 +2334,7 @@
         {
           "h2": "4. Stockage local et mise en cache",
           "body": [
-            "Pour garder les visites répétées rapides, le binaire du moteur de conversion (~58 Mo) est stocké dans l'API Cache de votre navigateur. Il s'agit uniquement de données d'application — elles ne contiennent aucune information personnelle et peuvent être effacées à tout moment depuis les paramètres de votre navigateur.",
+            "Le cache du moteur et les préférences locales peuvent être effacés dans les paramètres de données du site du navigateur. Ces fichiers de programme et réglages ne sont pas vos documents.",
             "Votre préférence de thème (clair/sombre) est stockée dans le localStorage de votre appareil."
           ]
         },
@@ -2432,29 +2432,29 @@
         {
           "h2": "Pourquoi nous l'avons construit",
           "body": [
-            "La plupart des convertisseurs en ligne fonctionnent de la même façon : vous envoyez votre document sur un serveur, un script le convertit, et vous téléchargez le résultat. Vos fichiers — qui peuvent contenir des recherches inédites, des plans d'affaires ou des notes personnelles — sont stockés sur la machine de quelqu'un d'autre.",
-            "Nous voulions l'alternative : exactement la même qualité de conversion avec les fichiers ne quittant jamais vos mains."
+            "Un convertisseur cloud reçoit généralement une copie du fichier source, la traite sur un serveur et renvoie le résultat. Cela peut être inadapté aux documents confidentiels.",
+            "Nous proposons le traitement dans le navigateur comme solution alternative, tout en indiquant ses limites de format et de mise en page."
           ]
         },
         {
           "h2": "Comment ça marche",
           "body": [
-            "Sous le capot, le site exécute Pandoc (le convertisseur standard de l'industrie) compilé en WebAssembly. À votre première visite, le moteur (~58 Mo) est téléchargé une fois et mis en cache ; après cela, chaque conversion s'exécute localement dans un fil Web Worker.",
-            "Parce que c'est le vrai Pandoc — pas une réimplémentation partielle — citations, notes de bas de page, tableaux, maths et métadonnées se comportent exactement comme en ligne de commande. Le site prend en charge 14 formats d'entrée et peut aussi résoudre les citations CSL, exécuter des filtres Lua et appliquer des modèles personnalisés, entièrement dans le navigateur."
+            "Pour convertir un document Word, Pandoc s’exécute en arrière-plan dans le navigateur. Ouvrir l’outil ne charge pas le moteur : le chargement commence lorsque vous choisissez un fichier ou lancez l’exemple. Le navigateur peut réutiliser une copie déjà en cache.",
+            "De nombreuses conversions utilisent WebAssembly. Le résultat dépend du format d’entrée et du navigateur ; il ne reproduit pas nécessairement chaque commande du Pandoc de bureau, la pagination de Word ou toutes les combinaisons de citations et filtres. Vérifiez le fichier produit avant de l’utiliser."
           ]
         },
         {
           "h2": "Principes",
           "body": [
             "Confidentialité d'abord : vos documents ne quittent jamais votre appareil — ni en tant qu'envois, ni en tant que télémétrie, ni en tant que journaux.",
-            "Gratuit et rapide : le convertisseur central est gratuit, ne nécessite aucun compte et s'exécute entièrement dans votre navigateur. Le site lui-même est volontairement léger — surtout des pages statiques, pas de frameworks lourds côté client."
+            "La conversion principale est gratuite et sans compte. Le premier chargement du moteur peut prendre du temps sur une connexion lente ou un appareil modeste ; le traitement reste local."
           ]
         },
         {
           "h2": "Qui construit Word→MD",
           "body": [
-            "Word→MD est un projet indépendant, construit et maintenu par un développeur d'outils documentaires avec plus d'une décennie d'expérience dans les flux de contenu. Le site n'est pas affilié au projet Pandoc, n'a pas d'investisseurs, pas d'annonceurs dans l'équipe, et pas d'objectifs de revenus au-delà de la couverture des coûts d'hébergement.",
-            "Les décisions découlent de ce dont les auteurs de documents, chercheurs et rédacteurs techniques ont réellement besoin — pas de ce qui paie les factures ou satisfait les parties prenantes. Si vous trouvez un bug ou voulez une fonctionnalité, écrivez-nous via la page Contact. Les retours façonnent directement la feuille de route."
+            "Word→MD est un projet indépendant d’outils documentaires. Il utilise Pandoc et d’autres composants libres, sans être un service officiel ni bénéficier de leur caution. Le responsable du site maintient le projet. La conversion s’effectue sur votre appareil. Les annonces peuvent contribuer à la maintenance, mais leur consultation n’est pas nécessaire pour convertir un document.",
+            "La page Open Source indique le code et les licences correspondant à la version diffusée. Pour une correction ou une suggestion, écrivez à support@wordtomarkdown.com."
           ]
         }
       ],
@@ -2473,7 +2473,7 @@
         {
           "h2": "E-mail",
           "body": [
-            "Écrivez à support@wordtomarkdown.com et nous vous répondrons, généralement sous quelques jours ouvrés.",
+            "Écrivez à support@wordtomarkdown.com en précisant les formats d’entrée et de sortie, la version du navigateur, le résultat attendu et le problème rencontré.",
             "Pour signaler un problème, veuillez inclure : ce que vous convertissiez (formats d'entrée et de sortie), votre navigateur et sa version, et ce que vous attendiez vs ce qui s'est passé."
           ]
         },
@@ -2543,7 +2543,7 @@
       {
         "h2": "4. Limites assumées",
         "body": [
-          "La première visite télécharge le moteur : environ 56 Mo de WebAssembly, mis en cache ensuite. Sur une connexion lente, la première conversion peut prendre du temps — un convertisseur côté serveur vous le cacherait ; nous ne le pouvons pas.",
+          "La première conversion Word peut nécessiter le téléchargement du moteur (environ 56 Mio avant compression pour le transfert). Une connexion lente ou un cache vide peut allonger cette étape. Le document reste traité sur votre appareil.",
           "Le mode hors ligne ne fonctionne qu'après cette première visite. Un appareil neuf sans aucun réseau ne peut rien convertir, car le moteur n'a jamais été mis en cache.",
           "L'OCR télécharge son modèle de langue depuis le CDN jsDelivr lors de la première utilisation d'une langue (environ 2–15 Mo chacune) et reste bien plus lent que l'extraction native de texte. Les pages scannées, l'écriture manuscrite et les photos à faible contraste sont les cas les plus difficiles.",
           "La conversion entre formats de documents est naturellement destructive : mises en page complexes, colonnes, zones de texte, suivi des modifications, commentaires et certaines équations ne survivent pas à tous les chemins. Relisez toujours le résultat avant de vous y fier.",

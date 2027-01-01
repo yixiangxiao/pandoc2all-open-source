@@ -2,6 +2,7 @@
 export const article = {
   slug: "pandoc-lua-filter-word-headings",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Write a Pandoc Lua Filter",
     metaTitle: "Pandoc Lua Filter: Add Custom Classes to Word Headings",

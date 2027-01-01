@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "verify:seo": "tsx scripts/verify-seo.mts",
+    "verify:quality": "tsx scripts/verify-content-quality.mts",
     "fixtures": "node scripts/make-fixtures.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
     "submit:indexnow:local": "node scripts/submit-indexnow.mjs --local",
@@ -17,8 +18,8 @@
     "source:stage": "node scripts/stage-source.mjs",
     "build:source": "npm run build",
     "build:source:webpack": "npm run build:webpack",
-    "postbuild": "npm run source:pack && npm run source:stage",
-    "postbuild:webpack": "npm run source:pack && npm run source:stage"
+    "postbuild": "npm run source:pack && npm run source:stage && npm run verify:seo && npm run verify:quality",
+    "postbuild:webpack": "npm run source:pack && npm run source:stage && npm run verify:seo && npm run verify:quality"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",

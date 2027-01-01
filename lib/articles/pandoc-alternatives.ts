@@ -3,7 +3,7 @@
 export const article = {
   slug: "pandoc-alternatives",
   datePublished: "2026-10-26",
-  dateModified: "2026-11-08",
+  dateModified: "2027-01-01",
   ctaPath: "/pandoc/",
 
   en: {

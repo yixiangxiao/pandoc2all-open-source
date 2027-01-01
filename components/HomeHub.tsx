@@ -138,7 +138,7 @@ export default function HomeHub({ locale }: { locale: Locale }) {
               </div>
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold">{dict.markdownEditor.editor.placeholder}</span>
+                  <span className="font-semibold">{dict.markdownEditor.hero.title}</span>
                   <span className="text-xs text-zinc-400 font-mono">.md</span>
                 </div>
                 <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">

@@ -404,5 +404,5 @@ export const article = {
     ],
     "cta": "Essayez Pandoc dans votre navigateur"
   },
-  "dateModified": "2026-12-26"
+  "dateModified": "2027-01-01"
 };

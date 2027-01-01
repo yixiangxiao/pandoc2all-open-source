@@ -3,6 +3,7 @@
 export const article = {
   slug: "xlsx-to-markdown-pipe-tables",
   datePublished: "2026-10-22",
+  dateModified: "2027-01-01",
   ctaPath: "/excel-to-markdown/",
 
   en: {

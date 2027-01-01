@@ -2,7 +2,7 @@
 export const article = {
   slug: "markdown-to-word-template",
   datePublished: "2026-10-10",
-  dateModified: "2026-12-27",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Pandoc reference.docx guide",
     metaTitle: "Pandoc reference.docx: Markdown to branded Word templates",

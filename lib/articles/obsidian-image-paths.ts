@@ -2,6 +2,7 @@
 export const article = {
   slug: "docx-to-markdown-obsidian-images",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Docx to Obsidian: fix image paths",
     metaTitle: "Docx to Markdown for Obsidian: Getting Image Paths Right",

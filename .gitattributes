@@ -1,0 +1,9 @@
+# Preserve real fixture bytes and PDF cross-reference offsets across platforms.
+public/examples/*.pdf binary
+public/examples/*.docx binary
+public/examples/*.xlsx binary
+public/examples/*.png binary
+public/examples/*.md text eol=lf
+public/examples/*.bib text eol=lf
+public/examples/*.lua text eol=lf
+public/examples/*.tex text eol=lf

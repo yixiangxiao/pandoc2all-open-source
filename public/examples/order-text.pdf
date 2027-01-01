@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 498 >>
+stream
+BT /F1 14 Tf 72 730 Td (Workshop order) Tj ET
+1 w 72 650 m 340 650 l S 72 615 m 340 615 l S 72 580 m 340 580 l S 72 545 m 340 545 l S 72 545 m 72 650 l S 215 545 m 215 650 l S 340 545 m 340 650 l S
+BT /F1 14 Tf 84 626 Td (Item) Tj ET
+BT /F1 14 Tf 230 626 Td (Qty) Tj ET
+BT /F1 14 Tf 84 591 Td (Paper) Tj ET
+BT /F1 14 Tf 230 591 Td (3) Tj ET
+BT /F1 14 Tf 84 556 Td (Pens) Tj ET
+BT /F1 14 Tf 230 556 Td (7) Tj ET
+BT /F1 14 Tf 72 490 Td (1. Review) Tj ET
+BT /F1 14 Tf 95 465 Td (a. Check totals) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000790 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+860
+%%EOF

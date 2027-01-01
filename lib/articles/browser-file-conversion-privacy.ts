@@ -2,6 +2,7 @@
 export const article = {
   slug: "browser-file-conversion-privacy",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Browser conversion privacy",
     metaTitle: "Browser file conversion: a privacy analysis",

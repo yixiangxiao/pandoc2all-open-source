@@ -5,6 +5,9 @@ import { wordAdvanced } from "@/i18n/wordAdvanced";
 // - 调 pandoc worker 一步到位拿 markdown（无 html 中间缓存）
 // - 选项变化时直接重排队转换
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import WordExample from "./WordExample";
+import WorkflowExample from "./WorkflowExample";
+import { forwardTask } from "@/lib/qualityWorkflows";
 import DropZone from "./DropZone";
 import FileList from "./FileList";
 import ResultPanel from "./ResultPanel";
@@ -74,15 +77,19 @@ function readUrlOutputFormat(): PandocOutputFormat | undefined {
 export default function PandocConverterTool({
   dict,
   locale,
+  taskSlug,
 }: {
   dict: Dictionary;
   /** 语言代码（用于 nudge 链接本地化） */
   locale?: string;
+  taskSlug?: string;
 }) {
+  const task=taskSlug?forwardTask(taskSlug,locale):null;
   const [jobs, setJobs] = useState<FileJob[]>([]);
   const [options, setOptions] = useState<ConvertOptions>({
     ...DEFAULT_OPTIONS,
     outputFormat: "markdown",
+    ...task?.options,
   });
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [pasteHtmlText, setPasteHtmlText] = useState("");
@@ -93,9 +100,10 @@ export default function PandocConverterTool({
   const [engineLoadFailed, setEngineLoadFailed] = useState(false);
 
   // SEO 着陆页：接收全部 14 种输入格式
-  const dropAccept = PANDOC_ACCEPT_ATTR;
+  const dropAccept = task?.accept || PANDOC_ACCEPT_ATTR;
+  const allowPaste = !task || !task.accept || task.accept === ".docx";
   const dropTitle = dict.pandocConverter.dropzone.title;
-  const dropHint = dict.pandocConverter.dropzone.hint;
+  const dropHint = task?.accept || dict.pandocConverter.dropzone.hint;
 
   // pump 循环需要同步读取最新任务列表，ref 作为唯一即时数据源
   const jobsRef = useRef<FileJob[]>([]);
@@ -112,12 +120,12 @@ export default function PandocConverterTool({
   // 不能放在 useState lazy init：hydration 首帧若与 SSR HTML（markdown）不一致，
   // 选项面板的条件渲染字段会直接触发 hydration mismatch。
   useEffect(() => {
-    const preset = readUrlOutputFormat();
+    const preset = taskSlug ? undefined : readUrlOutputFormat();
     if (preset) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- 一次性挂载后预设，非级联渲染
       setOptions((o) => ({ ...o, outputFormat: preset }));
     }
-  }, []);
+  }, [taskSlug]);
 
   const syncJobs = useCallback((next: FileJob[]) => {
     jobsRef.current = next;
@@ -226,91 +234,6 @@ export default function PandocConverterTool({
     }
   }, [updateJob]);
 
-  const addFiles = useCallback(
-    (files: File[]) => {
-      const created: FileJob[] = files.map((file) => {
-        // 按扩展名接受多格式（注册表见 lib/converter/pandocFormats.ts），
-        // .pdf 走 pdf-inspector 独立引擎（pandoc 无 PDF reader）；
-        // .xlsx/.xls 走 SheetJS 独立引擎（pandoc 无 Excel reader）；
-        // 不认识的扩展名（含 .doc）标为 unsupported 给出友好提示
-        const supported =
-          pandocFormatForFile(file.name) != null ||
-          isPdfFile(file.name) ||
-          isXlsxFile(file.name);
-        return {
-          id: jobIdSeq++,
-          name: file.name,
-          size: file.size,
-          kind: "file" as const,
-          file,
-          status: supported ? ("queued" as const) : ("unsupported" as const),
-          error: supported ? undefined : "UNSUPPORTED_FORMAT",
-        };
-      });
-      syncJobs([...jobsRef.current, ...created]);
-      if (created.some((j) => j.status === "queued")) void pump();
-    },
-    [pump, syncJobs]
-  );
-
-  /** 从 Word 粘贴的富文本 HTML 直接建任务（pandoc from: html → markdown） */
-  const addPaste = useCallback(
-    (html: string) => {
-      const job: FileJob = {
-        id: jobIdSeq++,
-        name: `pasted-${pasteSeq++}`,
-        size: html.length,
-        kind: "paste",
-        pasteHtml: html,
-        status: "queued",
-      };
-      syncJobs([...jobsRef.current, job]);
-      void pump();
-    },
-    [pump, syncJobs]
-  );
-
-  // 全局粘贴监听：输入框内不劫持，仅当剪贴板带 text/html（Word 复制）时接管
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      const el = document.activeElement as HTMLElement | null;
-      const tag = el?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || el?.isContentEditable) {
-        return;
-      }
-      const html = e.clipboardData?.getData("text/html");
-      if (!html) return;
-      if (!engineReadyRef.current) return;
-      e.preventDefault();
-      addPaste(html);
-    };
-    window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
-  }, [addPaste]);
-
-  // wasm 加载进度订阅（预取与首次转换共用同一广播）
-  useEffect(() => {
-    setPandocWasmProgressListener((p) => {
-      if (p.phase === "ready") {
-        engineReadyRef.current = true;
-        setEngineReady(true);
-        setEngineLoadFailed(false);
-        setWasmProgress(null);
-        void pump();
-        return;
-      }
-      engineReadyRef.current = false;
-      setEngineReady(false);
-      setWasmProgress({
-        loaded: p.loaded,
-        total: p.total,
-        phase: p.phase,
-        cached: p.cached,
-      });
-    });
-    return () => setPandocWasmProgressListener(null);
-  }, [pump]);
-
   const startEngine = useCallback(() => {
     if (isPandocEngineReady()) {
       engineReadyRef.current = true;
@@ -339,11 +262,97 @@ export default function PandocConverterTool({
       });
   }, [pump]);
 
-  // 进入页面立即预热并展示真实下载进度；已有缓存时几乎零成本。
+  const addFiles = useCallback(
+    (files: File[]) => {
+      const created: FileJob[] = files.map((file) => {
+        // 按扩展名接受多格式（注册表见 lib/converter/pandocFormats.ts），
+        // .pdf 走 pdf-inspector 独立引擎（pandoc 无 PDF reader）；
+        // .xlsx/.xls 走 SheetJS 独立引擎（pandoc 无 Excel reader）；
+        // 不认识的扩展名（含 .doc）标为 unsupported 给出友好提示
+        const supported =
+          (pandocFormatForFile(file.name) != null || isPdfFile(file.name) || isXlsxFile(file.name)) &&
+          (!taskSlug || !dropAccept || dropAccept.split(",").some(ext=>file.name.toLowerCase().endsWith(ext)));
+        return {
+          id: jobIdSeq++,
+          name: file.name,
+          size: file.size,
+          kind: "file" as const,
+          file,
+          status: supported ? ("queued" as const) : ("unsupported" as const),
+          error: supported ? undefined : "UNSUPPORTED_FORMAT",
+        };
+      });
+      syncJobs([...jobsRef.current, ...created]);
+      if (created.some((j) => j.status === "queued")) void pump();
+    },
+    [pump, syncJobs, taskSlug, dropAccept]
+  );
+
+  /** 从 Word 粘贴的富文本 HTML 直接建任务（pandoc from: html → markdown） */
+  const addPaste = useCallback(
+    (html: string) => {
+      const job: FileJob = {
+        id: jobIdSeq++,
+        name: `pasted-${pasteSeq++}`,
+        size: html.length,
+        kind: "paste",
+        pasteHtml: html,
+        status: "queued",
+      };
+      syncJobs([...jobsRef.current, job]);
+      void pump();
+    },
+    [pump, syncJobs]
+  );
+
+  // 全局粘贴监听：输入框内不劫持，仅当剪贴板带 text/html（Word 复制）时接管
   useEffect(() => {
-    const t = setTimeout(startEngine, 0);
-    return () => clearTimeout(t);
-  }, [startEngine]);
+    if(!allowPaste)return;
+    const onPaste = (e: ClipboardEvent) => {
+      const el = document.activeElement as HTMLElement | null;
+      const tag = el?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || el?.isContentEditable) {
+        return;
+      }
+      const html = e.clipboardData?.getData("text/html");
+      if (!html) return;
+      e.preventDefault();
+      addPaste(html);
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, [addPaste,allowPaste]);
+
+  // wasm 加载进度订阅（预取与首次转换共用同一广播）
+  useEffect(() => {
+    setPandocWasmProgressListener((p) => {
+      if (p.phase === "ready") {
+        engineReadyRef.current = true;
+        setEngineReady(true);
+        setEngineLoadFailed(false);
+        setWasmProgress(null);
+        void pump();
+        return;
+      }
+      engineReadyRef.current = false;
+      setEngineReady(false);
+      setWasmProgress({
+        loaded: p.loaded,
+        total: p.total,
+        phase: p.phase,
+        cached: p.cached,
+      });
+    });
+    return () => setPandocWasmProgressListener(null);
+  }, [pump]);
+
+
+
+  // Do not download the engine until a supported file or pasted document is queued.
+  useEffect(() => {
+    if (!jobs.some(j => j.status === "queued") || engineReadyRef.current || engineLoadFailed) return;
+    startEngine();
+  }, [jobs, startEngine, engineLoadFailed]);
 
   /** 用户取消：终止 worker，挂起任务自动重新排队（见 pump catch 的 CANCELLED 分支） */
   const handleCancel = useCallback(() => {
@@ -454,7 +463,7 @@ export default function PandocConverterTool({
 
   return (
     <div className="flex w-full flex-col gap-5">
-      {(!engineReady || engineLoadFailed) && (
+      {!engineReady && (jobs.some(job=>job.status==="queued") || engineLoadFailed) && (
         <PandocEngineStatus
           dict={dict}
           progress={wasmProgress}
@@ -467,39 +476,37 @@ export default function PandocConverterTool({
         onFiles={addFiles}
         accept={dropAccept}
         title={dropTitle}
-        hint={engineReady ? dropHint : dict.pandocConverter.engineConversionHint}
-        disabled={!engineReady}
+        hint={dropHint}
       />
+      {taskSlug && task ? <WorkflowExample locale={locale} slug={taskSlug} onFile={addFiles} /> : <WordExample locale={locale} onFile={addFiles} />}
       {/* 显式 paste HTML 入口（当前已有全局剪贴板监听，这里加 discoverable UI） */}
-      <section aria-labelledby="paste-html-title" className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+      {allowPaste&&<section aria-labelledby="paste-html-title" className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <h3 id="paste-html-title" className="mb-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
           {dict.pandocConverter.pasteHtmlLabel}
         </h3>
         <textarea
+          aria-labelledby="paste-html-title"
           className="h-28 w-full resize-y rounded-lg border border-zinc-300 bg-white p-3 font-mono text-xs text-zinc-800 placeholder:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
           placeholder={dict.pandocConverter.pasteHtmlPlaceholder}
           value={pasteHtmlText}
           onChange={(e) => setPasteHtmlText(e.target.value)}
         />
-        <div className="mt-2 flex items-center justify-between">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-zinc-500">
             {dict.pandocConverter.pasteHtmlHint}
           </span>
           <button
             type="button"
-            className="rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="shrink-0 whitespace-nowrap rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => {
               if (pasteHtmlText.trim()) {
                 addPaste(pasteHtmlText);
                 setPasteHtmlText("");
               }
             }}
-            disabled={!engineReady || !pasteHtmlText.trim()}
-            title={!engineReady ? dict.pandocConverter.engineConversionHint : undefined}
+            disabled={!pasteHtmlText.trim()}
           >
-            {engineReady
-              ? dict.pandocConverter.pasteHtmlButton
-              : dict.pandocConverter.reverseInitializing}
+            {dict.pandocConverter.pasteHtmlButton}
           </button>
         </div>
         {/* Nudge：Markdown 反向转换走独立管线 */}
@@ -514,11 +521,12 @@ export default function PandocConverterTool({
             </Link>
           </p>
         )}
-      </section>
+      </section>}
       <PandocOptionsPanel
         dict={dict}
         options={options}
         onChange={setOptions}
+        locale={locale}
         formats={activeFormats}
         hasXlsx={hasXlsxJob}
       />

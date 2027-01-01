@@ -4,6 +4,7 @@ import { SITE_URL, localePath } from "@/lib/seo";
 import { staticPageLastmod, articleLastmod } from "@/lib/seo/sitemapLastmod";
 import { PDF_LANDING_PAGE, TARGET_LANDING_PAGES, REVERSE_LANDING_PAGE, IMAGE_OCR_LANDING_PAGE, PDF_OUTPUT_LANDING_PAGE, PDF_TARGET_LANDING_PAGES, SCENARIO_LANDING_PAGES, XLSX_LANDING_PAGE } from "@/lib/converter/pandocFormats";
 import { ARTICLES } from "@/lib/articles";
+import { assertEditorialAdmission } from "@/lib/qualityAdmission";
 
 const DOCX_EDITOR_SLUG = "docx-editor";
 const MARKDOWN_EDITOR_SLUG = "markdown-editor";
@@ -28,6 +29,7 @@ function alternates(pathAfterLocale: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  assertEditorialAdmission();
   return [
     // 首页（/en/, /zh/）—— 根路径 / 走 301 → /en/，不放入 sitemap
     // （Bing/Webmaster 指南：sitemap 只列可索引的 canonical URL，不列重定向）

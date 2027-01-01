@@ -1,8 +1,8 @@
 import { wordLanding } from "@/i18n/wordLandings";
-// 按输出格式收敛的着陆页（纯内容页，服务端组件）。
-// 被 /[locale]/[slug]/page.tsx 路由复用；不含 PandocConverterTool（wasm 引擎），
-// 用户点击 CTA 跳到 /[locale]/pandoc/?output={format} 才加载转换器。
-// 这样着陆页零 JS / 零 wasm 加载，LCP 飞快。
+// 服务端渲染任务页；转换器仅在用户选择文件/转换时加载引擎。
+import PandocConverterTool from "./PandocConverterTool";
+import ReverseConverterTool from "./ReverseConverterTool";
+import { isPrintTask } from "@/lib/qualityWorkflows";
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/Seo/JsonLd";
@@ -12,7 +12,6 @@ import { SITE_URL, localePath } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/jsonld";
 import { LANDING_TO_ARTICLES } from "@/lib/seo/internalLinks";
 import { ARTICLES, getArticleContent } from "@/lib/articles";
-import { OUTPUT_SHORT_LABELS } from "@/lib/types";
 import {
   IMAGE_OCR_LANDING_PAGE,
   PDF_LANDING_PAGE,
@@ -32,11 +31,8 @@ export default function TargetToolPage({
   format,
   slug,
   pg: pgOverride,
-  ctaFormat,
-  ctaHref,
   engine,
   badge,
-  ctaHint,
 }: {
   locale: Locale;
   format: TargetLandingFormat;
@@ -56,7 +52,6 @@ export default function TargetToolPage({
 }) {
   const dict = getDictionary(locale);
   const pg = pgOverride ?? dict.targetPages[format as keyof typeof dict.targetPages];
-  const outputFormat = ctaFormat ?? format;
   const isPdf = engine === "pdf-inspector";
   const isSheetjs = engine === "sheetjs";
   const engineTagline =
@@ -134,51 +129,8 @@ export default function TargetToolPage({
           </p>
         </header>
 
-        {/* CTA 卡片：跳到 pandoc 引擎页加载转换器 + wasm */}
-        <Link
-          href={ctaHref ?? `${localePath(locale)}pandoc/?output=${outputFormat}`}
-          className="group flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/60 px-6 py-10 text-center transition-colors hover:border-blue-400 hover:bg-blue-50/60 dark:border-zinc-700 dark:bg-zinc-900/40 dark:hover:border-blue-600 dark:hover:bg-blue-950/30"
-        >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm transition-transform group-hover:scale-105">
-            <svg
-              className="h-7 w-7"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-          </div>
-          <div>
-            <p className="text-lg font-semibold text-zinc-800 dark:text-zinc-100">
-              {dict.common.clickToStart}
-            </p>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {ctaHint
-                ? ctaHint.replace("{label}", pg.label)
-                : dict.common.ctaHintOutput.replace("{label}", OUTPUT_SHORT_LABELS[outputFormat])}
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400">
-            {dict.common.startNow}
-            <svg
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </span>
-        </Link>
+        {/* 通过页面提供直接操作，按需加载转换引擎。 */}
+        {isPrintTask(slug) ? <ReverseConverterTool dict={dict} locale={locale} presetFormat="pdf" taskSlug={slug}/> : <PandocConverterTool dict={dict} locale={locale} taskSlug={slug === "to-markdown" ? undefined : slug} />}
 
         {/* ===== 支持的输入格式表格 ===== */}
         {pg.supportedFormats && pg.supportedFormats.length > 0 && (

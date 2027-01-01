@@ -2,6 +2,7 @@
 export const article = {
   slug: "markdown-to-pdf-without-latex",
   datePublished: "2026-10-16",
+  dateModified: "2027-01-01",
   ctaPath: "/markdown-to-pdf/",
   en: {
     linkTitle: "Markdown to PDF, No LaTeX",

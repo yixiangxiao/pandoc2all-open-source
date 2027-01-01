@@ -1,0 +1,196 @@
+[
+  {
+    "slug": "docx-to-markdown-obsidian-images",
+    "files": [
+      "workflow-{lang}.docx",
+      "inventory-figure.png"
+    ],
+    "reference": "https://help.obsidian.md/attachments",
+    "label": "Obsidian Help",
+    "test": "test-word-advanced.mjs"
+  },
+  {
+    "slug": "word-to-markdown-migration-guide",
+    "files": [
+      "stock-{lang}.docx",
+      "stock-{lang}.md"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html",
+    "label": "Pandoc Manual",
+    "test": "check-word-example.mts"
+  },
+  {
+    "slug": "gfm-vs-commonmark",
+    "files": [
+      "stock-{lang}.md"
+    ],
+    "reference": "https://github.github.com/gfm/",
+    "label": "GFM specification",
+    "test": "check-word-example.mts"
+  },
+  {
+    "slug": "batch-convert-academic-papers-apa",
+    "files": [
+      "citation.md",
+      "citation.bib"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html#citations",
+    "label": "Pandoc Manual · Citations",
+    "test": "test-pandoc-p3a.mjs"
+  },
+  {
+    "slug": "markdown-to-word-template",
+    "files": [
+      "stock-{lang}.md",
+      "workflow-{lang}.docx"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html#option--reference-doc",
+    "label": "Pandoc Manual · Reference DOCX",
+    "test": "test-word-source.mjs"
+  },
+  {
+    "slug": "browser-file-conversion-privacy",
+    "files": [
+      "stock-{lang}.docx"
+    ],
+    "reference": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+    "label": "MDN · File API",
+    "test": "check-quality-workflows.mts"
+  },
+  {
+    "slug": "cloud-vs-local-conversion",
+    "files": [
+      "stock-{lang}.docx",
+      "stock-{lang}.md"
+    ],
+    "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+    "label": "MDN · Web Workers",
+    "test": "check-quality-workflows.mts"
+  },
+  {
+    "slug": "mammoth-vs-pandoc-wasm",
+    "files": [
+      "stock-{lang}.docx",
+      "stock-{lang}.md"
+    ],
+    "reference": "https://github.com/mwilliamson/mammoth.js",
+    "label": "Mammoth documentation",
+    "test": "check-word-example.mts"
+  },
+  {
+    "slug": "pandoc-csl-citations-browser",
+    "files": [
+      "citation.md",
+      "citation.bib"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html#citations",
+    "label": "Pandoc Manual · Citations",
+    "test": "test-pandoc-p3a.mjs"
+  },
+  {
+    "slug": "pandoc-lua-filter-word-headings",
+    "files": [
+      "stock-{lang}.docx",
+      "headings.lua"
+    ],
+    "reference": "https://pandoc.org/lua-filters.html",
+    "label": "Pandoc Lua Filters",
+    "test": "test-pandoc-p3a.mjs"
+  },
+  {
+    "slug": "pdf-to-markdown-guide",
+    "files": [
+      "order-text.pdf",
+      "order-scan.pdf"
+    ],
+    "reference": "https://github.com/naptha/tesseract.js",
+    "label": "Tesseract.js",
+    "test": "test-pdf-llm-p1.mjs"
+  },
+  {
+    "slug": "pdf-markdown-for-llm",
+    "files": [
+      "order-text.pdf"
+    ],
+    "reference": "https://github.github.com/gfm/",
+    "label": "GFM specification",
+    "test": "test-pdf-llm-p1.mjs"
+  },
+  {
+    "slug": "extract-tables-pdf-to-markdown",
+    "files": [
+      "order-text.pdf"
+    ],
+    "reference": "https://github.github.com/gfm/",
+    "label": "GFM specification",
+    "test": "test-pdf-llm-p1.mjs"
+  },
+  {
+    "slug": "scanned-pdf-vs-text-pdf",
+    "files": [
+      "order-text.pdf",
+      "order-scan.pdf",
+      "order-scan.png"
+    ],
+    "reference": "https://tesseract-ocr.github.io/tessdoc/",
+    "label": "Tesseract documentation",
+    "test": "test-pdf-llm-p1.mjs"
+  },
+  {
+    "slug": "pdf-to-docx-html-roundtrip",
+    "files": [
+      "order-text.pdf"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html",
+    "label": "Pandoc Manual",
+    "test": "check-quality-workflows.mts"
+  },
+  {
+    "slug": "free-local-ocr-image-to-markdown",
+    "files": [
+      "order-scan.png",
+      "order-scan.pdf"
+    ],
+    "reference": "https://github.com/naptha/tesseract.js",
+    "label": "Tesseract.js",
+    "test": "test-ocr-tables.mjs"
+  },
+  {
+    "slug": "markdown-to-pdf-without-latex",
+    "files": [
+      "report-{lang}.md"
+    ],
+    "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing",
+    "label": "MDN · Printing",
+    "test": "test-reverse-feasibility.mjs"
+  },
+  {
+    "slug": "xlsx-to-markdown-pipe-tables",
+    "files": [
+      "order.xlsx"
+    ],
+    "reference": "https://docs.sheetjs.com/docs/",
+    "label": "SheetJS documentation",
+    "test": "test-xlsx-p1.mjs"
+  },
+  {
+    "slug": "pandoc-alternatives",
+    "files": [
+      "stock-{lang}.docx",
+      "stock-{lang}.md"
+    ],
+    "reference": "https://pandoc.org/MANUAL.html",
+    "label": "Pandoc Manual",
+    "test": "check-word-example.mts"
+  },
+  {
+    "slug": "docx-to-markdown-for-rag",
+    "files": [
+      "workflow-{lang}.docx",
+      "inventory-figure.png"
+    ],
+    "reference": "https://github.github.com/gfm/",
+    "label": "GFM specification",
+    "test": "test-word-advanced.mjs"
+  }
+]

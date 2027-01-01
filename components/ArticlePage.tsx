@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleEvidence from "./ArticleEvidence";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/Seo/JsonLd";
 import type { Locale } from "@/i18n/config";
@@ -113,6 +114,7 @@ export default function ArticlePage({
           </section>
         ))}
 
+        {slug.startsWith("articles/") && <ArticleEvidence slug={slug.slice(9)} locale={locale} publication={publication}/>}
         {related && related.length > 0 && (
           <section aria-label={dict?.articles.relatedTitle ?? "Keep reading"} className="mt-10">
             <h2 className="mb-3 text-lg font-bold tracking-tight">

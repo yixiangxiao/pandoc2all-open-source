@@ -2,6 +2,7 @@
 export const article = {
   slug: "batch-convert-academic-papers-apa",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Batch papers with APA citations",
     metaTitle: "Batch Convert Academic Papers to Markdown with APA Citations",

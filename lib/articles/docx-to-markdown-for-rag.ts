@@ -2,7 +2,7 @@
 export const article = {
   "slug": "docx-to-markdown-for-rag",
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-01",
   "ctaPath": "/word-to-rag/",
   "en": {
     "linkTitle": "DOCX for RAG",

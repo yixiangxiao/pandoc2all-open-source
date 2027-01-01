@@ -423,5 +423,5 @@ export const article = {
     ],
     "cta": "Convertir un PDF en Markdown gratuitement"
   },
-  "dateModified": "2026-12-26"
+  "dateModified": "2027-01-01"
 };

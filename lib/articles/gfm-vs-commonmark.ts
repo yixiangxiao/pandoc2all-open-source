@@ -452,5 +452,5 @@ export const article = {
     ],
     "cta": "Convertir gratuitement dans le navigateur"
   },
-  "dateModified": "2026-12-26"
+  "dateModified": "2027-01-01"
 };

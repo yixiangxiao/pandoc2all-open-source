@@ -2,6 +2,7 @@
 export const article = {
   slug: "pdf-markdown-for-llm",
   datePublished: "2026-10-12",
+  dateModified: "2027-01-01",
   ctaPath: "/pdf-to-markdown/",
   en: {
     linkTitle: "PDFs for LLMs",

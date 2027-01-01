@@ -147,7 +147,7 @@
   },
   "privacy": {
     "badge": "100% client-side · no uploads",
-    "note": "Everything runs locally in your browser. Disconnect your network and it still works."
+    "note": "Your documents are processed in your browser. The first conversion needs a connection to load the engine; linked images and OCR language files may also need the network."
   },
   "theme": {
     "label": "Theme",
@@ -654,7 +654,7 @@
           "body": [
             "Under the hood this page runs the real Pandoc compiler, compiled to WebAssembly. When you drop a .docx, Pandoc's docx reader maps Word styles to document semantics — Heading 1 becomes a level-1 heading, list paragraphs become lists, and table grids become table nodes in an intermediate abstract syntax tree.",
             "The Markdown writer then walks that tree and emits GitHub Flavored Markdown: pipe tables, fenced code blocks, footnotes and task lists. Because the mapping goes through a semantic tree instead of HTML heuristics, nested structures survive far more cleanly than with copy-paste converters.",
-            "Everything happens inside your browser tab in a background worker. The document is never uploaded — you can watch the Network panel stay empty while a 50 MB report converts."
+            "The Word file stays in this tab. When you select a document, we may download the conversion engine; those network requests are not uploads of your file."
           ]
         },
         {
@@ -1646,17 +1646,17 @@
           ]
         },
         {
-          "h2": "Check the layout before saving",
+          "h2": "Keep a conversation readable",
           "body": [
-            "Leave a blank line around headings, tables and fenced code blocks so they render as Markdown.",
-            "Review the print preview for wide tables or long lines of code. Try landscape orientation if you need more width.",
-            "The browser may load images from external URLs in the pasted content."
+            "Use one heading for each question and answer. A line starting with > is a quotation, not a new speaker.",
+            "If you regenerated an answer, keep the version you intend to cite. Copy a link and its label together; a screenshot alone will not preserve the destination.",
+            "Before printing, search the preview for the last sentence of the last reply. This catches a missing turn in a long selection."
           ]
         },
         {
           "h2": "Keep control of what appears in the PDF",
           "body": [
-            "Copy the answer or artifact you actually want to keep, paste it into the Markdown converter and check the preview. If a code block or wide table overflows, adjust it or choose a suitable page size in the print dialog. Only the pasted content is included; this tool does not sign in to or fetch private conversation history."
+            "Leave out names and unrelated messages. A shared conversation URL is not an import: paste the actual passages instead."
           ]
         }
       ],
@@ -1721,17 +1721,17 @@
           ]
         },
         {
-          "h2": "Check the layout before saving",
+          "h2": "Choose the right part of an artifact",
           "body": [
-            "Leave a blank line around headings, tables and fenced code blocks so they render as Markdown.",
-            "Review the print preview for wide tables or long lines of code. Try landscape orientation if you need more width.",
-            "The browser may load images from external URLs in the pasted content."
+            "A Markdown artifact can go in as text. For a chart, dashboard or app, decide whether the PDF needs the visible result or the source code.",
+            "For a visible chart, export a static figure from the original app or print that view. Pasting interactive code here prints text; it does not run the app.",
+            "To document implementation, put source between triple backticks. Label the version; settings, tooltips and hidden tabs are not captured by copying one view."
           ]
         },
         {
           "h2": "Keep control of what appears in the PDF",
           "body": [
-            "Copy the answer or artifact you actually want to keep, paste it into the Markdown converter and check the preview. If a code block or wide table overflows, adjust it or choose a suitable page size in the print dialog. Only the pasted content is included; this tool does not sign in to or fetch private conversation history."
+            "Check a number or label against the artifact before saving. Do not present an unexecuted code block as the chart it describes."
           ]
         }
       ],
@@ -2312,7 +2312,7 @@
         {
           "h2": "1. Your documents never leave your device",
           "body": [
-            "The conversion engine is the real Pandoc compiler, compiled to WebAssembly and downloaded to your browser once. When you drop a file, it is read and converted locally in a background thread on your own computer.",
+            "For Word conversion, the engine may be downloaded on the first operation or after the browser clears its cache. Ordinary conversion is local; language models for OCR or requests for auxiliary resources may use the network. This does not send the document to our conversion server.",
             "You can verify this yourself: open your browser's developer tools, watch the Network tab while converting, and you will see no file transfers."
           ]
         },
@@ -2334,7 +2334,7 @@
         {
           "h2": "4. Local storage and caching",
           "body": [
-            "To keep repeat visits fast, the conversion engine binary (~58 MB) is stored in your browser's Cache API. This is application data only — it contains no personal information and can be cleared at any time from your browser settings.",
+            "The engine cache and the local preference store can be cleared from the browser's site-data settings. Cached binaries and settings are not the contents of your documents.",
             "Your theme preference (light/dark) is stored in localStorage on your device."
           ]
         },
@@ -2432,29 +2432,29 @@
         {
           "h2": "Why we built this",
           "body": [
-            "Most online converters work the same way: you upload your document to a server, a script converts it, and you download the result. Your files — which may contain unpublished research, business plans or personal notes — sit on someone else's machine.",
-            "We wanted the alternative: the exact same conversion quality with the files never leaving your hands."
+            "Cloud-based converters usually receive a copy of the source file, process it on a server and return the result. That can be unsuitable for confidential drafts.",
+            "We offer browser-based document processing as another option, with clear limits on format and layout."
           ]
         },
         {
           "h2": "How it works",
           "body": [
-            "Under the hood, the site runs Pandoc (the industry-standard converter) compiled to WebAssembly. On your first visit the engine (~58 MB) is downloaded once and cached; after that, every conversion runs locally in a Web Worker thread.",
-            "Because it is the real Pandoc — not a partial reimplementation — citations, footnotes, tables, math and metadata all behave exactly as they do on the command line. The site supports 14 input formats and can also resolve CSL citations, run Lua filters and apply custom templates, entirely in the browser."
+            "For Word conversion, the browser runs Pandoc in a background Web Worker. Opening the Word tool does not itself load the engine. Choosing a document or running the example starts the first load; a cached copy may be reused.",
+            "The WebAssembly engine is used for many conversion tasks. Results depend on the input format and supported browser features; they need not match a desktop Pandoc command, Word's page layout or every citation/filter combination. Check converted files before use."
           ]
         },
         {
           "h2": "Principles",
           "body": [
             "Privacy first: your documents never leave your device — not as uploads, not as telemetry, not as logs.",
-            "Free and fast: the core converter is free, requires no account, and runs entirely in your browser. The site itself is intentionally lightweight — mostly static pages, no heavyweight frameworks on the client."
+            "The core conversion is free and requires no account. Loading a large local engine may take time on slow devices; processing remains on the device."
           ]
         },
         {
           "h2": "Who builds Word→MD",
           "body": [
-            "Word→MD is an independent project, built and maintained by a document tooling developer with over a decade of experience in content workflows. The site is not affiliated with the Pandoc project, has no investors, no advertisers on the team, and no revenue goals beyond covering hosting costs.",
-            "Decisions flow from what document authors, researchers and technical writers actually need — not from what pays the bills or satisfies stakeholders. If you find a bug or want a feature, drop us a line through the Contact page. Feedback directly shapes the roadmap."
+            "Word→MD is an independent document-tool project. It uses Pandoc and other open-source components, but is not affiliated with or endorsed by their maintainers. The project is maintained by the Word→MD site operator. The converter runs on your device. Advertising may help fund maintenance; advertising is not required to convert a document.",
+            "Use the open-source page to identify the corresponding software release and its licenses. For updates or corrections, contact support@wordtomarkdown.com."
           ]
         }
       ],
@@ -2473,7 +2473,7 @@
         {
           "h2": "Email",
           "body": [
-            "Write to support@wordtomarkdown.com and we will get back to you, usually within a few business days.",
+            "Write to support@wordtomarkdown.com. Include the input and output formats, browser version, the expected result and the observed problem.",
             "When reporting an issue, please include: what you were converting (input and output formats), your browser and version, and what you expected vs. what happened."
           ]
         },
@@ -2543,7 +2543,7 @@
       {
         "h2": "4. Honest limitations",
         "body": [
-          "The first visit downloads the engine: about 56 MB of WebAssembly, cached afterwards. On a slow connection the first conversion can take a while — a server-based converter would hide that from you; we cannot.",
+          "The first Word conversion may need to download the engine (about 56 MiB before transfer compression). A slow connection or an empty browser cache can make this step take longer. The Word document is processed locally.",
           "Offline only works after that first visit. A brand-new device with no network at all cannot convert anything, because the engine has never been cached.",
           "OCR fetches its language model from the jsDelivr CDN the first time you use a language (about 2–15 MB each) and is far slower than native text extraction. Scanned pages, handwriting and low-contrast photos are the hardest cases.",
           "Conversion between document formats is lossy by nature: complex layouts, columns, text boxes, tracked changes, comments and some equations do not survive every path. Always review the output before relying on it.",

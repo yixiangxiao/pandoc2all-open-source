@@ -1,9 +1,9 @@
 {
   "project": "Word-to-Markdown / pandoc2all",
-  "sourceBase": "ea780c84291882dcf37e180d3c1a7197822063bb",
+  "sourceBase": "f34a7400489debca46b75fe78eaba5bb5a7c3052",
   "candidateOnly": false,
-  "notes": "Maintained public release based on the initial reviewed source snapshot plus synchronous Word P0-P6 changes. The exact current release is identified by publicSourceTag and the reviewed source manifest; no private Git history or operator data. Upstream exact-build limitations remain disclosed.",
-  "includedCount": 619,
+  "notes": "Reviewed corresponding source release. sourceBase records the previous public commit; the immutable publicSourceTag identifies this release. Publish and verify the public tag before deploying the matching application.",
+  "includedCount": 688,
   "excludedCategories": [
     "Git history, local machine and deployment caches",
     "private SEO analytics and disavow lists",
@@ -12,5 +12,6 @@
     "prior test fixture binaries (synthetic generator retained)",
     "non-runtime screenshot and notes"
   ],
-  "publicSourceTag": "source-2026-12-27-r3"
+  "publicSourceTag": "source-2027-01-01-r4",
+  "previousPublicSourceTag": "source-2026-12-27-r3"
 }

@@ -255,5 +255,5 @@ export const article = {
     ],
     "cta": "Convertir un PDF texte"
   },
-  "dateModified": "2026-12-26"
+  "dateModified": "2027-01-01"
 };

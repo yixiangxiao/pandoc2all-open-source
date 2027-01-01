@@ -41,43 +41,43 @@ export function articleLastmod(slug: string): Date {
  */
 const STATIC_PAGE_LASTMOD: Record<string, string> = {
   // 首页（redirect / → /en/ 独立记录）
-  "/": "2026-12-09",
+  "/": "2027-01-01",
   // 编辑器日期取自对应页面最近一次内容提交，避免每次构建刷新。
   "/markdown-editor/": "2026-11-01",
   "/docx-editor/": "2026-12-27",
   // Pandoc 引擎总入口
-  "/pandoc/": "2026-12-27",
+  "/pandoc/": "2027-01-01",
   // 正向着陆页
-  "/to-markdown/": "2026-12-27",
-  "/to-html/": "2026-12-27",
-  "/to-rst/": "2026-10-09",
-  "/to-latex/": "2026-12-27",
+  "/to-markdown/": "2027-01-01",
+  "/to-html/": "2027-01-01",
+  "/to-rst/": "2027-01-01",
+  "/to-latex/": "2027-01-01",
   // 反向着陆页
-  "/from-markdown/": "2026-12-27",
-  "/latex-to-word/": "2026-12-27",
+  "/from-markdown/": "2027-01-01",
+  "/latex-to-word/": "2027-01-01",
   "/extract-word-images/": "2026-12-27",
   "/word-to-rag/": "2026-12-27",
   // PDF 着陆页
-  "/pdf-to-markdown/": "2026-12-26",
+  "/pdf-to-markdown/": "2027-01-01",
   // OCR 着陆页（图片 / 扫描版 PDF → Markdown）
   "/image-to-markdown/": "2026-12-26",
   // Excel 着陆页（SheetJS 引擎）
-  "/excel-to-markdown/": "2026-10-22",
+  "/excel-to-markdown/": "2027-01-01",
   // Markdown → PDF 着陆页
-  "/markdown-to-pdf/": "2026-11-15",
+  "/markdown-to-pdf/": "2027-01-01",
   // PDF → docx / html 着陆页
-  "/pdf-to-docx/": "2026-12-26",
-  "/pdf-to-html/": "2026-12-26",
+  "/pdf-to-docx/": "2027-01-01",
+  "/pdf-to-html/": "2027-01-01",
   // 场景着陆页（AI 对话 / 简历 / 报告 → PDF）
-  "/chatgpt-to-pdf/": "2026-12-26",
-  "/claude-to-pdf/": "2026-12-26",
-  "/resume-to-pdf/": "2026-10-16",
-  "/report-to-pdf/": "2026-10-16",
+  "/chatgpt-to-pdf/": "2027-01-01",
+  "/claude-to-pdf/": "2027-01-01",
+  "/resume-to-pdf/": "2027-01-01",
+  "/report-to-pdf/": "2027-01-01",
   // Word → 目标平台 / 工作流场景页
-  "/word-to-obsidian/": "2026-12-26",
-  "/word-to-notion/": "2026-12-26",
-  "/word-to-github-readme/": "2026-12-09",
-  "/word-to-hugo/": "2026-12-26",
+  "/word-to-obsidian/": "2027-01-01",
+  "/word-to-notion/": "2027-01-01",
+  "/word-to-github-readme/": "2027-01-01",
+  "/word-to-hugo/": "2027-01-01",
   // 对比页
   "/vs/pandoc/": "2026-10-12",
   "/vs/cloudconvert/": "2026-10-12",
@@ -86,12 +86,12 @@ const STATIC_PAGE_LASTMOD: Record<string, string> = {
   // 文章索引
   "/articles/": "2026-12-26",
   // 法律页（极低频，一次写死）
-  "/privacy/": "2026-10-10",
+  "/privacy/": "2027-01-01",
   "/terms/": "2026-10-10",
-  "/about/": "2026-10-10",
-  "/contact/": "2026-10-10",
+  "/about/": "2027-01-01",
+  "/contact/": "2027-01-01",
   // 可验证本地页
-  "/verify/": "2026-10-20",
+  "/verify/": "2027-01-01",
 };
 
 /**
@@ -102,8 +102,6 @@ const STATIC_PAGE_LASTMOD: Record<string, string> = {
  * @param path 完整路径如 "/en/to-markdown/" 或 "/zh/vs/pandoc/"；根路径传 "/"
  */
 export function staticPageLastmod(path: string): Date {
-  // English homepage is deliberately unchanged; only other language homes were edited.
-  if (/^\/(?:zh|de|es|ja|fr)\/$/.test(path)) return new Date("2026-12-26");
   // 根路径直接查
   if (path === "/") {
     const v = STATIC_PAGE_LASTMOD["/"];

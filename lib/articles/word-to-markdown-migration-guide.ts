@@ -2,6 +2,7 @@
 export const article = {
   slug: "word-to-markdown-migration-guide",
   datePublished: "2026-10-10",
+  dateModified: "2027-01-01",
   en: {
     linkTitle: "Word to Markdown migration guide",
     metaTitle: "Word to Markdown Migration Guide: Footnotes, Tables, LaTeX",

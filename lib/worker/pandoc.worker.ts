@@ -14,6 +14,7 @@ import { createPandocInstance, type PandocInstance } from "./pandocWasmCore.js";
 import {
   applyProOptions,
   buildPandocOptions,
+  convertWithWordTables,
   buildPandocPasteOptions,
   buildPandocMarkdownSourceOptions,
   buildPandocXlsxOptions,
@@ -552,7 +553,7 @@ async function handle(req: PandocWorkerRequest): Promise<void> {
       stdin = new TextDecoder().decode(data);
     }
 
-    const result = await instance.convert(pandocOpts, stdin, files);
+    const result = await convertWithWordTables(instance, pandocOpts, stdin, files);
 
     // 提取文档元数据（按扩展名分发 docx/odt/epub；paste 与其余格式返回 {}）
     const meta = isPaste ? {} : await extractMetaForFile(fileName, data);
