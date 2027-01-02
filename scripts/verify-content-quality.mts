@@ -42,6 +42,11 @@ for(const e of entries){
   const [exercise,name]=cases[slug];
   assert.ok(main.includes('data-task-example="'+exercise+'"') && main.includes('href="/examples/'+name+'"'),e.url+" missing exercise");
  }
+ if(slug==="image-to-markdown"){
+  assert.ok(main.includes('<option value="code">'),e.url+" missing code screenshot layout");
+  const sample=fs.readFileSync("out/examples/code-python.png");
+  assert.equal(sample.readUInt32BE(0),0x89504e47,"missing code practice PNG");
+ }
  if(type==="comparison"||slug==="guide"||slug==="verify"){
   assert.ok(main.includes('data-word-practice="'+lang+'"')&&main.includes('href="/examples/stock-'+lang+'.docx"'),e.url);
  }

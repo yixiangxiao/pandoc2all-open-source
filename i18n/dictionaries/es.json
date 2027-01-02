@@ -1311,7 +1311,13 @@
     "structureHint": "En el modo estructurado, las filas separadas por huecos de columna claros se reconstruyen como tablas Markdown. Las disposiciones dudosas se mantienen como líneas de texto, así que vuelve al modo simple si la detección falla.",
     "preprocessLabel": "Preprocesado de imagen",
     "preprocessHint": "Escala de grises + estirado de contraste elimina los colores del resaltado de sintaxis y mejora el reconocimiento de texto en código y escaneos en color, sin destruir el anti-aliasing.",
-    "note": "La primera vez se descargan los datos de idioma del OCR (unos 2–15 MB) desde un CDN; tu navegador los guarda en caché después. Las imágenes y los PDFs en sí nunca se suben."
+    "note": "La primera vez se descargan los datos de idioma del OCR (unos 2–15 MB) desde un CDN; tu navegador los guarda en caché después. Las imágenes y los PDFs en sí nunca se suben.",
+    "codeMode": "Captura de código",
+    "codeLanguage": "Lenguaje de resaltado",
+    "auto": "Automático",
+    "codeHint": "Recorta la captura a un panel sin números de línea. Usa la imagen original con letra monoespaciada y OCR en inglés para código en inglés. Revisa la sangría estimada, comillas, paréntesis, 0/O y 1/l.",
+    "edit": "Revisar fuente Markdown",
+    "reviewChar": "Revisa «{char}» en la línea {line} del código fuente"
   },
   "ocrPage": {
     "slug": "image-to-markdown",
@@ -1323,7 +1329,7 @@
     },
     "hero": {
       "title": "Convertir imágenes y PDF escaneados a Markdown",
-      "subtitle": "Añade una imagen o un PDF escaneado y elige el idioma del texto. Ejecuta el reconocimiento de texto (OCR) y revisa el resultado antes de descargarlo. Tus archivos se quedan en tu dispositivo.",
+      "subtitle": "Elige primero el idioma del OCR y la disposición del texto. Al añadir una imagen o un PDF escaneado, el reconocimiento comienza en tu dispositivo. Revisa y edita el Markdown antes de descargarlo.",
       "badge": "OCR · tesseract.js · en el navegador · privado"
     },
     "guide": [
@@ -1339,8 +1345,15 @@
         "h2": "Cómo obtener resultados de OCR precisos",
         "body": [
           "Escanea a 300 DPI o más y mantén la página recta. La baja resolución y la inclinación pronunciada son las dos mayores causas de caracteres mal leídos; el motor renderiza cada página hasta 2200 px en su lado más largo para dar al reconocedor suficiente detalle.",
-          "Elige el idioma que coincida con el documento. El reconocedor carga un modelo de idioma cada vez, y pedir el script equivocado (inglés en un escaneo en alemán, por ejemplo) aumenta tanto la tasa de error como el tiempo de procesamiento.",
+          "Elige inglés para el código en inglés. Para comentarios en chino simplificado, selecciona chino simplificado y se cargarán los modelos de chino e inglés. Vuelve a añadir el archivo después de cambiar los ajustes.",
           "El modo estructurado intenta reconstruir tablas sencillas, encabezados y listas a partir de las posiciones de las palabras. Si hay formularios complejos o columnas dudosas, cambia a texto plano y reorganiza el resultado; revisa cifras, nombres y referencias."
+        ]
+      },
+      {
+        "h2": "Extraer código y comprobar la sangría",
+        "body": [
+          "Elige Captura de código y el lenguaje de resaltado antes de añadir el archivo. Prueba el preprocesamiento con fondos oscuros. Cada página genera un bloque. Edita el lenguaje en su primera línea para cambiar el resaltado.",
+          "En Python, revisa la sangría del cuerpo de cada bucle. Compara espacios, dos puntos y nombres de variables con la imagen antes de descargar el .md. El código detectado nunca se ejecuta."
         ]
       }
     ],

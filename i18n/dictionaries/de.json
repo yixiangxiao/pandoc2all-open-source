@@ -1311,7 +1311,13 @@
     "structureHint": "Im strukturierten Modus werden Zeilen mit klaren Spaltenlücken als Markdown-Tabellen rekonstruiert. Unklare Layouts bleiben einfache Textzeilen – bei falscher Erkennung einfach zurückwechseln.",
     "preprocessLabel": "Bildvorverarbeitung",
     "preprocessHint": "Graustufen + Kontrastdehnung entfernen Syntax-Highlighting-Farben und verbessern die Texterkennung bei Code und farbigen Scans, ohne Anti-Aliasing zu zerstören.",
-    "note": "Beim ersten Durchlauf werden die OCR-Sprachdaten (etwa 2–15 MB) von einem CDN heruntergeladen; Ihr Browser speichert sie anschließend im Cache. Die Bilder und PDFs selbst werden nie hochgeladen."
+    "note": "Beim ersten Durchlauf werden die OCR-Sprachdaten (etwa 2–15 MB) von einem CDN heruntergeladen; Ihr Browser speichert sie anschließend im Cache. Die Bilder und PDFs selbst werden nie hochgeladen.",
+    "codeMode": "Code-Screenshot",
+    "codeLanguage": "Syntaxhervorhebung",
+    "auto": "Automatisch",
+    "codeHint": "Schneiden Sie Zeilennummern und Seitenleisten ab. Nutzen Sie die Originalaufnahme in Festbreitenschrift und für englischen Code englische OCR. Prüfen Sie Einzüge, Anführungszeichen, Klammern, 0/O und 1/l.",
+    "edit": "Markdown-Quelltext prüfen",
+    "reviewChar": "„{char}“ in Quelltextzeile {line} prüfen"
   },
   "ocrPage": {
     "slug": "image-to-markdown",
@@ -1323,7 +1329,7 @@
     },
     "hero": {
       "title": "Bilder und gescannte PDFs in Markdown umwandeln",
-      "subtitle": "Fügen Sie ein Bild oder eine gescannte PDF-Datei hinzu und wählen Sie die Sprache des Textes. Starten Sie die Texterkennung (OCR) und prüfen Sie das Ergebnis vor dem Download. Ihre Dateien bleiben auf Ihrem Gerät.",
+      "subtitle": "Wählen Sie zuerst OCR-Sprache und Layout. Sobald Sie ein Bild oder eine gescannte PDF-Datei hinzufügen, startet die Erkennung auf Ihrem Gerät. Prüfen und bearbeiten Sie den Markdown-Text vor dem Download.",
       "badge": "OCR · tesseract.js · im Browser · privat"
     },
     "guide": [
@@ -1339,8 +1345,15 @@
         "h2": "Genaue OCR-Ergebnisse erzielen",
         "body": [
           "Scannen Sie mit 300 DPI oder höher und halten Sie die Seite gerade. Niedrige Auflösung und starke Schrägstellung sind die zwei häufigsten Ursachen für falsch gelesene Zeichen; die Engine rendert jede Seite mit bis zu 2200 px an der langen Kante, um dem Erkennungsmodul genügend Details zu liefern.",
-          "Wählen Sie die Sprache, die zum Dokument passt. Das Erkennungsmodul lädt jeweils ein Sprachmodell, und die falsche Schrift (etwa Englisch bei einem deutschen Scan) erhöht sowohl die Fehlerquote als auch die Verarbeitungszeit.",
+          "Für englischen Code wählen Sie Englisch. Bei Kommentaren in vereinfachtem Chinesisch wählen Sie vereinfachtes Chinesisch. So werden das chinesische und das englische Modell geladen. Fügen Sie die Datei nach einer Änderung der Einstellungen erneut hinzu.",
           "Der strukturierte Modus versucht, aus den erkannten Wortpositionen klare Tabellen, Überschriften und Listen zu bilden. Wechseln Sie bei komplizierten Formularen oder unklaren Spalten zum reinen Text und kontrollieren Sie Zahlen und Namen."
+        ]
+      },
+      {
+        "h2": "Code erkennen und Einzüge prüfen",
+        "body": [
+          "Wählen Sie Code-Screenshot und die Sprache für die Hervorhebung. Fügen Sie dann die Datei hinzu. Bei dunklem Hintergrund hilft oft die Vorverarbeitung. Jede Seite erhält einen Codeblock. Ändern Sie die Sprache in der ersten Zeile des Blocks.",
+          "Prüfen Sie in Python die Einrückung des Schleifenrumpfs. Vergleichen Sie vor dem Download Leerzeichen, Doppelpunkte und Variablennamen mit dem Bild. Erkannter Code wird nicht ausgeführt."
         ]
       }
     ],

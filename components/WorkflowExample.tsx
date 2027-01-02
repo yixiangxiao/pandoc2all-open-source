@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { forwardTask, qualityCopy, taskLanguage } from "@/lib/qualityWorkflows";
 
@@ -52,6 +53,10 @@ function Exercise({ locale, slug, onFile, disabled, onLoading, file, note, title
         </button>
       </div>
       <p className="mt-2 text-sm leading-relaxed">{note}</p>
+      {slug === "code-screenshot" && (
+        <Image unoptimized src={path} width={495} height={183} alt={title}
+          className="mt-3 h-auto max-w-full rounded-lg" />
+      )}
       <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">{ui[4]}</p>
       <div className="mt-2 flex flex-wrap gap-x-5 text-sm text-blue-700 dark:text-blue-300">
         <a href={path} download className="break-words py-1 underline">{ui[2]} ({file})</a>
@@ -78,6 +83,9 @@ export default function WorkflowExample(props: ExerciseProps) {
   );
   if (slug === "image-to-markdown") {
     return <Exercise {...props} file="order-scan.png" title={checks.ocrTitle} note={checks.ocr} />;
+  }
+  if (slug === "code-screenshot") {
+    return <Exercise {...props} file="code-python.png" title={checks.codeTitle} note={checks.code} />;
   }
   if (slug === "extract-word-images" || slug === "word-to-rag") {
     return <Exercise {...props} file={"workflow-" + taskLanguage(locale) + ".docx"} title={ui[0]}

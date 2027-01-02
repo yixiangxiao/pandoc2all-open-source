@@ -108,6 +108,7 @@ export default function VditorMarkdownEditor({
           "fullscreen",
         ],
         preview: {
+          hljs: { enable: true, lineNumber: true },
           actions: [
             { key: "desktop", text: labels.desktop, click: () => setPreviewWidth("desktop") },
             { key: "tablet", text: labels.tablet, click: () => setPreviewWidth("tablet") },

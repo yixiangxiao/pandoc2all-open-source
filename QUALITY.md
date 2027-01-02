@@ -12,6 +12,20 @@ No fixed character count is a quality criterion. A tool must offer its operation
 
 Run `npx tsx scripts/check-quality-workflows.mts`. The generated three-page `order-mixed.pdf` has selectable dispatch and receipt text around an image-only packing slip. In both extraction profiles the two text pages should survive, page 2 should be suggested for inspection and the exported Markdown should contain no extra page markers. A missing page may be intentionally blank. The check cannot identify a photographed region on a page that also contains extractable text. To check the missing content separately, run English OCR on `order-scan.png`, then compare the two rows individually (PAPER 3, PENS 7). A sum of 10 alone cannot detect swapped rows.
 
+## Checking code screenshots
+
+Run `npx tsx scripts/test-ocr-tables.mjs` for synthetic boxes, indentation, language tags, nested fences and theme normalization. For an end-to-end check, open the image converter, choose English, Code screenshot and Markdown, then load the Python example. Compare the downloaded block with the source below. The fixture uses a 495 × 183 dark canvas, 18 px Consolas and 27 px line spacing. Check the zero and the four- and eight-space indents separately.
+
+```python
+def total(items):
+    count = 0
+    for item in items:
+        count += item
+    return count
+```
+
+Edit a line in the source, check the preview and copy the block. The copy should contain only the code, while the downloaded Markdown keeps the language fence and edit. Repeat with a light theme and a second language. The highlighter does not validate or execute code. Treat whitespace as an estimate for a single monospaced pane. A screenshot cannot reliably distinguish tabs from spaces or recover leading indentation shared by every line.
+
 ## Editorial review
 
 The build rejects duplicated prose paragraphs of 40 or more characters after whitespace normalization, missing localized evidence, incomplete topic lists and invalid or reversed publication dates. This is a duplication check, not a minimum article length. The export tests check article navigation and dates against the sitemap, check the practice files on guide and comparison pages, and verify the PDF, OCR, Word image and RAG exercises. Reading times use the article introduction and sections, with estimates of 400 CJK characters or 220 words per minute. No search or advertising eligibility is inferred from these checks.

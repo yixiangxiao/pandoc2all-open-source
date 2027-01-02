@@ -302,7 +302,7 @@ export default function ResultPanel({ dict, job, onEditMarkdown, locale }: Props
             className="h-[60vh] w-full border-0 bg-white"
           />
         ) : (
-          <MarkdownPreview markdown={result.markdown} images={result.images} />
+          <MarkdownPreview markdown={result.markdown} images={result.images} labels={dict.result} />
         )
       ) : (
         <div className="flex min-h-0 flex-1 flex-col">

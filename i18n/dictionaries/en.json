@@ -1311,7 +1311,13 @@
     "structureHint": "In structured mode, rows separated by clear column gaps are rebuilt as Markdown tables. Unclear layouts stay as plain lines, so switch back if a table is detected wrongly.",
     "preprocessLabel": "Image preprocessing",
     "preprocessHint": "Grayscale + contrast stretch removes syntax-highlighting colors and improves text recognition for code and colored scans, without destroying anti-aliasing.",
-    "note": "The first run downloads the OCR language data (about 2–15 MB) from a CDN; your browser caches it afterwards. The images and PDFs themselves are never uploaded."
+    "note": "The first run downloads the OCR language data (about 2–15 MB) from a CDN; your browser caches it afterwards. The images and PDFs themselves are never uploaded.",
+    "codeMode": "Code screenshot",
+    "codeLanguage": "Highlight language",
+    "auto": "Auto",
+    "codeHint": "Crop to one code pane without line numbers. Use the original monospace screenshot and English OCR for English code. The highlight language labels the block. Check estimated indentation, quotes, brackets, 0/O and 1/l.",
+    "edit": "Review Markdown source",
+    "reviewChar": "Check “{char}” on source line {line}"
   },
   "ocrPage": {
     "slug": "image-to-markdown",
@@ -1323,7 +1329,7 @@
     },
     "hero": {
       "title": "Convert Images and Scanned PDFs to Markdown",
-      "subtitle": "Add an image or a scanned PDF, choose the language of the text, and run OCR. Review the result before downloading it as Markdown. Your files stay on your device.",
+      "subtitle": "Choose the OCR language and layout first. Adding an image or scanned PDF starts recognition on your device. Review and edit the Markdown before downloading it.",
       "badge": "OCR · tesseract.js · in-browser · private"
     },
     "guide": [
@@ -1339,8 +1345,15 @@
         "h2": "Getting accurate OCR results",
         "body": [
           "Scan at 300 DPI or higher and keep the page straight. Low resolution and heavy skew are the two biggest causes of misread characters; the engine renders each page at up to 2200 px on its long edge to give the recognizer enough detail.",
-          "Choose the language that matches the document. The recognizer loads one language model at a time, and asking for the wrong script (English on a German scan, for example) increases both the error rate and the processing time.",
+          "Choose English for English code. For comments in Simplified Chinese, choose Simplified Chinese to load both Chinese and English models. Add the file again after changing settings.",
           "Structured layout tries to recover aligned rows as Markdown tables, headings and lists from word boxes. For complex forms or uncertain columns, choose Plain text and arrange the result yourself; compare numbers and names with the scan."
+        ]
+      },
+      {
+        "h2": "Extract code and check indentation",
+        "body": [
+          "Choose Code screenshot, select a highlight language and add your file. Try preprocessing on dark themes. Each page becomes a separate fenced block. Edit the language on the opening fence to change highlighting.",
+          "In Python, a loop body needs indentation. Compare spaces, colons and variable names with the image before downloading the .md file. The tool never runs recognized code."
         ]
       }
     ],

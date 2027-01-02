@@ -49,7 +49,9 @@
       "ocr": "Choose English and structured output. Verify PAPER has 3 and PENS has 7. Try plain text and compare the columns. The first run may download language data.",
       "guide": "Recover a missing PDF page",
       "images": "The file contains one embedded PNG. Look for 12 and 3 next to the bars and download the original. Text in the table should produce no extra images.",
-      "rag": "Expand the result. Find the header and both quantities, 12 and 3, in one chunk. In the JSONL check the filename in source and the title in heading. The ZIP includes the image separately."
+      "rag": "Expand the result. Find the header and both quantities, 12 and 3, in one chunk. In the JSONL check the filename in source and the title in heading. The ZIP includes the image separately.",
+      "codeTitle": "Read Python on a dark background",
+      "code": "Choose English OCR and automatic or Python highlighting. Compare with the screenshot. The counter starts at zero. The loop body has eight leading spaces and return has four."
     }
   },
   "zh": {
@@ -102,7 +104,9 @@
       "ocr": "选择英语和结构化输出。核对两行数量，PAPER 应为 3，PENS 应为 7。切换为纯文本再试一次，比较列的位置。首次识别可能要下载语言包。",
       "guide": "如何找回 PDF 里缺失的一页",
       "images": "示例中嵌入了一张 PNG 图。检查图中两条色带旁的 12 和 3，再下载原图。表格里的文字不会被导出成图片。",
-      "rag": "展开结果，在同一个片段里找表头和数量 12、3。下载 JSONL，核对 source 中的文件名和 heading 中的标题。插图单独保存在 ZIP 中。"
+      "rag": "展开结果，在同一个片段里找表头和数量 12、3。下载 JSONL，核对 source 中的文件名和 heading 中的标题。插图单独保存在 ZIP 中。",
+      "codeTitle": "识别深色背景上的 Python 代码",
+      "code": "选英语识别，高亮语言设为自动或 Python。对照原图，确认 count 的初始值是数字 0，循环体缩进 8 个空格，return 缩进 4 个空格。"
     }
   },
   "ja": {
@@ -155,7 +159,9 @@
       "ocr": "英語と構造化出力を選び、PAPER が 3、PENS が 7 か確認します。プレーンテキストでも試して列を比較してください。初回は言語データの取得が必要な場合があります。",
       "guide": "PDF の抜けたページを補う方法",
       "images": "埋め込み PNG が 1 枚あります。棒の横の 12 と 3 を確認し、元画像を保存します。表の文字は画像として出力されません。",
-      "rag": "結果を展開し、表の見出しと数量 12、3 が同じチャンクにあることを確認します。JSONL の source でファイル名、heading で見出しを確認します。図は ZIP 内に別途保存されます。"
+      "rag": "結果を展開し、表の見出しと数量 12、3 が同じチャンクにあることを確認します。JSONL の source でファイル名、heading で見出しを確認します。図は ZIP 内に別途保存されます。",
+      "codeTitle": "暗い背景の Python コードを読み取る",
+      "code": "OCR は英語、ハイライトは自動または Python を選びます。元画像と照らし合わせ、count の初期値が数字の 0 で、ループ内の字下げが空白 8 個、return が空白 4 個になっているか確認してください。"
     }
   },
   "es": {
@@ -208,7 +214,9 @@
       "ocr": "Elige inglés y salida estructurada. Verifica PAPER con 3 y PENS con 7. Prueba el texto plano y compara las columnas. La primera vez puede descargarse el modelo de idioma.",
       "guide": "Recuperar una página de PDF",
       "images": "El archivo contiene una imagen PNG. Comprueba el 12 y el 3 junto a las barras y descarga el original. El texto de la tabla no genera más imágenes.",
-      "rag": "Abre el resultado y busca los encabezados y las cantidades 12 y 3 en el mismo fragmento. En el JSONL comprueba el nombre de archivo en source y el título en heading. El ZIP incluye la imagen por separado."
+      "rag": "Abre el resultado y busca los encabezados y las cantidades 12 y 3 en el mismo fragmento. En el JSONL comprueba el nombre de archivo en source y el título en heading. El ZIP incluye la imagen por separado.",
+      "codeTitle": "Reconoce Python sobre fondo oscuro",
+      "code": "Elige inglés para el OCR y resaltado automático o Python. Compara el resultado con la captura. El contador empieza en 0. El cuerpo del bucle lleva ocho espacios de sangría y return lleva cuatro."
     }
   },
   "de": {
@@ -261,7 +269,9 @@
       "ocr": "Wählen Sie Englisch und die strukturierte Ausgabe. Prüfen Sie PAPER mit 3 und PENS mit 7. Vergleichen Sie die Spalten mit der Klartextausgabe. Beim ersten Mal können Sprachdaten geladen werden.",
       "guide": "Fehlende PDF-Seite ergänzen",
       "images": "Die Datei enthält ein PNG. Prüfen Sie die Zahlen 12 und 3 neben den Balken und laden Sie das Original herunter. Der Tabellentext ergibt keine weiteren Bilder.",
-      "rag": "Klappen Sie das Ergebnis auf. Spaltenköpfe sowie 12 und 3 gehören in denselben Abschnitt. Prüfen Sie in der JSONL-Datei den Dateinamen unter source und den Titel unter heading. Das ZIP enthält die Grafik separat."
+      "rag": "Klappen Sie das Ergebnis auf. Spaltenköpfe sowie 12 und 3 gehören in denselben Abschnitt. Prüfen Sie in der JSONL-Datei den Dateinamen unter source und den Titel unter heading. Das ZIP enthält die Grafik separat.",
+      "codeTitle": "Python auf dunklem Hintergrund erkennen",
+      "code": "Wählen Sie Englisch für die OCR und automatische Hervorhebung oder Python. Vergleichen Sie das Ergebnis mit dem Bild. Der Zähler beginnt bei 0. Der Schleifenrumpf ist um acht Leerzeichen eingerückt, return um vier."
     }
   },
   "fr": {
@@ -314,7 +324,9 @@
       "ocr": "Sélectionnez l’anglais et la sortie structurée. Vérifiez PAPER avec 3 et PENS avec 7. Comparez les colonnes en texte brut. Le premier essai peut nécessiter le téléchargement du modèle linguistique.",
       "guide": "Récupérer une page manquante du PDF",
       "images": "Le fichier contient une image PNG. Repérez 12 et 3 à côté des barres et téléchargez l’original. Le texte du tableau ne génère aucune image supplémentaire.",
-      "rag": "Dépliez le résultat. Les en-têtes et les quantités 12 et 3 doivent figurer dans le même bloc. Dans le JSONL, vérifiez le nom de fichier dans source et le titre dans heading. L’image est séparée dans le ZIP."
+      "rag": "Dépliez le résultat. Les en-têtes et les quantités 12 et 3 doivent figurer dans le même bloc. Dans le JSONL, vérifiez le nom de fichier dans source et le titre dans heading. L’image est séparée dans le ZIP.",
+      "codeTitle": "Reconnaître du Python sur fond sombre",
+      "code": "Choisissez l’anglais pour l’OCR et la coloration automatique ou Python. Comparez avec la capture. Le compteur commence à 0. Le corps de la boucle est décalé de huit espaces et return de quatre."
     }
   }
 }

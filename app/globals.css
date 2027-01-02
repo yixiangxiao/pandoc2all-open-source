@@ -94,10 +94,12 @@ body {
   border-radius: 0.3em;
 }
 .md-preview pre {
-  margin: 0.9em 0;
+  margin: 0;
   padding: 0.9em 1.1em;
-  background: rgb(0 0 0 / 0.05);
-  border-radius: 0.5em;
+  background: #fafafa;
+  tab-size: 4;
+  white-space: pre;
+  line-height: 1.6;
   overflow-x: auto;
 }
 .md-preview pre code {
@@ -149,7 +151,10 @@ body {
   background: rgb(255 255 255 / 0.1);
 }
 .dark .md-preview pre {
-  background: rgb(255 255 255 / 0.06);
+  background: #141821;
+}
+.dark .md-preview pre code {
+  background: none;
 }
 .dark .md-preview th,
 .dark .md-preview td {
@@ -172,7 +177,7 @@ body {
 }
 .md-preview .hljs-comment,
 .md-preview .hljs-quote {
-  color: #60a0b0;
+  color: #526577;
   font-style: italic;
 }
 .md-preview .hljs-keyword,
@@ -190,7 +195,7 @@ body {
   color: #902000;
 }
 .md-preview .hljs-number {
-  color: #40a070;
+  color: #09617d;
 }
 .md-preview .hljs-string,
 .md-preview .hljs-regexp {
@@ -198,7 +203,7 @@ body {
 }
 .md-preview .hljs-symbol,
 .md-preview .hljs-bullet {
-  color: #bb6688;
+  color: #94315f;
 }
 .md-preview .hljs-variable,
 .md-preview .hljs-template-variable {
@@ -206,11 +211,11 @@ body {
 }
 .md-preview .hljs-attr,
 .md-preview .hljs-attribute {
-  color: #7d9029;
+  color: #64510e;
 }
 .md-preview .hljs-meta,
 .md-preview .hljs-doctag {
-  color: #bc7a00;
+  color: #934b05;
 }
 .md-preview .hljs-section {
   color: #007020;

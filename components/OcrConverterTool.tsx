@@ -5,10 +5,11 @@
  * 全程本地：pdfjs-dist 渲染 PDF 页到 canvas，tesseract.js 识别文字；
  * 非 markdown 输出再把识别出的 Markdown 交给 pandoc worker 二次转换。
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamicImport from "next/dynamic";
 import DropZone from "./DropZone";
 import WorkflowExample from "./WorkflowExample";
+import { CODE_LANGUAGES, codeReviewPoints, type CodeLanguage } from "@/lib/converter/ocrCode";
 import {
   acquirePandocWorker,
   convertMarkdownSourceInPandocWorker,
@@ -45,6 +46,7 @@ let seq = 1;
 
 interface OcrJob {
   id: number;
+  code: boolean;
   fileName: string;
   size: number;
   status: "queued" | "running" | "converting" | "done" | "error";
@@ -55,6 +57,46 @@ interface OcrJob {
 
 function tpl(s: string, vars: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
+}
+
+function OcrMarkdownEditor({ dict, text, code, onEdit }: {
+  dict: Dictionary;
+  text: string;
+  code: boolean;
+  onEdit: (text: string) => void;
+}) {
+  const details = useRef<HTMLDetailsElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const points = useMemo(() => code ? codeReviewPoints(text) : [], [code, text]);
+  return (
+    <div className="mt-3">
+      {points.length > 0 && (
+        <div className="flex flex-wrap gap-2" data-code-review>
+          {points.map(({ line, start, char }) => (
+            <button key={start} type="button"
+              className="rounded-md border border-amber-400 px-2 py-1.5 text-sm text-amber-900 dark:text-amber-200"
+              onClick={() => {
+                if (!details.current || !editor.current) return;
+                details.current.open = true;
+                editor.current.focus();
+                editor.current.setSelectionRange(start, start + char.length);
+              }}>
+              {tpl(dict.ocrTool.reviewChar, { line, char })}
+            </button>
+          ))}
+        </div>
+      )}
+      <details ref={details} data-ocr-editor>
+        <summary className="cursor-pointer py-2 text-sm font-medium text-blue-700 dark:text-blue-300">
+          {dict.ocrTool.edit}
+        </summary>
+        <textarea ref={editor} className="mt-1 block min-h-48 w-full rounded-lg border border-zinc-300 p-3 font-mono text-sm leading-6 dark:border-zinc-700 dark:bg-zinc-950"
+          aria-label={dict.ocrTool.edit} spellCheck={false} autoCapitalize="off" autoCorrect="off" wrap="off"
+          value={text} onChange={event => onEdit(event.target.value)} />
+        <p className="mt-1 text-xs text-zinc-500">{dict.result.editHint}</p>
+      </details>
+    </div>
+  );
 }
 
 export default function OcrConverterTool({
@@ -70,6 +112,7 @@ export default function OcrConverterTool({
   const [outputFormat, setOutputFormat] = useState<PandocOutputFormat>(presetOutput);
   const [language, setLanguage] = useState<OcrLanguage>("eng");
   const [layout, setLayout] = useState<OcrLayout>("structured");
+  const [codeLanguage, setCodeLanguage] = useState<CodeLanguage>("auto");
   const [preprocess, setPreprocess] = useState(true);
   const [progress, setProgress] = useState<WasmProgress | null>(null);
   const mountedRef = useRef(true);
@@ -98,6 +141,7 @@ export default function OcrConverterTool({
 
       const newJobs: OcrJob[] = list.map((f) => ({
         id: seq++,
+        code: layout === "code",
         fileName: f.name,
         size: f.size,
         status: "queued",
@@ -122,6 +166,7 @@ export default function OcrConverterTool({
             images: isPdf ? undefined : [file],
             language,
             layout,
+            codeLanguage,
             preprocess,
             onProgress: (e) => update({ progress: e }),
           });
@@ -152,7 +197,7 @@ export default function OcrConverterTool({
         }
       }
     },
-    [outputFormat, language, layout, preprocess]
+    [outputFormat, language, layout, codeLanguage, preprocess]
   );
 
   const onDownload = (job: OcrJob) => {
@@ -193,7 +238,7 @@ export default function OcrConverterTool({
         <legend className="px-1 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
           {dict.options.outputFormat}
         </legend>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex min-w-0 flex-col gap-1.5 text-sm">
             <span className="font-medium text-zinc-600 dark:text-zinc-400">
               {dict.options.outputFormat}
@@ -235,6 +280,7 @@ export default function OcrConverterTool({
               onChange={(e) => setLayout(e.target.value as OcrLayout)}
             >
               <option value="structured">{dict.ocrTool.structureOn}</option>
+              <option value="code">{dict.ocrTool.codeMode}</option>
               <option value="plain">{dict.ocrTool.structureOff}</option>
             </select>
           </label>
@@ -245,6 +291,7 @@ export default function OcrConverterTool({
             <button
               type="button"
               role="switch"
+              aria-label={dict.ocrTool.preprocessLabel}
               aria-checked={preprocess}
               onClick={() => setPreprocess((v) => !v)}
               className={`flex h-6 w-11 items-center rounded-full p-0.5 transition-colors ${
@@ -261,9 +308,19 @@ export default function OcrConverterTool({
             </button>
           </label>
         </div>
-        <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-          {dict.ocrTool.structureHint}
-        </p>
+        {layout === "code" ? (
+          <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-700">
+            <label className="grid gap-1 text-sm font-medium">
+              {dict.ocrTool.codeLanguage}
+              <select className="rounded-lg border border-zinc-300 bg-white px-2 py-2 dark:border-zinc-700 dark:bg-zinc-800"
+                value={codeLanguage} onChange={e => setCodeLanguage(e.target.value as CodeLanguage)}>
+                <option value="auto">{dict.ocrTool.auto}</option>
+                {CODE_LANGUAGES.map(lang => <option value={lang} key={lang}>{lang}</option>)}
+              </select>
+            </label>
+            <p className="min-w-0 flex-1 basis-64 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{dict.ocrTool.codeHint}</p>
+          </div>
+        ) : <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{dict.ocrTool.structureHint}</p>}
       </fieldset>
 
       <DropZone
@@ -276,7 +333,8 @@ export default function OcrConverterTool({
       />
 
       <p className="text-xs text-zinc-500 dark:text-zinc-400">{dict.ocrTool.note}</p>
-      <WorkflowExample locale={locale} slug="image-to-markdown" onFile={handleFiles} disabled={busy} />
+      <WorkflowExample locale={locale} slug={layout === "code" ? "code-screenshot" : "image-to-markdown"}
+        onFile={handleFiles} disabled={busy} />
 
       {/* Wasm 加载进度横幅（仅在输出非 markdown 且引擎尚未就绪时出现） */}
       {progress && progress.phase !== "ready" && (
@@ -355,14 +413,18 @@ export default function OcrConverterTool({
                 </div>
               )}
 
-              {/* 结果预览 */}
+              {job.status === "done" && job.result?.outputFormat === "markdown" && (
+                <OcrMarkdownEditor dict={dict} code={job.code} text={job.result.text}
+                  onEdit={text => setJobs(list => list.map(item => item.id === job.id && item.result
+                    ? { ...item, result: { ...item.result, text } } : item))} />
+              )}
               {job.status === "done" && job.result?.text && (
                 <details className="mt-2" open>
                   <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">
                     {dict.ocrTool.preview}
                   </summary>
                   {job.result.outputFormat === "markdown" ? (
-                    <MarkdownPreview markdown={job.result.text} images={[]} />
+                    <MarkdownPreview markdown={job.result.text} images={[]} labels={dict.result} />
                   ) : job.result.outputFormat === "html" ? (
                     <HtmlPreview
                       html={job.result.text}

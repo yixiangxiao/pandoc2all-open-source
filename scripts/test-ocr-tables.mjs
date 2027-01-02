@@ -296,5 +296,49 @@ await test("普通自然语言不被误判为代码", () => {
   assert.ok(!md.includes("```"), md);
 });
 
+console.log("[8] 代码截图");
+const { codeLines, codeReviewPoints, fenceCode, normalizeCodePixels } = await import("../lib/converter/ocrCode.ts");
+await test("可疑符号定位不改变原文，跳过注释与字符串，偏移量匹配文本框", () => {
+  const md = fenceCode('# © 2026\nlabel = "🌱 ©"\ncount = ©\nconst ¢ = 1; // ©', 'javascript');
+  assert.deepEqual(codeReviewPoints(md.replaceAll("\n", "\r\n")), [
+    {line:4, start:md.indexOf("= ©") + 2, char:"©"},
+    {line:5, start:md.indexOf("¢"), char:"¢"},
+  ]);
+  assert.equal(codeReviewPoints(fenceCode("const c = 1;")).length,0);
+  assert.equal(codeReviewPoints("x = “y”\n".repeat(20)).length,6);
+});
+await test("低置信度标点与嵌套缩进不被吞掉", () => {
+  const text = codeLines([
+    L(W("def", 30, 10), W("add(x)", 70, 10), W(":", 130, 10, {conf: 5})),
+    L(W("if", 70, 40), W("x:", 100, 40)),
+    L(W("return", 110, 70), W("x", 180, 70)),
+    L(W("return", 70, 130), W("0", 140, 130)),
+  ]);
+  assert.equal(text, "def add(x):\n    if x:\n        return x\n\n    return 0");
+  assert.ok(fenceCode(text).startsWith("\x60\x60\x60python\n"));
+});
+await test("标记语言可以指定，自动识别不改原文", () => {
+  for (const [src, lang] of [["const a = 1;", "javascript"], ["const a: number = 1;", "typescript"],
+      ["SELECT id FROM t", "sql"], ['{"a": 10}', "json"], ["a = 0OIl", ""]]) {
+    assert.equal(fenceCode(src), "\x60\x60\x60" + lang + "\n" + src + "\n\x60\x60\x60");
+    assert.ok(fenceCode(src, "plaintext").startsWith("\x60\x60\x60plaintext\n"));
+  }
+});
+await test("Markdown 围栏可嵌套，空白页不造内容", () => {
+  const md = "\x60\x60\x60js\nlet x\n\x60\x60\x60";
+  assert.equal(fenceCode(md, "markdown"), "\x60\x60\x60\x60markdown\n" + md + "\n\x60\x60\x60\x60");
+  assert.equal(fenceCode("  \n"), "");
+  assert.equal(codeLines([L()]), "");
+});
+await test("浅色和暗色背景都变成白底，彩色语法标记仍有对比度", () => {
+  for (const [bg, ink] of [[[20,25,30,255], [98,185,161,255]], [[255,255,255,255], [69,152,187,255]]]) {
+    const data = new Uint8ClampedArray([...bg,...bg,...bg,...ink]);
+    normalizeCodePixels(data);
+    assert.equal(data[0],255);
+    assert.ok(data[12] < 80);
+    assert.equal(data[12],data[14]);
+    assert.equal(data[15],255);
+  }
+});
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

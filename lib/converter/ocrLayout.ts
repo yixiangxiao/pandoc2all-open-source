@@ -6,6 +6,8 @@
 //
 // 纯函数、无 DOM 依赖 —— 便于用合成词框做单元测试（scripts/test-ocr-tables.mjs）。
 
+import { fenceCode } from "./ocrCode";
+
 /** 识别出的词（坐标来自 tesseract 的 Word.bbox，单位是渲染后的像素） */
 export interface OcrWord {
   text: string;
@@ -518,7 +520,7 @@ function renderTextRows(rows: Row[], pageMedianHeight: number, pageCjkRatio: num
           .join("\n")
       );
     } else if (bufferType === "code" && buffer.length >= MIN_CODE_LINES) {
-      blocks.push("```\n" + buffer.map((r) => rowText(r)).join("\n") + "\n```");
+      blocks.push(fenceCode(buffer.map((r) => rowText(r)).join("\n")));
     } else {
       blocks.push(buffer.map((r) => rowText(r)).join("  \n"));
     }
@@ -556,7 +558,7 @@ function renderTextRow(row: Row, pageMedianHeight: number, pageCjkRatio: number)
   const text = rowText(row);
   const li = getListItem(text);
   if (li) return `- ${li}`;
-  if (isCodeLine(text, pageCjkRatio)) return "```\n" + text + "\n```";
+  if (isCodeLine(text, pageCjkRatio)) return fenceCode(text);
   if (row.height > HEADING_HEIGHT_FACTOR * pageMedianHeight) return `# ${text}`;
   return text;
 }

@@ -8,6 +8,7 @@
 // 升级 pdfjs-dist 后必须重新拷贝，否则 API/Worker 版本不匹配会报错。
 
 import { linesToMarkdown, type OcrLine } from "./ocrLayout";
+import { codeLines, fenceCode, normalizeCodePixels, type CodeLanguage } from "./ocrCode";
 
 /** pdfjs 主/worker 版本必须一致；文件来自 node_modules/pdfjs-dist/build */
 const PDF_WORKER_SRC = "/pdf.worker.min.mjs";
@@ -33,9 +34,10 @@ export type OcrLanguage = (typeof OCR_LANGUAGES)[number]["code"];
 /**
  * 输出布局：
  * - structured = 读取词框，把列间隙清晰的行块还原为 GFM 表格（默认）
+ * - code = 单栏等宽代码截图，按词框估算空格与缩进，每页生成独立代码块
  * - plain = 直接输出 tesseract 的纯文本，不做任何版面推断
  */
-export type OcrLayout = "structured" | "plain";
+export type OcrLayout = "structured" | "plain" | "code";
 
 /** OCR 进度事件：engine=引擎/语言包加载，render=PDF 页渲染，recognize=文字识别 */
 export interface OcrProgressEvent {
@@ -63,6 +65,7 @@ export interface OcrInput {
   language: OcrLanguage;
   /** 输出布局，缺省 structured */
   layout?: OcrLayout;
+  codeLanguage?: CodeLanguage;
   /** 图像预处理（灰度 + 对比度拉伸），提升语法高亮代码等场景的识别率，缺省 true */
   preprocess?: boolean;
   onProgress?: (e: OcrProgressEvent) => void;
@@ -106,11 +109,16 @@ function blocksToLines(
  * - 灰度化去除彩色干扰，对比度拉伸让文字更黑、背景更白，
  *   同时保留中间色调供 tesseract 自行处理。
  */
-function preprocessCanvas(canvas: HTMLCanvasElement): void {
+function preprocessCanvas(canvas: HTMLCanvasElement, code: boolean): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = img.data;
+  if (code) {
+    normalizeCodePixels(data);
+    ctx.putImageData(img, 0, 0);
+    return;
+  }
   const n = data.length / 4;
 
   // 1. 灰度化（人眼感知亮度公式）
@@ -146,12 +154,19 @@ const IMAGE_UPSCALE = 2;
 /**
  * 把图片文件画到 canvas 并放大（用于预处理后再交给 tesseract）。
  */
-async function imageFileToCanvas(file: File): Promise<HTMLCanvasElement> {
+async function imageFileToCanvas(file: File, code: boolean): Promise<HTMLCanvasElement> {
   const bitmap = await createImageBitmap(file);
   const canvas = document.createElement("canvas");
-  canvas.width = bitmap.width * IMAGE_UPSCALE;
-  canvas.height = bitmap.height * IMAGE_UPSCALE;
+  // 小字彩色截图按 3.25 倍采样，限制长边和总像素以控制内存。
+  const scale = code ? Math.min(3.25, 4800 / Math.max(bitmap.width, bitmap.height),
+    Math.sqrt(10000000 / (bitmap.width * bitmap.height))) : IMAGE_UPSCALE;
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   const ctx = canvas.getContext("2d")!;
+  if (code) {
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
@@ -168,15 +183,20 @@ export async function runOcr({
   images,
   language,
   layout = "structured",
+  codeLanguage = "auto",
   preprocess = true,
   onProgress,
 }: OcrInput): Promise<string> {
   const emit = (e: OcrProgressEvent) => onProgress?.(e);
   const structured = layout === "structured";
-  /** structured 模式读取 blocks 输出（词框），plain 模式沿用默认纯文本输出 */
-  const outputFormats = structured ? { blocks: true } : undefined;
+  const code = layout === "code";
+  const outputFormats = structured || code ? { blocks: true } : undefined;
   /** 单页识别结果：优先用词框重建版面，失败时回退 tesseract 的纯文本 */
   const pageText = (data: import("tesseract.js").Page): string => {
+    if (code) {
+      const text = codeLines(blocksToLines(data.blocks)) || data.text;
+      return fenceCode(text, codeLanguage);
+    }
     if (structured) {
       const rebuilt = linesToMarkdown(blocksToLines(data.blocks));
       if (rebuilt.length > 0) return rebuilt;
@@ -226,11 +246,10 @@ export async function runOcr({
           emit({ phase: "engine", page: currentPage, totalPages, progress: m.progress });
         }
       },
-    });
-    // PSM 6：假设为单一均匀文本块。代码截图通常是连续代码块，
-    // 比默认 PSM 3（全自动分页）更稳定，减少误切分。
+    }, code ? { load_system_dawg: "0", load_freq_dawg: "0" } : undefined);
     await worker.setParameters({
       tessedit_pageseg_mode: "6",
+      ...(code ? { preserve_interword_spaces: "1", user_defined_dpi: "300" } : {}),
     } as Record<string, string>);
   } catch {
     await pdfDoc?.destroy().catch(() => undefined);
@@ -251,7 +270,7 @@ export async function runOcr({
           // Partial output would look complete: fail explicitly instead of losing a page.
           throw new OcrError("OCR_PDF_RENDER_FAILED");
         }
-        if (preprocess) preprocessCanvas(canvas);
+        if (preprocess) preprocessCanvas(canvas, code);
         const { data } = await worker.recognize(canvas, {}, outputFormats);
         texts.push(pageText(data));
         canvas.width = 0;
@@ -262,8 +281,8 @@ export async function runOcr({
         currentPage = i + 1;
         emit({ phase: "recognize", page: i + 1, totalPages, progress: 0 });
         // 图片先画到 canvas 放大（提升小字号识别率），再按需预处理
-        const canvas = await imageFileToCanvas(images[i]);
-        if (preprocess) preprocessCanvas(canvas);
+        const canvas = await imageFileToCanvas(images[i], code);
+        if (preprocess) preprocessCanvas(canvas, code);
         const { data } = await worker.recognize(canvas, {}, outputFormats);
         texts.push(pageText(data));
         canvas.width = 0;

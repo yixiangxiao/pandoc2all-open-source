@@ -1311,7 +1311,13 @@
     "structureHint": "En mode structuré, les lignes séparées par des espaces de colonnes nets sont reconstruites en tableaux Markdown. Les mises en page incertaines restent en texte brut ; revenez en arrière si la détection se trompe.",
     "preprocessLabel": "Prétraitement d'image",
     "preprocessHint": "Niveaux de gris + étirement de contraste supprime les couleurs de coloration syntaxique et améliore la reconnaissance du texte pour le code et les scans couleur, sans détruire l'anticrénelage.",
-    "note": "Le premier lancement télécharge les données linguistiques de l'OCR (environ 2 à 15 Mo) depuis un CDN ; votre navigateur les met ensuite en cache. Les images et les PDF eux-mêmes ne sont jamais envoyés."
+    "note": "Le premier lancement télécharge les données linguistiques de l'OCR (environ 2 à 15 Mo) depuis un CDN ; votre navigateur les met ensuite en cache. Les images et les PDF eux-mêmes ne sont jamais envoyés.",
+    "codeMode": "Capture de code",
+    "codeLanguage": "Langage de coloration",
+    "auto": "Automatique",
+    "codeHint": "Recadrez sur un seul bloc sans numéros de ligne. Utilisez la capture originale en police monospace et l’OCR anglais pour du code en anglais. Vérifiez les retraits estimés, guillemets, parenthèses, 0/O et 1/l.",
+    "edit": "Corriger la source Markdown",
+    "reviewChar": "Vérifier « {char} » à la ligne {line} du texte source"
   },
   "ocrPage": {
     "slug": "image-to-markdown",
@@ -1323,7 +1329,7 @@
     },
     "hero": {
       "title": "Convertir des images et des PDF numérisés en Markdown",
-      "subtitle": "Ajoutez une image ou un PDF numérisé et choisissez la langue du texte. Lancez la reconnaissance de texte (OCR), puis vérifiez le résultat avant de le télécharger. Vos fichiers restent sur votre appareil.",
+      "subtitle": "Choisissez d’abord la langue et la mise en page. L’ajout d’une image ou d’un PDF numérisé lance la reconnaissance sur votre appareil. Relisez et corrigez le Markdown avant de le télécharger.",
       "badge": "OCR · tesseract.js · dans le navigateur · privé"
     },
     "guide": [
@@ -1339,8 +1345,15 @@
         "h2": "Obtenir des résultats d'OCR précis",
         "body": [
           "Numérisez à 300 DPI ou plus et gardez la page bien droite. Une faible résolution et une forte inclinaison sont les deux principales causes de caractères mal lus ; le moteur rend chaque page jusqu'à 2200 px sur son plus grand côté pour donner au reconnaisseur suffisamment de détail.",
-          "Choisissez la langue qui correspond au document. Le reconnaisseur ne charge qu'un modèle linguistique à la fois, et demander le mauvais système d'écriture (l'anglais sur un scan allemand, par exemple) augmente à la fois le taux d'erreur et le temps de traitement.",
+          "Choisissez l’anglais pour le code en anglais. Si les commentaires sont en chinois simplifié, sélectionnez le chinois simplifié pour charger les deux modèles, chinois et anglais. Ajoutez de nouveau le fichier après tout changement de réglage.",
           "Le mode structuré tente de reconstituer les tableaux simples, titres et listes à partir des positions des mots. Pour les formulaires complexes ou les colonnes incertaines, passez en texte brut et réorganisez le résultat ; contrôlez les chiffres et les noms."
+        ]
+      },
+      {
+        "h2": "Extraire du code et vérifier les retraits",
+        "body": [
+          "Choisissez Capture de code et le langage de coloration avant d’ajouter le fichier. Essayez le prétraitement sur fond sombre. Chaque page donne un bloc de code. Modifiez le langage sur la première ligne pour changer la coloration.",
+          "En Python, vérifiez le retrait du corps de chaque boucle. Comparez espaces, deux-points et noms des variables avec la capture avant de télécharger le .md. Le code reconnu n’est jamais exécuté."
         ]
       }
     ],
