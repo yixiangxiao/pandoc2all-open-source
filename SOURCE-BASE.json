@@ -1,9 +1,9 @@
 {
   "project": "Word-to-Markdown / pandoc2all",
-  "sourceBase": "f34a7400489debca46b75fe78eaba5bb5a7c3052",
+  "sourceBase": "1eebe9332fc5d7f67b2dc2d01169f33d1ba43427",
   "candidateOnly": false,
   "notes": "Reviewed corresponding source release. sourceBase records the previous public commit; the immutable publicSourceTag identifies this release. Publish and verify the public tag before deploying the matching application.",
-  "includedCount": 688,
+  "includedCount": 691,
   "excludedCategories": [
     "Git history, local machine and deployment caches",
     "private SEO analytics and disavow lists",
@@ -12,6 +12,6 @@
     "prior test fixture binaries (synthetic generator retained)",
     "non-runtime screenshot and notes"
   ],
-  "publicSourceTag": "source-2027-01-01-r4",
-  "previousPublicSourceTag": "source-2026-12-27-r3"
+  "publicSourceTag": "source-2027-01-02-r5",
+  "previousPublicSourceTag": "source-2027-01-01-r4"
 }
