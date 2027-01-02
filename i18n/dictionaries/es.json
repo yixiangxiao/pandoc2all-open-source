@@ -119,7 +119,7 @@
       "title": "Calidad de extracción del PDF",
       "confidence": "Confianza de la capa de texto",
       "tables": "Páginas con tablas detectadas (verifica las filas)",
-      "ocr": "Páginas sin capa de texto (necesitan OCR): {pages}",
+      "ocr": "Revisa las páginas {pages}. Usa OCR si falta texto. Ignora las páginas en blanco.",
       "ocrCta": "Ejecutar OCR en ellas →"
     },
     "editHint": "Las ediciones actualizan la vista previa y las descargas. Volver a ejecutar la conversión las sobrescribe."
@@ -231,11 +231,10 @@
     "pandoc": {
       "linkTitle": "Pandoc en el navegador vs Pandoc CLI",
       "metaTitle": "Pandoc en tu navegador vs Pandoc CLI — ¿cuál deberías usar?",
-      "metaDescription": "Ambos ejecutan el mismo motor Pandoc. Compara Pandoc en el navegador por WebAssembly (sin instalación, privado, citas Pro y Lua) vs Pandoc CLI (scripting, PDF vía LaTeX, integración con shell).",
+      "metaDescription": "El navegador permite revisar unos pocos archivos de Word. La línea de comandos facilita repetir tareas con versiones, opciones y filtros fijos.",
       "h1": "Pandoc en tu navegador vs Pandoc CLI",
       "intro": [
-        "Ambos ejecutan el mismo motor Pandoc — el estándar de oro de la conversión de documentos, mantenido durante dos décadas. La diferencia está en dónde se ejecuta y qué puedes hacer con él.",
-        "Este sitio ejecuta Pandoc vía WebAssembly en tu navegador — mismo motor que la CLI, misma capacidad de citeproc y filtros Lua vía opciones Pro. Sin instalación, sin servidor, sin subida. La versión CLI vive en tu disco y añade scripting de shell, PDF vía LaTeX e integración profunda con el sistema de archivos."
+        "El navegador permite revisar unos pocos archivos de Word. La línea de comandos facilita repetir tareas con versiones, opciones y filtros fijos."
       ],
       "table": {
         "head": [
@@ -256,17 +255,17 @@
           ],
           [
             "Fidelidad",
-            "Mismo motor Pandoc — notas al pie, matemáticas, citas, tablas, control de cambios todo preservado",
+            "Depende del origen, formato y revisiones",
             "Mismo motor — más PDF vía LaTeX, sistema de archivos real, scriptabilidad completa"
           ],
           [
             "Lotes",
-            "Arrastrar y soltar una carpeta",
+            "Selección múltiple de archivos",
             "Lo scriptas tú mismo (bash, PowerShell, Make)"
           ],
           [
             "Sin conexión",
-            "No",
+            "Puede requerir una descarga inicial",
             "Sí (instalación local)"
           ],
           [
@@ -288,26 +287,21 @@
       },
       "sections": [
         {
-          "h2": "Cuándo Pandoc en el navegador es la opción correcta",
+          "h2": "Cómo comparar el mismo DOCX",
           "body": [
-            "Necesitas la fidelidad de Pandoc pero no puedes instalar software — portátiles de trabajo bloqueados, Chromebooks de escuela, máquinas prestadas.",
-            "Contenido sensible a la privacidad: contratos, manuscritos inéditos, documentos legales que nunca deben tocar un servidor.",
-            "Conversión rápida por lotes: arrastra una carpeta de archivos Word u ODT y obtén Markdown de una sola vez."
+            "Descarga el inventario y conviértelo aquí con los ajustes predeterminados de Markdown. Si tienes Pandoc instalado, ejecuta el comando en la carpeta de descargas. Anota pandoc --version y las opciones de salida."
           ]
         },
         {
-          "h2": "Cuándo Pandoc CLI es la herramienta mejor",
+          "h2": "Compara primero la estructura",
           "body": [
-            "Salida PDF: la CLI puede enrutar a través de pdflatex, xelatex, lualatex o ConTeXt para producir PDFs listos para publicación. La compilación WASM del navegador no tiene motor LaTeX, así que el trabajo con PDF empieza en otro sitio.",
-            "Automatización y scripting: canaliza Pandoc hacia scripts de shell, Makefiles o CI/CD. La CLI también acepta varios filtros Lua encadenados, y cada ruta de archivo se asigna de forma natural a tu sistema de archivos sin un paso de subida.",
-            "Entrada/salida personalizada: la CLI admite formatos que la interfaz del navegador no expone (ZimWiki, Muse, Jira y más), más flags como --reference-doc, --include-in-header y --highlight-style."
+            "Comprueba el título, el párrafo en negrita y las filas con 12 y 3. Los espacios adicionales suelen ser inocuos. Si la negrita se convierte en título, revisa el estilo del párrafo en Word."
           ]
         },
         {
-          "h2": "Cómo se comparan en fidelidad",
+          "h2": "Cuándo usar la línea de comandos",
           "body": [
-            "El motor de conversión principal es idéntico — ambos usan el modelo de documento interno de Pandoc. Notas al pie, citas, matemáticas LaTeX, tablas anidadas, control de cambios — todos sobreviven el viaje igual de bien en cualquiera de las versiones.",
-            "Donde divergen es en las herramientas circundantes. Las opciones Pro del navegador montan .bib, .csl y .lua como archivos virtuales — resultado idéntico a la CLI, pero los subes a través de la interfaz. La verdadera ventaja de la CLI es el PDF vía LaTeX (no existe motor LaTeX WASM) y la integración con el shell: pipes, concatenación multi-archivo con `pandoc file1.md file2.md -o out.docx` y el encadenamiento de Pandoc con otras herramientas de línea de comandos."
+            "Un script permite fijar la versión, el orden de filtros y las rutas de recursos. Para maquetar un PDF con TeX, instala su motor por separado. Aquí Markdown a PDF usa la impresión del navegador."
           ]
         }
       ],
@@ -316,11 +310,10 @@
     "cloudconvert": {
       "linkTitle": "vs CloudConvert",
       "metaTitle": "Conversión de documentos: Pandoc en el navegador vs CloudConvert",
-      "metaDescription": "CloudConvert sube tus archivos a sus servidores. Este sitio ejecuta Pandoc vía WebAssembly en tu navegador — 14 entradas × 4 salidas, cero subidas, sin cuota.",
+      "metaDescription": "Puedes extraer títulos y tablas de un DOCX en el navegador. Para un .doc antiguo, guarda una copia DOCX o usa la nube si puedes subirlo.",
       "h1": "Conversión de documentos: Pandoc en el navegador vs CloudConvert",
       "intro": [
-        "CloudConvert es un servicio de conversión del lado del servidor pulido que admite más de mil pares de formatos. Su calidad es buena y la experiencia es fluida — sin embargo, cada archivo que conviertes pasa por su infraestructura.",
-        "Este sitio ejecuta Pandoc vía WebAssembly dentro de tu navegador. 14 formatos de entrada × 4 formatos de salida. Nada se sube, nada se encola, nada se almacena — y no hay cuota gratuita diaria."
+        "Puedes extraer títulos y tablas de un DOCX en el navegador. Para un .doc antiguo, guarda una copia DOCX o usa la nube si puedes subirlo."
       ],
       "table": {
         "head": [
@@ -335,28 +328,23 @@
             "Se sube a servidores para procesarlo"
           ],
           [
-            "Cuenta / cuota",
-            "Ninguna, ilimitada",
-            "Plan gratuito: conversiones limitadas por día"
-          ],
-          [
             "Sin conexión",
-            "Solo en una pestaña ya abierta",
+            "Puede requerir una descarga inicial",
             "Requiere red"
           ],
           [
             "Lotes",
-            "Ilimitado, del lado del cliente",
-            "Limitado por el plan"
+            "Los lotes dependen de la memoria y del tamaño de archivo",
+            "Envío de tareas por web o API"
           ],
           [
             "Amplitud de formatos",
-            "14 entradas × 4 salidas (docx, odt, epub, html, csv, rst, latex, org, ipynb, …)",
-            "Más de 1000 pares de formatos"
+            "Lectores distintos para DOCX, PDF y Excel",
+            "Conversores específicos como DOC a DOCX"
           ],
           [
             "Fidelidad",
-            "Pandoc WASM — mismo motor que la CLI",
+            "Depende del origen, formato y revisiones",
             "Varía según la ruta de conversión"
           ],
           [
@@ -368,27 +356,29 @@
       },
       "sections": [
         {
-          "h2": "La diferencia de privacidad, concretamente",
+          "h2": "¿Quién puede tratar el archivo?",
           "body": [
-            "Los convertidores del lado del servidor deben recibir tu documento para convertirlo. Para el borrador de un blog público está bien; para una especificación bajo NDA o datos internos sensibles es una cuestión de política que preferirías no plantear.",
-            "La conversión en el navegador elimina la cuestión: la pestaña de red se mantiene vacía mientras tu archivo se analiza, convierte y empaqueta localmente."
+            "Este sitio procesa los documentos en tu dispositivo. El primer uso puede descargar el motor. Si hay restricciones, examina las solicitudes con el ejemplo y sigue las reglas de tu organización."
           ]
         },
         {
-          "h2": "Cuándo gana CloudConvert",
+          "h2": "¿Y si solo tengo un .doc?",
           "body": [
-            "Formatos binarios heredados: .doc, .xls, .ppt, Pages — Pandoc no lee estos, y tampoco ningún convertidor puramente WASM. Necesitas LibreOffice o Microsoft Word para abrirlos primero.",
-            "Archivos muy grandes o dañados: los pipelines del lado del servidor basados en LibreOffice pueden recuperar documentos que los analizadores estrictos rechazan."
+            "Cambiar la extensión no convierte el archivo. Guarda una copia DOCX en Word o LibreOffice. Si puedes usar la nube, consulta el tratamiento de archivos y los límites de CloudConvert antes de convertir de DOC a DOCX."
           ]
         },
         {
-          "h2": "Un camino intermedio",
+          "h2": "Cómo decidir si conviene cambiar",
           "body": [
-            "Para archivos .doc heredados, ábrelos en Word o LibreOffice y guárdalos como .docx primero — luego suéltalos aquí para una conversión privada con Pandoc. Si un archivo está demasiado dañado para el análisis del lado del cliente, una conversión puntual en un servidor es una alternativa razonable — solo sabe adónde va el archivo."
+            "Verifica el título y la tabla del inventario de ejemplo. Combina dos celdas en una copia y comprueba la fila de cada cantidad. Esta comparación describe flujos de trabajo. No se enviaron documentos de usuarios para probar servicios externos."
           ]
         }
       ],
-      "cta": "Probar Pandoc en el navegador"
+      "cta": "Probar Pandoc en el navegador",
+      "sources": [
+        "Tratamiento de archivos",
+        "Planes y uso"
+      ]
     }
   },
   "guide": {
@@ -423,14 +413,14 @@
       {
         "h2": "4. Pegar directamente desde Word",
         "body": [
-          "Selecciona contenido en Word, cópialo, luego presiona Ctrl+V en cualquier lugar de esta página (fuera de los campos de entrada). El texto enriquecido del portapapeles se convierte al instante — ideal para extractos y tablas que no quieres guardar como archivo primero."
+          "Copia un fragmento de Word. En el conversor, haz clic fuera de los campos y pulsa Ctrl+V o ⌘V. Si falta el formato, usa el DOCX original para conservar los títulos y tablas."
         ]
       },
       {
         "h2": "5. Salida lista para publicar",
         "body": [
           "Activa el front matter YAML para anteponer title, author y date leídos de las propiedades del documento — listos para Obsidian, Hugo o Jekyll.",
-          "GitHub Flavored Markdown (activado por defecto) produce tablas pipe, tachado y listas de tareas; desactívalo para CommonMark estricto."
+          "GFM activa extensiones como las tablas con barras verticales. Al desactivarlo sigues usando Pandoc Markdown. Revisa las tablas en la plataforma de destino."
         ]
       },
       {
@@ -458,9 +448,18 @@
     "metaTitle": "Artículos — guías de Word, Markdown y Pandoc | Word→MD",
     "metaDescription": "Guías detalladas: migración de Word a Markdown, flujos de imágenes en Obsidian, citas Pandoc y filtros Lua, privacidad de conversión en el navegador y comparativas de formatos.",
     "indexH1": "Artículos y guías de Word→MD",
-    "indexIntro": "Artículos prácticos y detallados sobre conversión de documentos — escritos para escritores, desarrolladores, investigadores y equipos de documentación. Todo lo descrito aquí se puede hacer con las herramientas gratuitas del navegador de este sitio.",
+    "indexIntro": "Elige una tarea. Cada guía incluye archivos de práctica, comprobaciones y fuentes.",
     "readArticle": "Leer artículo",
-    "relatedToolsTitle": "Prueba la herramienta"
+    "relatedToolsTitle": "Prueba la herramienta",
+    "toc": "En esta guía",
+    "readingTime": "{n} min de lectura",
+    "help": "¿Dónde falló la conversión?",
+    "topics": [
+      "Formato de Word e imágenes",
+      "Páginas de PDF perdidas y OCR",
+      "Tablas, citas y publicación",
+      "Privacidad y herramientas"
+    ]
   },
   "pandocConverter": {
     "meta": {
@@ -2301,11 +2300,11 @@
   "legal": {
     "privacy": {
       "linkTitle": "Política de Privacidad",
-      "metaTitle": "Política de Privacidad — Tus Documentos Nunca Salen de tu Navegador | Word→MD",
-      "metaDescription": "Política de privacidad de Word→MD: toda la conversión de documentos se ejecuta localmente en tu navegador vía WebAssembly. Sin subidas, sin cuentas, sin rastreo de tus archivos.",
+      "metaTitle": "Política de Privacidad | Word→MD",
+      "metaDescription": "La conversión se realiza en el navegador. Las páginas, motores, modelos OCR, imágenes enlazadas y anuncios activos pueden generar solicitudes de red.",
       "h1": "Política de Privacidad",
       "intro": [
-        "Word→MD está construido con privacidad primero. Cada conversión de documentos en este sitio se ejecuta completamente dentro de tu navegador web usando WebAssembly — tus archivos nunca se suben a ningún servidor.",
+        "La conversión se realiza en el navegador. Las páginas, motores, modelos OCR, imágenes enlazadas y anuncios activos pueden generar solicitudes de red.",
         "Esta política explica qué datos gestionamos, qué no recopilamos nunca y cómo los servicios de terceros (como la publicidad) pueden interactuar con este sitio."
       ],
       "sections": [
@@ -2313,7 +2312,7 @@
           "h2": "1. Tus documentos nunca salen de tu dispositivo",
           "body": [
             "La primera conversión de Word, o una conversión tras borrar la caché, puede requerir la descarga del motor. El documento se convierte en tu dispositivo; los modelos OCR y otros recursos pueden requerir conexión, sin que se envíe el documento a nuestro servidor de conversión.",
-            "Puedes verificarlo tú mismo: abre las herramientas de desarrollador de tu navegador, observa la pestaña de red mientras conviertes, y no verás transferencias de archivos."
+            "Usa un documento de prueba para inspeccionar los destinos y los datos enviados en las herramientas de desarrollo."
           ]
         },
         {
@@ -2328,7 +2327,7 @@
           "body": [
             "Este sitio puede mostrar anuncios servidos por socios publicitarios externos, que pueden incluir Google AdSense. Cuando la publicidad está activada, las cookies publicitarias de Google — como __gads, __gpi y test_cookie — pueden establecerse en tu navegador para servir anuncios, limitar la frecuencia con la que ves un anuncio y ayudar a detectar fraude, basándose en parte en tus visitas anteriores a este u otros sitios web.",
             "El uso que hace Google de las cookies publicitarias le permite a él y a sus socios servirte anuncios basados en tu visita a este sitio y/o otros sitios en Internet. Puedes excluirte de la publicidad personalizada visitando Google Ads Settings (adssettings.google.com) o excluirte de las cookies de proveedores externos en aboutads.info.",
-            "Cuando lo exija la ley (por ejemplo, en la UE/EEE), un banner de consentimiento te permitirá aceptar o rechazar las cookies no esenciales antes de que se cargue ningún script publicitario."
+            "Si aparecen controles de privacidad de anuncios, puedes revisar o cambiar tus preferencias allí. Su disponibilidad depende de la región y la configuración publicitaria."
           ]
         },
         {
@@ -2496,12 +2495,12 @@
   },
   "verify": {
     "linkTitle": "Verificar que es local",
-    "metaTitle": "¿Es realmente local? Verifica tú mismo cada petición de red | Word→MD",
-    "metaDescription": "Ejecuta el conversor sin conexión, observa la pestaña Red de DevTools y lee la lista completa de peticiones del sitio — incluidas las excepciones. Sin API key, sin cuenta, sin endpoint de subida.",
-    "h1": "Verifícalo tú mismo: lo que arrastras aquí no se sube",
+    "metaTitle": "Revisa las solicitudes de red durante la conversión | Word→MD",
+    "metaDescription": "Usa un DOCX de prueba y el panel de red para distinguir la descarga del motor, los recursos externos y la subida de archivos.",
+    "h1": "Revisa las solicitudes de red durante la conversión",
     "intro": [
-      "No deberías tener que creernos. Cada afirmación de este sitio sobre el procesamiento local puede comprobarse en menos de un minuto con herramientas que tu navegador ya incluye.",
-      "Aquí: cómo verificar el motor tú mismo, la lista completa de peticiones de red de este sitio (incluidas las que salen de este dominio), los motores de código abierto de cada función y las limitaciones que reconocemos."
+      "Usa un DOCX de prueba y el panel de red para distinguir la descarga del motor, los recursos externos y la subida de archivos.",
+      "Descarga el archivo de práctica. Un ejemplo sin datos personales permite comparar las solicitudes con el contenido del documento."
     ],
     "meter": {
       "title": "Comprobación en vivo: de dónde vienen los recursos de esta página",
@@ -2519,32 +2518,31 @@
       {
         "h2": "1. Tres formas de verificarlo tú mismo",
         "body": [
-          "Prueba sin conexión: carga una vez una página de conversión, activa el modo avión — o marca «Offline» en DevTools → Red — y convierte igualmente un .docx. Sigue funcionando, porque el motor ya se ejecuta en tu equipo. Una herramienta que dependiera de nuestros servidores fallaría al instante.",
-          "Pestaña Red: abre DevTools → Red, vacía la lista y convierte un archivo. Verás las descargas del motor desde este mismo dominio (/pandoc.wasm, /pdf-inspector.wasm, /pdf.worker.min.mjs) y nada más. Filtra por Fetch/XHR: una subida aparecería ahí como un POST a un dominio ajeno. No hay ninguna.",
-          "No existe ningún backend al que enviar nada: este sitio es un paquete estático de archivos HTML, JavaScript y WebAssembly. Busca en el código fuente un endpoint de subida o una API key: no hay ninguno de los dos. Si alguna vez encuentras una petición que transporte tu documento, la discusión estaría resuelta contra nosotros."
+          "Abre el conversor y el panel Red del navegador. Borra el registro y selecciona el DOCX descargado. En el primer uso puede descargarse /pandoc.wasm.",
+          "Muestra todos los tipos de solicitudes. Revisa el destino, método, parámetros y cuerpo, incluso en este dominio. Puedes buscar una frase única, aunque los datos binarios o comprimidos pueden ser ilegibles.",
+          "Tras la primera conversión, desconéctate en la misma pestaña y elige otra vez el DOCX local. Si falla, vuelve a conectarte y revisa qué recursos faltan. El botón de ejemplo descarga un archivo."
         ]
       },
       {
-        "h2": "2. Todas las peticiones que hace este sitio",
+        "h2": "Solicitudes que pueden aparecer",
         "body": [
           "Preferimos listar las excepciones antes que dejar que las descubras. Los binarios del motor se sirven desde este dominio y luego tu navegador los guarda en caché: /pandoc.wasm (unos 56 MB, el compilador real de Pandoc, se descarga una vez), /pdf-inspector.wasm (unos 6 MB, el motor de PDF) y /pdf.worker.min.mjs (unos 1 MB, el worker de pdf.js usado para OCR). La biblioteca de hojas de cálculo SheetJS (unos 470 KB) también se sirve desde este dominio y solo se descarga cuando sueltas un archivo Excel.",
           "Tres tipos de archivos llegan en cambio desde el CDN jsDelivr: el worker, el core y el modelo de idioma de tesseract.js — solo cuando usas OCR y solo para el idioma que elijas; KaTeX (~340 KB) para renderizar fórmulas en la vista previa HTML y en Markdown → PDF; y Mermaid (~1 MB) únicamente si un documento contiene un bloque de diagrama Mermaid.",
-          "Ninguna de esas peticiones transporta tu documento ni su contenido. Son simples peticiones GET de código de librerías y datos de idioma de OCR. Puedes confirmarlo en DevTools: selecciona la petición y comprueba que Payload / Request body está vacío."
+          "Si hay publicidad, la página puede conectarse a servicios publicitarios. Las imágenes enlazadas en la vista previa pueden solicitar su URL original, que puede incluir un nombre de archivo o identificador."
         ]
       },
       {
         "h2": "3. Qué se ejecuta realmente en tu navegador",
         "body": [
           "Word, ODT, EPUB, HTML, reStructuredText, LaTeX, CSV y más se convierten con Pandoc compilado a WebAssembly — el mismo motor que la herramienta de línea de comandos, ejecutándose en un hilo en segundo plano. La entrada PDF pasa por pdf-inspector (Rust → WebAssembly) y pdf.js; el texto escaneado o fotografiado lo reconoce tesseract.js. Markdown → PDF usa el diálogo de impresión de tu propio navegador. Los libros Excel xlsx y xls los analiza SheetJS y luego los convierte Pandoc.",
-          "Pandoc WebAssembly usa GPL-2.0-or-later y su código JavaScript usa MIT. La aplicación combinada distribuida usa GPL-3.0-only. El pie de página ofrece código fuente y avisos. PDF Inspector usa MIT; PDF.js, Tesseract.js y SheetJS CE usan Apache-2.0.",
-          "No hay ningún servicio de conversión propietario en medio, ni API key facturada por uso, ni cuenta. Por eso la conversión por lotes y las opciones Pro (citas, filtros Lua, plantillas propias) siguen funcionando con el cable de red desconectado."
+          "Pandoc WebAssembly usa GPL-2.0-or-later y su código JavaScript usa MIT. La aplicación combinada distribuida usa GPL-3.0-only. El pie de página ofrece código fuente y avisos. PDF Inspector usa MIT; PDF.js, Tesseract.js y SheetJS CE usan Apache-2.0."
         ]
       },
       {
         "h2": "4. Limitaciones honestas",
         "body": [
           "La primera conversión de Word puede requerir la descarga del motor (unos 56 MiB antes de la compresión de la transferencia). Si la conexión es lenta o se ha vaciado la caché, este paso puede tardar. El documento se procesa en tu dispositivo.",
-          "Sin conexión solo funciona después de esa primera visita. Un dispositivo nuevo sin ninguna red no puede convertir nada, porque el motor nunca se ha cacheado.",
+          "El contador no ve todas las solicitudes de los procesos en segundo plano. Una prueba sin conexión solo confirma que los recursos de esa operación estaban disponibles.",
           "El OCR descarga su modelo de idioma del CDN jsDelivr la primera vez que usas un idioma (unos 2–15 MB cada uno) y es mucho más lento que la extracción nativa de texto. Las páginas escaneadas, la escritura a mano y las fotos de bajo contraste son los casos más difíciles.",
           "La conversión entre formatos de documento es con pérdida por naturaleza: diseños complejos, columnas, cuadros de texto, control de cambios, comentarios y algunas ecuaciones no sobreviven en todos los caminos. Revisa siempre el resultado antes de confiar en él.",
           "No se ofrece Word → PDF. La salida a PDF mediante LaTeX es una función de la línea de comandos de Pandoc, y Markdown → PDF está limitado por lo que puede producir el diálogo de impresión del navegador: sin opciones de incrustación de fuentes ni edición de metadatos del PDF.",
@@ -2552,11 +2550,9 @@
         ]
       },
       {
-        "h2": "5. ¿Aún no te convence? Reproduce las comprobaciones",
+        "h2": "Cómo avisar de tráfico inesperado",
         "body": [
-          "Desde una terminal, curl -s https://wordtomarkdown.com/en/ | grep -oE 'https://[a-zA-Z0-9.-]+' | sort -u lista todos los hosts a los que apunta esa página. Verás este dominio y https://schema.org — este último es un identificador JSON-LD que leen los buscadores, no una petición — y ningún endpoint de subida.",
-          "En DevTools abre la pestaña Red, convierte un archivo y luego haz clic en cualquier petición para inspeccionar su pestaña Payload. Un payload vacío en todas las peticiones significa que no se envió nada: el único tráfico son descargas de código y modelos.",
-          "Si encuentras una petición que contradiga esta página, cuéntanoslo desde la página de Contacto. Corregiremos la página en lugar de discutir."
+          "Anota la herramienta, versión del navegador, pasos y dominio de destino. Oculta nombres de archivo y parámetros en las capturas. Evita enviar originales o registros de red completos."
         ]
       }
     ],

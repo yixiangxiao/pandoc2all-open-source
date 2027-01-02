@@ -41,7 +41,16 @@
       "# Static artifact record\n\n## Explanation\nThe table below is a snapshot, not a live chart.\n\n| Item | Quantity |\n| --- | ---: |\n| Clips | 12 |\n| Folders | 3 |\n\n## Check\nTotal: 15. Preserve the original version and any separately exported code.",
       "# Sample résumé\n\n## Skills\n- Document formatting\n- Spreadsheet review\n\n## Experience\n**Example Studio** — practice project\n\n- Checked heading styles and tables.\n- Prepared a clear handoff.\n\n## Education\nFictional training course",
       "# Workshop report\n\n## Summary\nCurrent stock is 15 items.\n\n| Item | Count |\n| --- | ---: |\n| Clips | 12 |\n| Folders | 3 |\n| Total | 15 |\n\n## Next steps\n1. Count the folders again.\n2. Archive the report."
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "Try a PDF with a missing table",
+      "mixed": "Pages 1 and 3 contain text. Find 1042 in the result, check the warning for page 2, then recover the packing slip with OCR. The original total is 10 units.",
+      "ocrTitle": "Read the packing slip",
+      "ocr": "Choose English and structured output. Verify PAPER has 3 and PENS has 7. Try plain text and compare the columns. The first run may download language data.",
+      "guide": "Recover a missing PDF page",
+      "images": "The file contains one embedded PNG. Look for 12 and 3 next to the bars and download the original. Text in the table should produce no extra images.",
+      "rag": "Expand the result. Find the header and both quantities, 12 and 3, in one chunk. In the JSONL check the filename in source and the title in heading. The ZIP includes the image separately."
+    }
   },
   "zh": {
     "ui": [
@@ -85,7 +94,16 @@
       "# 静态作品归档\n\n## 说明\n下面是静态快照，不是实时图表。\n\n| 物品 | 数量 |\n| --- | ---: |\n| 夹子 | 12 |\n| 文件夹 | 3 |\n\n## 核对\n合计 15。另行保存代码及原始版本。",
       "# 示例简历\n\n## 技能\n- 文档排版\n- 表格核对\n\n## 经历\n**示例工作室** — 练习项目\n\n- 检查标题及表格样式。\n- 整理交接资料。\n\n## 教育\n虚构培训课程",
       "# 工坊报告\n\n## 小结\n目前库存合计 15 件。\n\n| 物品 | 数量 |\n| --- | ---: |\n| 夹子 | 12 |\n| 文件夹 | 3 |\n| 合计 | 15 |\n\n## 下一步\n1. 复核文件夹库存。\n2. 归档报告。"
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "试试会漏掉明细的 PDF",
+      "mixed": "第 1、3 页可以直接提取。请在结果中查找 1042，查看第 2 页的提示，再用 OCR 补回装箱单。原件合计 10 件。",
+      "ocrTitle": "识别装箱单",
+      "ocr": "选择英语和结构化输出。核对两行数量，PAPER 应为 3，PENS 应为 7。切换为纯文本再试一次，比较列的位置。首次识别可能要下载语言包。",
+      "guide": "如何找回 PDF 里缺失的一页",
+      "images": "示例中嵌入了一张 PNG 图。检查图中两条色带旁的 12 和 3，再下载原图。表格里的文字不会被导出成图片。",
+      "rag": "展开结果，在同一个片段里找表头和数量 12、3。下载 JSONL，核对 source 中的文件名和 heading 中的标题。插图单独保存在 ZIP 中。"
+    }
   },
   "ja": {
     "ui": [
@@ -129,7 +147,16 @@
       "# 静的な成果物の記録\n\n## 説明\n以下は静的な表です。\n\n| 品目 | 数量 |\n| --- | ---: |\n| クリップ | 12 |\n| フォルダー | 3 |\n\n## 確認\n合計15個。コードと元の版は別途保存します。",
       "# 履歴書の練習\n\n## スキル\n- 文書の整形\n- 表の確認\n\n## 経験\n**サンプル工房** — 練習プロジェクト\n\n- 見出しと表を確認。\n- 引き継ぎ資料を準備。\n\n## 教育\n架空の研修",
       "# 工房の報告書\n\n## 概要\n在庫は15個です。\n\n| 品目 | 数量 |\n| --- | ---: |\n| クリップ | 12 |\n| フォルダー | 3 |\n| 合計 | 15 |\n\n## 次の作業\n1. 在庫を再確認。\n2. 報告書を保存。"
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "表が抜け落ちる PDF を試す",
+      "mixed": "1、3 ページ目は文字を抽出できます。結果から 1042 を探し、2 ページ目の警告を確認します。OCR で明細を補いましょう。合計は 10 個です。",
+      "ocrTitle": "納品明細の文字を読み取る",
+      "ocr": "英語と構造化出力を選び、PAPER が 3、PENS が 7 か確認します。プレーンテキストでも試して列を比較してください。初回は言語データの取得が必要な場合があります。",
+      "guide": "PDF の抜けたページを補う方法",
+      "images": "埋め込み PNG が 1 枚あります。棒の横の 12 と 3 を確認し、元画像を保存します。表の文字は画像として出力されません。",
+      "rag": "結果を展開し、表の見出しと数量 12、3 が同じチャンクにあることを確認します。JSONL の source でファイル名、heading で見出しを確認します。図は ZIP 内に別途保存されます。"
+    }
   },
   "es": {
     "ui": [
@@ -173,7 +200,16 @@
       "# Registro del artefacto\n\n## Explicación\nLa tabla es estática.\n\n| Artículo | Cantidad |\n| --- | ---: |\n| Pinzas | 12 |\n| Carpetas | 3 |\n\n## Comprobar\nTotal: 15. Guarda el código y la versión por separado.",
       "# Currículum de ejemplo\n\n## Habilidades\n- Formato documental\n- Revisión de tablas\n\n## Experiencia\n**Taller ficticio** — proyecto de práctica\n\n- Revisé encabezados y tablas.\n- Preparé la entrega.\n\n## Formación\nCurso ficticio",
       "# Informe del taller\n\n## Resumen\nExistencias: 15 unidades.\n\n| Artículo | Cantidad |\n| --- | ---: |\n| Pinzas | 12 |\n| Carpetas | 3 |\n| Total | 15 |\n\n## Próximos pasos\n1. Revisar las carpetas.\n2. Archivar el informe."
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "Prueba un PDF al que le falta una tabla",
+      "mixed": "Las páginas 1 y 3 contienen texto. Busca 1042, lee el aviso de la página 2 y recupera el albarán con OCR. El total original es de 10 unidades.",
+      "ocrTitle": "Reconoce el albarán",
+      "ocr": "Elige inglés y salida estructurada. Verifica PAPER con 3 y PENS con 7. Prueba el texto plano y compara las columnas. La primera vez puede descargarse el modelo de idioma.",
+      "guide": "Recuperar una página de PDF",
+      "images": "El archivo contiene una imagen PNG. Comprueba el 12 y el 3 junto a las barras y descarga el original. El texto de la tabla no genera más imágenes.",
+      "rag": "Abre el resultado y busca los encabezados y las cantidades 12 y 3 en el mismo fragmento. En el JSONL comprueba el nombre de archivo en source y el título en heading. El ZIP incluye la imagen por separado."
+    }
   },
   "de": {
     "ui": [
@@ -217,7 +253,16 @@
       "# Artefaktprotokoll\n\n## Erklärung\nDie Tabelle ist eine statische Momentaufnahme.\n\n| Artikel | Menge |\n| --- | ---: |\n| Klammern | 12 |\n| Mappen | 3 |\n\n## Prüfen\nSumme: 15. Code und Originalversion separat sichern.",
       "# Beispiel-Lebenslauf\n\n## Fähigkeiten\n- Dokumentgestaltung\n- Tabellenprüfung\n\n## Erfahrung\n**Musterwerkstatt** — Übungsprojekt\n\n- Überschriften und Tabellen geprüft.\n- Übergabe vorbereitet.\n\n## Ausbildung\nFiktiver Kurs",
       "# Werkstattbericht\n\n## Zusammenfassung\n15 Stück sind auf Lager.\n\n| Artikel | Menge |\n| --- | ---: |\n| Klammern | 12 |\n| Mappen | 3 |\n| Summe | 15 |\n\n## Nächste Schritte\n1. Mappenbestand erneut prüfen.\n2. Bericht archivieren."
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "Eine PDF mit fehlender Tabelle testen",
+      "mixed": "Seiten 1 und 3 enthalten Text. Suchen Sie 1042, prüfen Sie den Hinweis zu Seite 2 und ergänzen Sie den Lieferschein per OCR. Insgesamt sind es 10 Stück.",
+      "ocrTitle": "Lieferschein erkennen",
+      "ocr": "Wählen Sie Englisch und die strukturierte Ausgabe. Prüfen Sie PAPER mit 3 und PENS mit 7. Vergleichen Sie die Spalten mit der Klartextausgabe. Beim ersten Mal können Sprachdaten geladen werden.",
+      "guide": "Fehlende PDF-Seite ergänzen",
+      "images": "Die Datei enthält ein PNG. Prüfen Sie die Zahlen 12 und 3 neben den Balken und laden Sie das Original herunter. Der Tabellentext ergibt keine weiteren Bilder.",
+      "rag": "Klappen Sie das Ergebnis auf. Spaltenköpfe sowie 12 und 3 gehören in denselben Abschnitt. Prüfen Sie in der JSONL-Datei den Dateinamen unter source und den Titel unter heading. Das ZIP enthält die Grafik separat."
+    }
   },
   "fr": {
     "ui": [
@@ -261,6 +306,15 @@
       "# Archive de l’artefact\n\n## Explication\nCe tableau est un instantané statique.\n\n| Article | Quantité |\n| --- | ---: |\n| Pinces | 12 |\n| Chemises | 3 |\n\n## Contrôle\nTotal : 15. Enregistrez séparément le code et la version originale.",
       "# Exemple de CV\n\n## Compétences\n- Mise en forme de documents\n- Contrôle des tableaux\n\n## Expérience\n**Atelier fictif** — exercice pratique\n\n- Vérification des titres et tableaux.\n- Préparation de la livraison.\n\n## Formation\nCours fictif",
       "# Rapport d’atelier\n\n## Résumé\nLe stock compte 15 articles.\n\n| Article | Quantité |\n| --- | ---: |\n| Pinces | 12 |\n| Chemises | 3 |\n| Total | 15 |\n\n## Suites\n1. Recompter les chemises.\n2. Archiver le rapport."
-    ]
+    ],
+    "checks": {
+      "mixedTitle": "Essayer un PDF dont le tableau disparaît",
+      "mixed": "Les pages 1 et 3 contiennent du texte. Cherchez 1042, vérifiez l’avertissement de la page 2 et récupérez le bon de livraison avec l’OCR. Le total est de 10 unités.",
+      "ocrTitle": "Lire le bon de livraison",
+      "ocr": "Sélectionnez l’anglais et la sortie structurée. Vérifiez PAPER avec 3 et PENS avec 7. Comparez les colonnes en texte brut. Le premier essai peut nécessiter le téléchargement du modèle linguistique.",
+      "guide": "Récupérer une page manquante du PDF",
+      "images": "Le fichier contient une image PNG. Repérez 12 et 3 à côté des barres et téléchargez l’original. Le texte du tableau ne génère aucune image supplémentaire.",
+      "rag": "Dépliez le résultat. Les en-têtes et les quantités 12 et 3 doivent figurer dans le même bloc. Dans le JSONL, vérifiez le nom de fichier dans source et le titre dans heading. L’image est séparée dans le ZIP."
+    }
   }
 }

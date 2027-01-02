@@ -21,6 +21,7 @@ import {
   extractMetaForFile,
   postProcessPandocResult,
   pdfQualityFromResult,
+  checkPdfPages,
   PandocEmptyFileError,
   PandocFailedError,
   PandocWasmLoadError,
@@ -370,11 +371,12 @@ async function handle(req: PandocWorkerRequest): Promise<void> {
         throw new PandocFailedError("MISSING_OPTIONS");
       }
       const mod = await getPdfEngine();
-      const pdfResult = mod.processPdf(new Uint8Array(data), {
+      const pdfResult = checkPdfPages(mod.processPdf(new Uint8Array(data), {
+        includePageMarkers: true,
         // LLM 优化 → compact profile（token 紧凑输出）；默认 fidelity（忠实源排版）
         profile: options.llmOptimize ? "compact" : "fidelity",
-      });
-      const md = pdfResult.markdown ?? "";
+      }));
+      const md = pdfResult.markdown;
       if (!md.trim()) {
         // 扫描版 / 图片型 PDF：无文本层，需使用独立的图片/PDF OCR 工具，报错以引导用户
         throw new PandocFailedError("PDF_NO_TEXT");
@@ -383,16 +385,10 @@ async function handle(req: PandocWorkerRequest): Promise<void> {
       if (pdfResult.title) meta.title = pdfResult.title;
       if (pdfResult.author) meta.author = pdfResult.author;
       const pdfQuality = pdfQualityFromResult(pdfResult);
-      const pdfMessages: string[] = [];
-      if (pdfResult.pagesNeedingOcr.length > 0) {
-        pdfMessages.push(
-          `Pages possibly needing OCR: ${pdfResult.pagesNeedingOcr.join(", ")}`
-        );
-      }
-
+      // ResultPanel renders page warnings from pdfQuality in the selected language.
       let processed: PandocPipelineResult;
       if (options.outputFormat === "markdown") {
-        processed = { markdown: md, images: [], messages: pdfMessages, meta, pdfQuality };
+        processed = { markdown: md, images: [], messages: [], meta, pdfQuality };
       } else {
         // html / rst / latex / docx / odt：把 pdf-inspector 产出的 Markdown 作为 stdin
         // 串给 pandoc 对应 writer 做二次转换（docx/odt 为二进制输出）
@@ -403,7 +399,6 @@ async function handle(req: PandocWorkerRequest): Promise<void> {
           {}
         );
         processed = await postProcessPandocResult(r, options, meta);
-        processed.messages = [...processed.messages, ...pdfMessages];
         processed.pdfQuality = pdfQuality;
       }
       const transferable: Transferable[] = processed.images.map((img) => img.data);

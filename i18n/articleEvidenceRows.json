@@ -128,13 +128,14 @@
   {
     "slug": "scanned-pdf-vs-text-pdf",
     "files": [
+      "order-mixed.pdf",
       "order-text.pdf",
       "order-scan.pdf",
       "order-scan.png"
     ],
     "reference": "https://tesseract-ocr.github.io/tessdoc/",
     "label": "Tesseract documentation",
-    "test": "test-pdf-llm-p1.mjs"
+    "test": "check-quality-workflows.mts"
   },
   {
     "slug": "pdf-to-docx-html-roundtrip",

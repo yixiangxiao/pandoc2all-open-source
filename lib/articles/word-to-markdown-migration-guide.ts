@@ -1,6 +1,7 @@
 // 文章：从 Word 迁移到 Markdown：完整指南（含脚注/表格/LaTeX）（en+zh 双语）。由 lib/articles/index.ts 聚合。
 export const article = {
   slug: "word-to-markdown-migration-guide",
+  ctaPath: "/to-markdown/",
   datePublished: "2026-10-10",
   dateModified: "2027-01-01",
   en: {

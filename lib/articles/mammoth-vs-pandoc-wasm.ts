@@ -29,7 +29,7 @@ export const article = {
       {
         "h2": "Tables, footnotes and math",
         "body": [
-          "Pandoc reads DOCX into a document model and writes Markdown or HTML directly. A simple table can become pipes in GFM, but merged cells and exact Word layout cannot be guaranteed. HTML may keep a richer table structure. Test the shape you actually need rather than assuming all rows and cells survive."
+          "Add a footnote to the quantity 12 in the sample Word table and replace another quantity with an equation. Export to HTML and Markdown. Check the row of each number, follow the footnote to its text and open the equation in the intended reader. An intact grid can hide a detached note."
         ]
       },
       {
@@ -96,7 +96,7 @@ export const article = {
       {
         "h2": "表格、脚注与数学",
         "body": [
-          "Pandoc 先读入 DOCX 的文档模型再直接输出 Markdown 或 HTML。简单表格可以变成 GFM 管道表，合并单元格和 Word 原有版式却不能保证保留；HTML 的表达能力更强。请检查输出，不要假定所有单元格必然原样存在。"
+          "在示例 Word 的表格里给数量 12 加一条脚注，再把另一行数量改成公式。分别导出 HTML 和 Markdown，检查数字是否仍在原行、脚注能否找到注释、公式能否在目标阅读器里显示。保留了表格外观也可能丢掉注释的对应关系。"
         ]
       },
       {
@@ -163,7 +163,7 @@ export const article = {
       {
         "h2": "Tabellen, Fußnoten und Formeln",
         "body": [
-          "Pandoc kann das Dokumentmodell direkt als Markdown oder HTML schreiben. Einfache Tabellen sind in GFM möglich, verbundene Zellen und Originalseitenlayout sind jedoch nicht garantiert. Prüfen Sie die Ausgabe für den tatsächlichen Zieltyp."
+          "Ergänzen Sie die Menge 12 in der Word-Beispieltabelle um eine Fußnote und ersetzen Sie die andere Menge durch eine Formel. Exportieren Sie HTML und Markdown. Prüfen Sie die Zeilen, das Ziel der Fußnote und die Darstellung der Formel im vorgesehenen Programm. Auch bei intaktem Raster kann die Zuordnung der Fußnote fehlen."
         ]
       },
       {
@@ -230,7 +230,7 @@ export const article = {
       {
         "h2": "Tablas, notas al pie y fórmulas",
         "body": [
-          "Pandoc lee el modelo del documento y puede escribir Markdown o HTML directamente. Las tablas simples se pueden expresar en GFM, pero las celdas combinadas y el diseño exacto no se conservan necesariamente. Comprueba cada formato en la aplicación donde lo utilizarás."
+          "Añade una nota al pie a la cantidad 12 de la tabla de Word de ejemplo y sustituye la otra cantidad por una fórmula. Exporta a HTML y Markdown. Revisa la fila de cada valor, el enlace a la nota y la fórmula en el lector de destino. La cuadrícula puede verse bien aunque se pierda el vínculo con la nota."
         ]
       },
       {
@@ -297,7 +297,7 @@ export const article = {
       {
         "h2": "表、脚注、数式",
         "body": [
-          "Pandoc は文書モデルを読み取り Markdown や HTML を直接書き出します。GFM は単純な表を表現できますが、結合セルや Word のレイアウトをそのまま保持する保証はありません。対象の形式ごとに確認してください。"
+          "Word サンプルの表で数量 12 に脚注を付け、もう一方の数量を数式に変えます。HTML と Markdown に書き出し、数値の行、脚注のリンク先、利用先での数式表示を確認します。表の枠が整っていても脚注の対応が失われることがあります。"
         ]
       },
       {
@@ -364,7 +364,7 @@ export const article = {
       {
         "h2": "Tableaux, notes de bas de page et formules",
         "body": [
-          "Pandoc lit le modèle du document et sait écrire directement du Markdown ou du HTML. Les tableaux simples peuvent devenir des tableaux GFM, mais ni les cellules fusionnées ni la mise en page Word exacte ne sont garanties. Contrôlez le résultat."
+          "Ajoutez une note de bas de page à la quantité 12 du tableau Word fourni et remplacez l’autre quantité par une formule. Exportez en HTML et en Markdown. Contrôlez la ligne de chaque valeur, le lien vers la note et l’affichage de la formule dans le lecteur prévu. Une grille intacte peut masquer une note détachée."
         ]
       },
       {
@@ -404,5 +404,5 @@ export const article = {
     ],
     "cta": "Essayez Pandoc dans votre navigateur"
   },
-  "dateModified": "2027-01-01"
+  "dateModified": "2027-01-02"
 };

@@ -4,7 +4,7 @@ export const article = {
   "datePublished": "2026-10-10",
   "en": {
     "linkTitle": "GFM vs CommonMark",
-    "metaTitle": "GFM vs CommonMark: tables, task lists and conversion examples",
+    "metaTitle": "GFM vs CommonMark – tables, task lists and examples",
     "metaDescription": "What CommonMark specifies, what GitHub Flavored Markdown adds, and how the choice changes tables, strikethrough, and line breaks in converted documents.",
     "h1": "GFM vs CommonMark: tables, task lists and conversion examples",
     "intro": [

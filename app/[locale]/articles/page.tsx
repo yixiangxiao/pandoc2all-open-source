@@ -1,4 +1,4 @@
-// 文章索引页（服务端组件，纯静态）。列出全部文章卡片，en+zh 双语。
+// 文章索引页（服务端组件，纯静态）。按使用场景分类。
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +8,7 @@ import { locales } from "@/i18n/config";
 import { isLocale } from "@/i18n/localeUtils";
 import { pageMetadata, SITE_URL, localePath } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/jsonld";
-import { ARTICLES, getArticleContent } from "@/lib/articles";
+import { ARTICLE_GROUPS, getArticleContent, readingMinutes } from "@/lib/articles";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -63,29 +63,32 @@ export default async function ArticlesIndexPage({ params }: Props) {
           {a.indexIntro}
         </p>
 
-        <ul className="mt-8 flex flex-col gap-4">
-          {ARTICLES.map((article) => {
-            const entry = getArticleContent(article, locale);
-            return (
-              <li key={article.slug}>
-                <Link
-                  href={`/${locale}/articles/${article.slug}/`}
-                  className="group block rounded-xl border border-zinc-200 bg-white px-5 py-4 transition-colors hover:border-blue-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-700"
-                >
-                  <h2 className="font-semibold text-zinc-800 group-hover:text-blue-700 dark:text-zinc-100 dark:group-hover:text-blue-400">
-                    {entry.h1}
-                  </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                    {entry.metaDescription}
-                  </p>
-                  <span className="mt-2 inline-block text-sm font-medium text-blue-600 dark:text-blue-400">
-                    {a.readArticle} →
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-blue-700 underline dark:text-blue-300" aria-label={a.toc}>
+          {a.topics.map((title, i) => <a key={title} href={"#topic-" + i}>{title}</a>)}
+        </nav>
+
+        {ARTICLE_GROUPS.map((group, i) => (
+          <section className="mt-10 scroll-mt-28" key={a.topics[i]} id={"topic-" + i}>
+            <h2 className="text-xl font-bold tracking-tight">{a.topics[i]}</h2>
+            <ul className="mt-3 divide-y divide-zinc-200 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+              {group.map(article => {
+                const entry = getArticleContent(article, locale);
+                const date = article.dateModified ?? article.datePublished;
+                return (
+                  <li key={article.slug}>
+                    <Link href={"/" + locale + "/articles/" + article.slug + "/"} className="group block py-5">
+                      <h3 className="font-semibold text-blue-700 group-hover:underline dark:text-blue-300">{entry.h1}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{entry.metaDescription}</p>
+                      <span className="mt-2 inline-block text-xs text-zinc-500 dark:text-zinc-400">
+                        <time dateTime={date}>{date.slice(0, 10)}</time> · {a.readingTime.replace("{n}", String(readingMinutes(entry)))}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
       </main>
     </>
   );

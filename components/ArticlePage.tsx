@@ -1,10 +1,13 @@
 import Link from "next/link";
-import ArticleEvidence from "./ArticleEvidence";
+import ArticleEvidence, { WordPractice } from "./ArticleEvidence";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/Seo/JsonLd";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
-import { SITE_URL, localePath, BUILD_DATE } from "@/lib/seo";
+import { SITE_URL, localePath } from "@/lib/seo";
+import { staticPageLastmod } from "@/lib/seo/sitemapLastmod";
+import { readingMinutes } from "@/lib/articles";
+import { qualityCopy } from "@/lib/qualityWorkflows";
 import { articleSchema, breadcrumbList, howToSchema } from "@/lib/jsonld";
 import { ARTICLE_TO_LANDINGS, PATH_TO_LABEL } from "@/lib/seo/internalLinks";
 
@@ -34,8 +37,7 @@ export default function ArticlePage({
   backHref?: string;
   /** CTA 链接目标；缺省回到首页（contact 页传 mailto:） */
   ctaHref?: string;
-  /** 传入时渲染站内 footer（含法律页链接） */
-  dict?: Dictionary;
+  dict: Dictionary;
   /** 相关文章（文章页底部互链） */
   related?: { href: string; title: string }[];
   /** 文章页开启正文间广告位（法律页/指南页不开） */
@@ -52,18 +54,22 @@ export default function ArticlePage({
 }) {
   const pageUrl = `${SITE_URL}${localePath(locale)}${slug}/`;
   const homeUrl = `${SITE_URL}${localePath(locale)}`;
+  const article = slug.startsWith("articles/");
+  const minutes = article ? readingMinutes(entry) : 0;
+  const ui = qualityCopy(locale).ui;
+  const modified = article ? publication?.dateModified : staticPageLastmod("/" + slug + "/").toISOString().slice(0, 10);
 
   const jsonLd = [
-    articleSchema({
-      headline: entry.metaTitle,
+    ...(article || slug === "guide" ? [articleSchema({
+      headline: entry.h1,
       description: entry.metaDescription,
       pageUrl,
       locale,
-      datePublished: publication?.datePublished ?? BUILD_DATE.toISOString(),
-      dateModified: publication?.dateModified ?? publication?.datePublished ?? BUILD_DATE.toISOString(),
+      datePublished: publication?.datePublished,
+      dateModified: modified ?? publication?.datePublished,
       publisherName: "Word→MD",
       publisherUrl: `${SITE_URL}${localePath(locale)}`,
-    }),
+    })] : []),
     breadcrumbList([
       { name: dict?.common.home ?? "Home", url: homeUrl },
       { name: entry.linkTitle, url: pageUrl },
@@ -77,7 +83,7 @@ export default function ArticlePage({
         <JsonLd key={i} data={data} />
       ))}
 
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+      <main id="main" className="mx-auto w-full min-w-0 max-w-3xl flex-1 px-4 py-10 [overflow-wrap:anywhere]">
         <p className="mb-6 text-sm">
           <Link
             href={backHref ?? `/${locale}/`}
@@ -90,6 +96,12 @@ export default function ArticlePage({
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {entry.h1}
         </h1>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          {slug === "about" ? ui[16] : <Link className="underline" href={`/${locale}/about/`}>{ui[16]}</Link>}
+          {publication?.datePublished && <span>{ui[9]} <time dateTime={publication.datePublished}>{publication.datePublished.slice(0, 10)}</time></span>}
+          {modified && <span>{ui[10]} <time dateTime={modified}>{modified.slice(0, 10)}</time></span>}
+          {article && <span data-reading-minutes={minutes}>{dict.articles.readingTime.replace("{n}", String(minutes))}</span>}
+        </div>
         {entry.intro.map((p, i) => (
           <p key={i} className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
             {p}
@@ -97,9 +109,22 @@ export default function ArticlePage({
         ))}
 
         {topSlot && <div className="mt-6">{topSlot}</div>}
+        {(slug === "guide" || slug === "verify") && <WordPractice locale={locale} preview={slug === "guide"} />}
+        {slug === "privacy" && <Link className="mt-4 inline-block text-blue-700 underline dark:text-blue-300" href={`/${locale}/verify/`}>{dict.verify.linkTitle} →</Link>}
 
+        {article && (
+          <nav aria-label={dict.articles.toc} className="mt-6 border-y border-zinc-200 py-4 text-sm dark:border-zinc-800">
+            <a href="#evidence" className="font-semibold text-blue-700 underline dark:text-blue-300">{ui[13]} ↓</a>
+            <details className="mt-2">
+              <summary className="cursor-pointer py-1 font-medium">{dict.articles.toc}</summary>
+              <ol className="mt-2 list-decimal space-y-2 pl-5">
+                {entry.sections.map((s, i) => <li key={s.h2}><a className="hover:underline" href={"#section-" + (i + 1)}>{s.h2}</a></li>)}
+              </ol>
+            </details>
+          </nav>
+        )}
         {entry.sections.map((s, si) => (
-          <section key={s.h2} className="mt-8">
+          <section key={s.h2} id={"section-" + (si + 1)} className="mt-8 scroll-mt-28">
             <h2 className="text-xl font-bold tracking-tight">{s.h2}</h2>
             {s.body.map((p, i) => (
               <p
@@ -109,12 +134,11 @@ export default function ArticlePage({
                 {p}
               </p>
             ))}
-            {/* 正文间广告位：第 3 节之后（原生位，长文才生效） */}
-            {showAdSlots && si === 2 && <AdSlot slot="article-inline" className="mt-8" />}
           </section>
         ))}
 
-        {slug.startsWith("articles/") && <ArticleEvidence slug={slug.slice(9)} locale={locale} publication={publication}/>}
+        {article && <ArticleEvidence slug={slug.slice(9)} locale={locale}/>}
+        {showAdSlots && <AdSlot slot="article-inline" className="mt-8" />}
         {related && related.length > 0 && (
           <section aria-label={dict?.articles.relatedTitle ?? "Keep reading"} className="mt-10">
             <h2 className="mb-3 text-lg font-bold tracking-tight">

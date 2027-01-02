@@ -13,7 +13,7 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-// output:export 下必须显式静态化 + generateStaticParams（10 篇 × 2 语言 = 20 条）
+// Export all reviewed translations as static pages.
 export const dynamic = "force-static";
 
 export function generateStaticParams() {

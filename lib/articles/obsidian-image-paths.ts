@@ -1,6 +1,7 @@
 // 文章：Docx 转 Markdown 后如何处理图片路径适配 Obsidian Vault（en+zh 双语）。由 lib/articles/index.ts 聚合。
 export const article = {
   slug: "docx-to-markdown-obsidian-images",
+  ctaPath: "/word-to-obsidian/",
   datePublished: "2026-10-10",
   dateModified: "2027-01-01",
   en: {

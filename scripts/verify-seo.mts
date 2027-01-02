@@ -8,6 +8,7 @@ import { locales } from "../i18n/config";
 import { getDictionary } from "../i18n/getDictionary";
 import { buildRootMetadata, BUILD_DATE, SITE_URL } from "../lib/seo";
 import { staticPageLastmod } from "../lib/seo/sitemapLastmod";
+import { getArticleBySlug } from "../lib/articles";
 
 assert.equal(buildRootMetadata(getDictionary("en")).alternates?.canonical, "/en/");
 // A maintained page may receive a new lastmod. Assert the invariants, not obsolete calendar dates.
@@ -38,6 +39,18 @@ for (const entry of entries) {
     assert.ok(links.some((tag) => tag.includes(`hrefLang="${language}"`) && tag.includes(`href="${url}"`)), `${path}: ${language} hreflang matches sitemap`);
   }
   const article = path.includes("/articles/") && !path.endsWith("/articles/");
+  const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), m => JSON.parse(m[1]));
+  const story = schemas.find(item => item["@type"] === "Article");
+  if (article || path.endsWith("/guide/") || path.includes("/vs/")) {
+    assert.ok(story, path + " missing Article");
+    const date = new Date(entry.lastModified!).toISOString().slice(0, 10);
+    assert.equal(story.dateModified, date, path + " editorial revision");
+    assert.ok(html.includes('<time dateTime="' + date + '"') || html.includes('<time datetime="' + date + '"'), path + " visible date");
+    const published = article ? getArticleBySlug(path.split("/")[3])!.datePublished : undefined;
+    assert.equal(story.datePublished, published, path + " genuine publication date");
+  } else if (/\/(?:about|contact|terms|privacy|verify)\/$/.test(path)) {
+    assert.equal(story, undefined, path + " should not present as an article");
+  }
   if (article || path.endsWith("/guide/")) {
     assert.ok(html.includes('property="og:type" content="article"'), `${path}: article Open Graph type`);
   } else if (/\/(?:to-markdown|to-html|pdf-to-html)\/$/.test(path)) {

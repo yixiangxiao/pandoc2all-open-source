@@ -779,9 +779,26 @@ export async function postProcessPandocResult(
   return {markdown:output,images,messages,meta};
 }
 
-/**
- * 把 pdf-inspector 结果中的质量指标归一化为 PdfQuality（供 UI 展示）。
- */
+/** With includePageMarkers enabled, the extractor can skip an image-only page
+ * without listing it in pagesNeedingOcr. Keep its warnings and flag gaps for
+ * review (a blank page also produces a gap). Never export the internal markers. */
+export function checkPdfPages<T extends { markdown?: string; pageCount: number; pagesNeedingOcr: number[] }>(result: T) {
+  const extracted = new Set<number>();
+  const markdown = (result.markdown ?? "").replace(/^<!-- Page (\d+) -->\r?\n\r?\n/gm, (marker, value) => {
+    const page = Number(value);
+    if (page < 1 || page > result.pageCount || extracted.has(page)) return marker;
+    extracted.add(page);
+    return "";
+  });
+  const review = new Set(result.pagesNeedingOcr);
+  if (extracted.size) {
+    for (let page = 1; page <= result.pageCount; page++) {
+      if (!extracted.has(page)) review.add(page);
+    }
+  }
+  return { ...result, markdown, pagesNeedingOcr: [...review].sort((a, b) => a - b) };
+}
+
 export function pdfQualityFromResult(pdfResult: {
   pdfType: string;
   pageCount: number;

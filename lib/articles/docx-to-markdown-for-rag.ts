@@ -2,12 +2,12 @@
 export const article = {
   "slug": "docx-to-markdown-for-rag",
   "datePublished": "2026-12-07",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "ctaPath": "/word-to-rag/",
   "en": {
     "linkTitle": "DOCX for RAG",
     "metaTitle": "DOCX to Markdown for RAG and LLM Pipelines",
-    "metaDescription": "Prepare Word documents for retrieval-augmented generation: keep headings and tables, emit single-line paragraphs, add YAML front matter and chunk by document structure.",
+    "metaDescription": "Use a sample DOCX to check Markdown tables, heading paths and JSONL source fields before importing Word documents into a retrieval system.",
     "h1": "DOCX to Markdown for RAG: preparing Word documents for LLM pipelines",
     "intro": [
       "A Word document looks like clean text on screen, but its file format is a container for styles, revision history and layout instructions. When a RAG pipeline ingests a raw DOCX, most of that structure is either lost or turned into formatting noise before the text reaches an embedding model.",
@@ -25,27 +25,27 @@ export const article = {
         "h2": "What a RAG-ready Markdown file looks like",
         "body": [
           "For retrieval, the useful properties are boring and structural: a real heading hierarchy, one paragraph per line, pipe tables that survive chunking, footnotes kept near their reference, and a short YAML front matter with title, author and date. These are fields a chunker can turn into metadata instead of guessing.",
-          "This site's converter exposes those choices directly. Turn on GFM for tables, enable the LLM-optimized mode for single-line paragraphs, and enable front matter when the DOCX has document properties worth keeping. Images are extracted to a media folder and referenced with relative paths, so the Markdown remains portable."
+          "For a single Markdown file with YAML, use the front matter option in the general converter. The Word to RAG tool takes DOCX and writes source details directly to JSONL, one record per chunk."
         ]
       },
       {
         "h2": "Converting DOCX in the browser",
         "body": [
-          "Drop one file or a batch onto the converter. Each document queues separately, converts in a background worker, and can be downloaded alone or as a ZIP with its media folder. Nothing is uploaded: the Pandoc engine runs as WebAssembly inside the tab, and the Network panel stays quiet during conversion.",
-          "The same pipeline accepts ODT, EPUB, HTML, LaTeX, RST, CSV and other formats, which matters when a knowledge base has mixed sources. For a first pass, convert a representative sample, inspect the headings and tables, then run the full batch with the options fixed."
+          "Run the sample on the Word to RAG page. Expand the result and check that the table header and quantities 12 and 3 stay together. Open chunks.jsonl in a text editor and inspect source, heading and text on the first line.",
+          "Download the ZIP if you need illustrations. Importing the JSONL alone gives you a relative path without the image data. Extract the ZIP in a fresh directory and open a Markdown file to test the link."
         ]
       },
       {
         "h2": "Chunking the converted Markdown",
         "body": [
           "Split on headings first, then apply a size ceiling inside long sections. Carry the heading path with every chunk so the retriever can tell a chunk about installation from one about billing. Keep tables intact as single chunks where possible; a table split mid-row is worse than a slightly large chunk.",
-          "Avoid splitting on fixed character counts alone. Markdown gives you semantic boundaries for free, and using them costs nothing. A simple pipeline that splits at heading boundaries and stores the heading trail will outperform a character splitter that has to guess where one topic ends."
+          "Chunk size is a target in characters. An intact table can exceed it. For a hard downstream limit, split large tables between rows, repeat the header and measure each piece with the target model’s tokenizer."
         ]
       },
       {
         "h2": "Privacy and the limits that remain",
         "body": [
-          "Word documents are often the least shareable files in an organization: contracts, internal reports, unpublished research. Because conversion happens locally, those files do not need to touch a conversion server. That is a property of the architecture, not a promise: you can disconnect the network and convert.",
+          "The first run may download Pandoc. Conversion runs in the browser. Before sending JSONL to a retrieval service, check for sensitive names in source as well as in the text.",
           "Some Word features still do not survive. Comments are not part of the document body; tracked changes are resolved as text; merged table cells are flattened into GFM pipe tables; complex equations are simplified. Check a sample of the output before trusting a large ingestion run."
         ]
       },
@@ -62,7 +62,7 @@ export const article = {
   "zh": {
     "linkTitle": "给 RAG 准备 DOCX",
     "metaTitle": "DOCX 转 Markdown 喂给 RAG 与大模型管线",
-    "metaDescription": "把 Word 文档整理成适合检索增强生成的 Markdown：保留标题与表格、输出单行段落、生成 YAML front matter，并按文档结构切块。文中包含 front matter 示例、表格转 Markdown 的注意事项，以及如何验证切块后仍能保留上下文。",
+    "metaDescription": "用 Word 盘点单练习知识库切块，核对 Markdown 表格、标题路径与 JSONL 来源字段，了解目标长度、修订和图片对检索结果的影响。",
     "h1": "DOCX 转 Markdown 喂给 RAG：为 LLM 管线准备 Word 文档",
     "intro": [
       "Word 文档在屏幕上看起来像干净文本，但它的文件格式其实是样式、修订历史和排版指令的容器。RAG 管线直接读取原始 DOCX 时，这些结构要么丢失，要么在文本到达嵌入模型之前变成格式噪音。",
@@ -80,27 +80,27 @@ export const article = {
         "h2": "适合 RAG 的 Markdown 文件长什么样",
         "body": [
           "对检索真正有用的属性都很朴素：真实的标题层级、一段一行、能扛住切块的管道表格、跟在引用附近的脚注，以及包含标题、作者和日期的简短 YAML front matter。这些都是切块器可以直接变成元数据、而不用猜的字段。",
-          "本站转换器把这些选择直接暴露出来：表格打开 GFM，段落打开 LLM 优化模式，DOCX 里有值得保留的文档属性时打开 front matter。图片会提取到 media 目录并用相对路径引用，Markdown 因此保持可移植。"
+          "只需要一份带 YAML 的 Markdown 时，使用常规转换器的 front matter 选项。知识库工具接收 DOCX，直接把来源写入 JSONL，每行代表一个片段。"
         ]
       },
       {
         "h2": "在浏览器里转换 DOCX",
         "body": [
-          "把单个文件或一批文件拖进转换器。每份文档单独排队、在后台 worker 中转换，可以单独下载，也可以连同 media 目录打包成 ZIP。全程不上传：Pandoc 引擎以 WebAssembly 形式跑在标签页里，转换期间 Network 面板保持安静。",
-          "同一条管线还接受 ODT、EPUB、HTML、LaTeX、RST、CSV 等格式，这对混合来源的知识库很重要。第一轮先转一个有代表性的样本，检查标题和表格，再固定选项跑完整批次。"
+          "在 Word 转 RAG 页面点击试转示例。打开生成的片段，确认数量 12、3 和表头在一起。下载 chunks.jsonl，用文本编辑器查看第一行的 source、heading、text。",
+          "需要插图时下载 ZIP。只导入 JSONL 能读到相对路径，无法读取图像本身。把 ZIP 解压到新目录，打开其中的 Markdown，核对图像链接。"
         ]
       },
       {
         "h2": "把转换后的 Markdown 切块",
         "body": [
           "先按标题切，再对过长的章节加大小上限。每个块都带上标题路径，检索器才能分清“安装”块和“计费”块。表格尽量整块保留；把表格从行中间切开，比块稍微大一点更糟。",
-          "不要只按固定字符数切。Markdown 免费提供了语义边界，用它们没有额外成本。一个按标题切块并保存标题路径的简单管线，会胜过需要猜主题边界的字符切分器。"
+          "长度设置是按字符计算的目标值。较长的表格可能单独占一个片段并超过目标长度。若下游有硬性上限，在导入前按行分表并补上表头，再用目标模型的分词器计数。"
         ]
       },
       {
         "h2": "隐私与仍然存在的限制",
         "body": [
-          "Word 文档往往是组织里最不方便共享的文件：合同、内部报告、未发表研究。因为转换在本地完成，这些文件不需要经过转换服务器。这是架构属性，不是口头承诺：你可以断网再转换。",
+          "第一次转换可能需要下载 Pandoc。转换本身在浏览器中完成。如果要把 JSONL 交给外部检索服务，先检查 source 中的文件名和正文里是否含有敏感信息。",
           "有些 Word 特性仍然无法保留：批注不在正文里；修订按文本解析；合并单元格被拍平成 GFM 管道表格；复杂公式会被简化。大规模导入前，先抽查样本输出。"
         ]
       },
@@ -117,7 +117,7 @@ export const article = {
   "de": {
     "linkTitle": "DOCX für RAG",
     "metaTitle": "DOCX zu Markdown für RAG und LLM-Pipelines",
-    "metaDescription": "Word-Dokumente für Retrieval-Augmented Generation vorbereiten: Überschriften und Tabellen erhalten, einzeilige Absätze, YAML-Frontmatter und Chunking nach Struktur.",
+    "metaDescription": "Prüfen Sie mit einer DOCX-Beispieldatei Tabellen, Überschriftenpfade und Quellen in JSONL vor dem Import in eine Wissensdatenbank.",
     "h1": "DOCX zu Markdown für RAG: Word-Dokumente für LLM-Pipelines vorbereiten",
     "intro": [
       "Ein Word-Dokument sieht auf dem Bildschirm wie sauberer Text aus, doch sein Dateiformat ist ein Container für Stile, Versionshistorie und Layoutanweisungen. Wenn eine RAG-Pipeline ein rohes DOCX aufnimmt, geht ein Großteil dieser Struktur verloren oder wird zu Formatierungsrauschen, bevor der Text ein Embedding-Modell erreicht.",
@@ -135,27 +135,27 @@ export const article = {
         "h2": "Wie eine RAG-taugliche Markdown-Datei aussieht",
         "body": [
           "Für Retrieval sind die nützlichen Eigenschaften unspektakulär und strukturell: eine echte Überschriftenhierarchie, ein Absatz pro Zeile, Pipe-Tabellen, die das Chunking überstehen, Fußnoten nahe ihrer Referenz und ein kurzes YAML-Frontmatter mit Titel, Autor und Datum. Das sind Felder, die ein Chunker in Metadaten verwandeln kann, statt zu raten.",
-          "Der Konverter dieser Website bietet diese Optionen direkt an. Aktivieren Sie GFM für Tabellen, den LLM-optimierten Modus für einzeilige Absätze und Frontmatter, wenn das DOCX nützliche Dokumenteigenschaften enthält. Bilder werden in einen media-Ordner extrahiert und mit relativen Pfaden referenziert, sodass das Markdown portabel bleibt."
+          "Für eine einzelne Markdown-Datei mit YAML nutzen Sie die Frontmatter-Option im allgemeinen Konverter. Word zu RAG liest DOCX und schreibt die Quelle pro Abschnitt in eine JSONL-Zeile."
         ]
       },
       {
         "h2": "DOCX im Browser konvertieren",
         "body": [
-          "Legen Sie eine Datei oder einen Stapel auf dem Konverter ab. Jedes Dokument wird separat eingereiht, in einem Hintergrund-Worker konvertiert und kann einzeln oder als ZIP mit seinem media-Ordner heruntergeladen werden. Nichts wird hochgeladen: Die Pandoc-Engine läuft als WebAssembly im Tab, und das Netzwerk-Panel bleibt während der Konvertierung ruhig.",
-          "Dieselbe Pipeline akzeptiert ODT, EPUB, HTML, LaTeX, RST, CSV und weitere Formate, was bei gemischten Quellen einer Wissensdatenbank zählt. Konvertieren Sie zuerst eine repräsentative Stichprobe, prüfen Sie Überschriften und Tabellen und starten Sie dann den ganzen Stapel mit festen Optionen."
+          "Starten Sie das Beispiel auf der Seite Word zu RAG. Klappen Sie das Ergebnis auf. Tabellenkopf und Mengen 12 und 3 gehören zusammen. Prüfen Sie in der ersten Zeile von chunks.jsonl die Felder source, heading und text.",
+          "Für Abbildungen laden Sie das ZIP herunter. JSONL enthält nur den relativen Pfad. Entpacken Sie das ZIP in einem neuen Ordner und öffnen Sie die Markdown-Datei, um den Bildverweis zu testen."
         ]
       },
       {
         "h2": "Das konvertierte Markdown chunken",
         "body": [
           "Teilen Sie zuerst an Überschriften und setzen Sie dann eine Größenobergrenze innerhalb langer Abschnitte. Führen Sie den Überschriftenpfad in jedem Chunk mit, damit der Retriever einen Chunk zu Installation von einem zu Abrechnung unterscheiden kann. Behalten Sie Tabellen nach Möglichkeit als ganze Chunks; eine mitten in der Zeile geteilte Tabelle ist schlechter als ein etwas zu großer Chunk.",
-          "Vermeiden Sie reines Teilen nach festen Zeichenzahlen. Markdown liefert semantische Grenzen gratis, und ihre Nutzung kostet nichts. Eine einfache Pipeline, die an Überschriften teilt und den Überschriftenpfad speichert, schlägt einen Zeichen-Splitter, der raten muss, wo ein Thema endet."
+          "Die Länge ist ein Zielwert in Zeichen. Eine Tabelle kann ihn überschreiten. Bei festen Grenzen trennen Sie zwischen den Zeilen, wiederholen den Tabellenkopf und zählen die Tokens mit dem Tokenizer des Zielmodells."
         ]
       },
       {
         "h2": "Datenschutz und verbleibende Grenzen",
         "body": [
-          "Word-Dokumente sind oft die am wenigsten teilbaren Dateien einer Organisation: Verträge, interne Berichte, unveröffentlichte Forschung. Da die Konvertierung lokal stattfindet, müssen diese Dateien keinen Konvertierungsserver berühren. Das ist eine Eigenschaft der Architektur, kein Versprechen: Sie können das Netzwerk trennen und trotzdem konvertieren.",
+          "Beim ersten Lauf wird eventuell Pandoc geladen. Die Umwandlung erfolgt im Browser. Prüfen Sie vor einem externen Import den Dateinamen in source und den Text auf vertrauliche Angaben.",
           "Einige Word-Funktionen überleben weiterhin nicht. Kommentare gehören nicht zum Dokumentkörper; Änderungen nachverfolgen werden als Text aufgelöst; verbundene Tabellenzellen werden zu GFM-Pipe-Tabellen abgeflacht; komplexe Gleichungen werden vereinfacht. Prüfen Sie eine Stichprobe der Ausgabe, bevor Sie einen großen Importlauf anvertrauen."
         ]
       },
@@ -172,7 +172,7 @@ export const article = {
   "es": {
     "linkTitle": "DOCX para RAG",
     "metaTitle": "DOCX a Markdown para RAG y pipelines LLM",
-    "metaDescription": "Prepara documentos Word para generación aumentada por recuperación: conserva títulos y tablas, emite párrafos de una línea, añade front matter YAML y divide por estructura.",
+    "metaDescription": "Comprueba tablas, rutas de títulos y campos de origen en JSONL con un DOCX de ejemplo antes de importar los fragmentos en una base de conocimiento.",
     "h1": "DOCX a Markdown para RAG: preparar documentos Word para pipelines LLM",
     "intro": [
       "Un documento Word parece texto limpio en pantalla, pero su formato de archivo es un contenedor de estilos, historial de revisiones e instrucciones de maquetación. Cuando una pipeline RAG ingiere un DOCX en bruto, gran parte de esa estructura se pierde o se convierte en ruido de formato antes de que el texto llegue a un modelo de embeddings.",
@@ -190,27 +190,27 @@ export const article = {
         "h2": "Cómo se ve un Markdown listo para RAG",
         "body": [
           "Para la recuperación, las propiedades útiles son aburridas y estructurales: una jerarquía real de encabezados, un párrafo por línea, tablas de tuberías que sobrevivan al chunking, notas al pie cerca de su referencia y un front matter YAML corto con título, autor y fecha. Son campos que un divisor puede convertir en metadatos en lugar de adivinar.",
-          "El conversor de este sitio expone esas opciones directamente. Activa GFM para tablas, el modo optimizado para LLM para párrafos de una línea y el front matter cuando el DOCX tenga propiedades de documento que merezca la pena conservar. Las imágenes se extraen a una carpeta media y se referencian con rutas relativas, así que el Markdown sigue siendo portable."
+          "Para obtener un Markdown con YAML, usa la opción de metadatos del conversor general. Word a RAG acepta DOCX y escribe el origen de cada fragmento en una línea JSONL."
         ]
       },
       {
         "h2": "Convertir DOCX en el navegador",
         "body": [
-          "Arrastra un archivo o un lote al conversor. Cada documento se encola por separado, se convierte en un worker en segundo plano y puede descargarse solo o como ZIP con su carpeta media. No se sube nada: el motor Pandoc se ejecuta como WebAssembly dentro de la pestaña y el panel de red permanece tranquilo durante la conversión.",
-          "La misma pipeline acepta ODT, EPUB, HTML, LaTeX, RST, CSV y otros formatos, lo que importa cuando una base de conocimiento tiene fuentes mixtas. Para una primera pasada, convierte una muestra representativa, revisa los encabezados y las tablas y luego ejecuta el lote completo con las opciones fijadas."
+          "Prueba el ejemplo de Word a RAG. Expande el resultado y busca los encabezados y las cantidades 12 y 3 en el mismo fragmento. Abre chunks.jsonl y revisa source, heading y text en la primera línea.",
+          "Para conservar las imágenes, descarga el ZIP. El JSONL solo contiene rutas relativas. Descomprime el ZIP en una carpeta nueva y abre el Markdown para verificar el enlace."
         ]
       },
       {
         "h2": "Dividir el Markdown convertido",
         "body": [
           "Divide primero por encabezados y luego aplica un techo de tamaño dentro de las secciones largas. Lleva la ruta de encabezados con cada chunk para que el recuperador distinga un chunk sobre instalación de uno sobre facturación. Mantén las tablas como chunks completos cuando sea posible; una tabla partida a mitad de fila es peor que un chunk algo más grande.",
-          "Evita dividir solo por recuentos fijos de caracteres. Markdown te da límites semánticos gratis y usarlos no cuesta nada. Una pipeline simple que divide en encabezados y guarda la ruta de encabezados superará a un divisor por caracteres que tiene que adivinar dónde termina un tema."
+          "La longitud es un objetivo en caracteres. Una tabla entera puede superarlo. Si existe un límite estricto, separa las filas en grupos, repite la cabecera y cuenta los tokens con el tokenizador de destino."
         ]
       },
       {
         "h2": "Privacidad y límites que permanecen",
         "body": [
-          "Los documentos Word suelen ser los archivos menos compartibles de una organización: contratos, informes internos, investigación no publicada. Como la conversión ocurre localmente, esos archivos no necesitan tocar un servidor de conversión. Es una propiedad de la arquitectura, no una promesa: puedes desconectar la red y convertir.",
+          "El primer uso puede descargar Pandoc. La conversión se realiza en el navegador. Antes de compartir el JSONL, revisa si hay datos sensibles en el nombre del archivo en source y en el texto.",
           "Algunas funciones de Word siguen sin sobrevivir. Los comentarios no forman parte del cuerpo del documento; los cambios registrados se resuelven como texto; las celdas combinadas se aplanan en tablas de tuberías GFM; las ecuaciones complejas se simplifican. Revisa una muestra de la salida antes de confiar en una ingesta grande."
         ]
       },
@@ -227,7 +227,7 @@ export const article = {
   "ja": {
     "linkTitle": "RAG 向け DOCX",
     "metaTitle": "RAG・LLM パイプライン向け DOCX to Markdown",
-    "metaDescription": "Word 文書を検索拡張生成向けに整える方法：見出しと表を保持し、1 行 1 段落にし、YAML front matter を付け、文書構造でチャンク分割します。front matter の例、表を Markdown に変換する際の注意点、チャンク分割後も文脈が残るかの確認方法も紹介します。",
+    "metaDescription": "Word の棚卸表を使い、Markdown の表、見出しの階層、JSONL の出典を確認します。検索システムに登録する前に、分割した文章と画像を点検します。",
     "h1": "RAG 向け DOCX to Markdown：LLM パイプライン用に Word 文書を準備する",
     "intro": [
       "Word 文書は画面上ではきれいなテキストに見えますが、ファイル形式自体はスタイル、変更履歴、レイアウト指示の入れ物です。RAG パイプラインが生の DOCX を取り込むと、その構造の多くは失われるか、テキストが埋め込みモデルに届く前に書式ノイズになります。",
@@ -245,27 +245,27 @@ export const article = {
         "h2": "RAG 向け Markdown ファイルの姿",
         "body": [
           "検索に役立つ性質は地味で構造的です。本物の見出し階層、1 行 1 段落、チャンク分割に耐えるパイプ表、参照の近くに残る脚注、タイトル・著者・日付を含む短い YAML front matter。これらはチャンク分割器が推測ではなくメタデータに変換できるフィールドです。",
-          "このサイトのコンバーターはこれらの選択肢を直接提供します。表には GFM を、段落には LLM 最適化モードを、DOCX に残す価値のある文書プロパティがあれば front matter を有効にします。画像は media フォルダーに抽出され相対パスで参照されるため、Markdown は移植性を保ちます。"
+          "YAML 付きの Markdown が 1 つ必要な場合は通常の変換画面でフロントマターを有効にします。Word から RAG への変換では DOCX を読み込み、チャンクごとに出典を JSONL の各行に記録します。"
         ]
       },
       {
         "h2": "ブラウザで DOCX を変換する",
         "body": [
-          "1 つのファイルでもまとめてでもコンバーターにドロップします。各文書は個別にキューに入り、バックグラウンド worker で変換され、単体または media フォルダー付きの ZIP でダウンロードできます。アップロードは一切ありません。Pandoc エンジンはタブ内で WebAssembly として動作し、変換中も Network パネルは静かなままです。",
-          "同じパイプラインは ODT、EPUB、HTML、LaTeX、RST、CSV などの形式も受け付けます。知識ベースのソースが混在している場合に重要です。最初の一回は代表的なサンプルを変換して見出しと表を確認し、その後オプションを固定して全体をバッチ処理します。"
+          "Word から RAG への変換画面でサンプルを実行します。結果を開き、表の見出しと数量 12、3 が同じチャンクにあるか確認します。chunks.jsonl の先頭行で source、heading、text を確認します。",
+          "図が必要なら ZIP を保存します。JSONL だけでは相対パスしか取得できません。新しいフォルダーに展開し、Markdown を開いてリンクを確認します。"
         ]
       },
       {
         "h2": "変換した Markdown をチャンク分割する",
         "body": [
           "まず見出しで分割し、長いセクション内ではサイズ上限を適用します。各チャンクに見出しパスを持たせると、検索側はインストールのチャンクと請求のチャンクを区別できます。表は可能な限り 1 チャンクとして保持します。行の途中で切れた表は、少し大きめのチャンクより悪い結果になります。",
-          "固定文字数だけで分割するのは避けます。Markdown は意味の境界を無料で提供し、それを使うのにコストはかかりません。見出しで分割し見出しパスを保存する単純なパイプラインは、トピックの終わりを推測する文字数分割器より優れます。"
+          "文字数の設定は目安です。大きな表は上限を超える場合があります。厳密な制限がある場合は行の境界で分け、各表に見出しを付けて使用先のトークナイザーで計測します。"
         ]
       },
       {
         "h2": "プライバシーと残る制約",
         "body": [
-          "Word 文書は組織で最も共有しにくいファイルであることが多いです。契約書、社内レポート、未発表の研究などです。変換がローカルで行われるため、これらのファイルは変換サーバーに触れる必要がありません。これは約束ではなくアーキテクチャの性質で、ネットワークを切断しても変換できます。",
+          "初回は Pandoc を取得する場合があります。処理はブラウザー内で行います。外部サービスに JSONL を渡す前に、本文と source のファイル名に機密情報がないか確認します。",
           "一部の Word 機能は依然として残りません。コメントは本文の一部ではありません。変更の記録はテキストとして解決されます。結合セルは GFM パイプ表に平坦化されます。複雑な数式は簡略化されます。大規模な取り込みの前に、出力のサンプルを確認してください。"
         ]
       },
@@ -282,7 +282,7 @@ export const article = {
   "fr": {
     "linkTitle": "DOCX pour RAG",
     "metaTitle": "DOCX en Markdown pour RAG et pipelines LLM",
-    "metaDescription": "Préparez des documents Word pour la génération augmentée par récupération : conservez titres et tableaux, produisez des paragraphes d'une ligne, ajoutez un front matter YAML et découpez par structure.",
+    "metaDescription": "Avec un DOCX de test, vérifiez les tableaux, la hiérarchie des titres et les sources JSONL avant d’importer les blocs dans une base documentaire.",
     "h1": "DOCX en Markdown pour RAG : préparer des documents Word pour les pipelines LLM",
     "intro": [
       "Un document Word ressemble à du texte propre à l'écran, mais son format de fichier est un conteneur de styles, d'historique de révisions et d'instructions de mise en page. Quand un pipeline RAG ingère un DOCX brut, une grande partie de cette structure est perdue ou transformée en bruit de mise en forme avant que le texte n'atteigne un modèle d'embedding.",
@@ -300,27 +300,27 @@ export const article = {
         "h2": "À quoi ressemble un Markdown prêt pour le RAG",
         "body": [
           "Pour la récupération, les propriétés utiles sont banales et structurelles : une vraie hiérarchie de titres, un paragraphe par ligne, des tableaux à tuyaux qui survivent au découpage, des notes de bas de page près de leur référence et un court front matter YAML avec titre, auteur et date. Ce sont des champs qu'un découpeur peut transformer en métadonnées au lieu de deviner.",
-          "Le convertisseur de ce site expose ces choix directement. Activez GFM pour les tableaux, le mode optimisé LLM pour les paragraphes d'une ligne et le front matter quand le DOCX contient des propriétés de document utiles. Les images sont extraites dans un dossier media et référencées par des chemins relatifs, ce qui garde le Markdown portable."
+          "Pour un Markdown avec YAML, activez les métadonnées du convertisseur général. L’outil Word vers RAG lit les DOCX et enregistre la source de chaque bloc dans une ligne JSONL."
         ]
       },
       {
         "h2": "Convertir un DOCX dans le navigateur",
         "body": [
-          "Déposez un fichier ou un lot sur le convertisseur. Chaque document est mis en file séparément, converti dans un worker en arrière-plan et peut être téléchargé seul ou en ZIP avec son dossier media. Rien n'est envoyé : le moteur Pandoc s'exécute en WebAssembly dans l'onglet, et le panneau Réseau reste calme pendant la conversion.",
-          "Le même pipeline accepte ODT, EPUB, HTML, LaTeX, RST, CSV et d'autres formats, ce qui compte quand une base de connaissances mélange les sources. Pour un premier passage, convertissez un échantillon représentatif, inspectez les titres et les tableaux, puis lancez le lot complet avec les options figées."
+          "Lancez l’exemple de Word vers RAG. Dépliez le résultat et vérifiez que les en-têtes et les quantités 12 et 3 restent ensemble. Dans chunks.jsonl, examinez source, heading et text sur la première ligne.",
+          "Pour conserver les illustrations, téléchargez le ZIP. Le JSONL contient seulement le chemin relatif. Décompressez le ZIP dans un autre dossier et ouvrez le Markdown pour vérifier le lien."
         ]
       },
       {
         "h2": "Découper le Markdown converti",
         "body": [
           "Découpez d'abord sur les titres, puis appliquez un plafond de taille dans les longues sections. Transportez le chemin de titres avec chaque chunk pour que le récupérateur distingue un chunk sur l'installation d'un chunk sur la facturation. Gardez les tableaux en chunks entiers quand c'est possible ; un tableau coupé au milieu d'une ligne est pire qu'un chunk un peu plus gros.",
-          "Évitez de découper uniquement selon un nombre fixe de caractères. Markdown fournit gratuitement des frontières sémantiques, et les utiliser ne coûte rien. Un pipeline simple qui découpe aux titres et stocke le chemin de titres surpassera un découpeur par caractères qui doit deviner où un sujet se termine."
+          "La longueur visée se mesure en caractères. Un tableau peut la dépasser. En cas de limite stricte, séparez les lignes en groupes, répétez les en-têtes et comptez les jetons avec l’outil du modèle cible."
         ]
       },
       {
         "h2": "Confidentialité et limites restantes",
         "body": [
-          "Les documents Word sont souvent les fichiers les moins partageables d'une organisation : contrats, rapports internes, recherche non publiée. Comme la conversion se fait localement, ces fichiers n'ont pas besoin de toucher un serveur de conversion. C'est une propriété de l'architecture, pas une promesse : vous pouvez couper le réseau et convertir.",
+          "Le premier essai peut télécharger Pandoc. La conversion se fait dans le navigateur. Examinez le nom du fichier dans source et le texte avant d’envoyer le JSONL à un service externe.",
           "Certaines fonctions Word ne survivent toujours pas. Les commentaires ne font pas partie du corps du document ; les modifications suivies sont résolues en texte ; les cellules fusionnées sont aplaties en tableaux à tuyaux GFM ; les équations complexes sont simplifiées. Vérifiez un échantillon de la sortie avant de faire confiance à une ingestion massive."
         ]
       },

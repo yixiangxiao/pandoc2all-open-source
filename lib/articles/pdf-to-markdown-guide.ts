@@ -66,8 +66,8 @@ export const article = {
         "body": [
           "Some PDFs are the wrong input entirely. Fillable forms carry their data in field structures, not in flowing text, so conversion yields the labels without the answers. Heavily designed documents, annual reports with charts as primary content, and anything where the visual arrangement carries meaning, like poetry with deliberate line breaks, will come out flattened.",
           "Certificates, scanned IDs, and image-heavy slides are image documents wearing a PDF wrapper. No amount of conversion logic extracts text that is stored as pixels; that requires OCR, which is a preprocessing step this tool deliberately leaves to dedicated software.",
-          "For everything else, contracts, papers, reports, documentation, manual pages, conversion works and often works well. The fastest way to find out which side your document falls on is to convert it once and read the warnings: a clean run with no pages flagged is a strong signal the output is usable as-is.",
-          "A mixed file may include an unrecognized scanned page. Check warnings before treating the result as complete. OCR can recover text from that page but does not extract embedded images or preserve every original cell."
+          "On a two-column report, find a phrase from the first and last paragraph of each column in the Markdown. If the right column starts halfway through the left one, put the paragraphs back in order before reusing the result.",
+          "Try order-mixed.pdf. The total of 10 survives even when both line items disappear. Keep a paginated original so you can locate omissions."
         ]
       }
     ],
@@ -136,8 +136,8 @@ export const article = {
         "body": [
           "有些 PDF 根本是错的输入。可填写表单的数据存在字段结构里而不是正文流里，转换只能拿到标签拿不到答案。重设计的文档——以图表为主要内容的年报、视觉排版本身承载含义的内容（比如刻意断行的诗歌）——转出来都会被拍平。",
           "证书、扫描证件、以图为主的幻灯片是披着 PDF 外皮的图片文档。存成像素的文字没有任何转换逻辑能抠出来，那需要 OCR，而本工具刻意把 OCR 留给专门的软件去做。",
-          "除此之外的一切——合同、论文、报告、文档、手册页——转换都能工作，而且往往工作得不错。你的文档属于哪一类，最快的判断办法是转一次看警告：一次干净的运行、没有页面被标记，输出不经修改就能用的把握就很大。",
-          "混合文档可能缺少扫描页。先看警告、再做 OCR，并按照原页顺序合并输出。OCR 不提取原始嵌入图片，也无法保证单元格结构准确。"
+          "取一份双栏报告，在每栏第一段和末段各选一个短语，依次在 Markdown 中查找。如果右栏开头插到了左栏中间，先调整段落顺序，再交给下游工具。",
+          "用 order-mixed.pdf 试一次。即使总数 10 保留了，也要确认两行明细是否存在。留存带页码的原件，以便复核遗漏。"
         ]
       }
     ],
@@ -206,8 +206,8 @@ export const article = {
         "body": [
           "Manche PDFs sind schlicht der falsche Input. Ausfüllbare Formulare tragen ihre Daten in Feldstrukturen, nicht in fließendem Text – die Konvertierung liefert die Beschriftungen ohne die Antworten. Aufwendig gestaltete Dokumente, Jahresberichte mit Diagrammen als Hauptinhalt und alles, bei dem die visuelle Anordnung Bedeutung trägt, etwa Gedichte mit bewussten Zeilenumbrüchen, kommen eingeebnet heraus.",
           "Zertifikate, gescannte Ausweise und bildlastige Folien sind Bilddokumente im PDF-Gewand. Keine Konvertierungslogik extrahiert Text, der als Pixel gespeichert ist; das erfordert OCR, einen Vorverarbeitungsschritt, den dieses Tool bewusst spezieller Software überlässt.",
-          "Für alles andere – Verträge, Paper, Berichte, Dokumentation, Handbuchseiten – funktioniert die Konvertierung, und oft funktioniert sie gut. Der schnellste Weg herauszufinden, auf welcher Seite Ihr Dokument steht, ist, es einmal zu konvertieren und die Warnungen zu lesen: Ein sauberer Lauf ohne markierte Seiten ist ein starkes Signal, dass die Ausgabe unverändert brauchbar ist.",
-          "Bei gemischten Dokumenten können gescannte Seiten fehlen. Lesen Sie die Warnungen, verwenden Sie OCR für diese Seiten und ordnen Sie den Text richtig ein. Die OCR extrahiert keine Originalbilder."
+          "Suchen Sie bei einem zweispaltigen Bericht je eine Formulierung aus dem ersten und letzten Absatz beider Spalten im Markdown. Beginnt die rechte Spalte mitten in der linken, korrigieren Sie zuerst die Reihenfolge.",
+          "Probieren Sie order-mixed.pdf aus. Die Summe 10 bleibt erhalten, obwohl beide Positionen fehlen. Bewahren Sie das Original mit Seitenzahlen zum Abgleich auf."
         ]
       }
     ],
@@ -276,8 +276,8 @@ export const article = {
         "body": [
           "Algunos PDF son directamente una entrada equivocada. Los formularios rellenables guardan sus datos en estructuras de campos, no en texto corrido, así que la conversión devuelve las etiquetas sin las respuestas. Los documentos muy diseñados, los informes anuales con gráficos como contenido principal y cualquier cosa donde la disposición visual transmite significado, como la poesía con saltos de línea deliberados, saldrán aplanados.",
           "Los certificados, los documentos de identidad escaneados y las diapositivas cargadas de imágenes son documentos de imagen con envoltura de PDF. Ninguna lógica de conversión extrae texto almacenado como píxeles; eso requiere OCR, un paso de preprocesamiento que esta herramienta deja deliberadamente en manos de software especializado.",
-          "Para todo lo demás —contratos, artículos, informes, documentación, páginas de manual— la conversión funciona, y a menudo funciona bien. La forma más rápida de saber de qué lado cae tu documento es convertirlo una vez y leer los avisos: una ejecución limpia, sin páginas marcadas, es una señal fuerte de que la salida se puede usar tal cual.",
-          "Si el PDF es mixto, el texto de las páginas escaneadas puede faltar. Usa el OCR de imágenes y PDF para esas páginas y combina los resultados respetando su orden. OCR reconoce texto, no extrae imágenes originales."
+          "En un informe de dos columnas, busca en el Markdown una frase del primer y último párrafo de cada columna. Si el comienzo de la derecha se intercala en la izquierda, reordena los párrafos antes de usar el resultado.",
+          "Prueba con order-mixed.pdf. El total de 10 se conserva aunque desaparezcan los dos artículos. Guarda el original paginado para localizar omisiones."
         ]
       }
     ],
@@ -346,8 +346,8 @@ export const article = {
         "body": [
           "そもそも入力として不向きな PDF もあります。入力可能なフォームはデータを流れるテキストではなくフィールド構造に保持しているため、変換するとラベルだけが残り、回答は得られません。デザインの凝ったドキュメント、グラフが主役の年次報告書、意図的な改行を持つ詩のように視覚的な配置そのものが意味を持つものは、平坦化されて出てきます。",
           "証明書、スキャンした身分証、画像中心のスライドは、PDF の皮をかぶった画像ドキュメントです。ピクセルとして保存されたテキストは、どんな変換ロジックでも取り出せません。そこには OCR が必要で、このツールは OCR をあえて専用ソフトウェアに任せる前処理と位置づけています。",
-          "それ以外のもの、契約書、論文、レポート、ドキュメンテーション、マニュアルページであれば、変換は機能し、しばしば良好に機能します。あなたのドキュメントがどちら側かを知るいちばん速い方法は、一度変換して警告を読むことです。フラグの付いたページのないクリーンな実行は、出力がそのまま使える強いシグナルです。",
-          "スキャンページが抜けた場合は警告を見て OCR で補い、元の順序でまとめてください。OCR は画像に含まれた文字を認識するもので、元画像の抽出は行いません。"
+          "2 段組の資料では左右の段の最初と最後の段落から短い語句を選び、Markdown 内で順に検索します。左段の途中に右段の冒頭が入っていたら、利用前に順序を直します。",
+          "order-mixed.pdf では明細が 2 行とも抜けても合計 10 は残ります。欠落箇所を特定できるよう、ページ番号付きの原本を保管してください。"
         ]
       }
     ],
@@ -416,12 +416,12 @@ export const article = {
         "body": [
           "Certains PDF sont carrément la mauvaise entrée. Les formulaires remplissables portent leurs données dans des structures de champs, pas dans du texte continu : la conversion donne les étiquettes sans les réponses. Les documents très graphiques, les rapports annuels dont les graphiques sont le contenu principal, et tout ce dont la disposition visuelle porte le sens, comme la poésie aux sauts de ligne délibérés, ressortiront aplatis.",
           "Certificats, pièces d'identité numérisées et diapositives très visuelles sont des documents images déguisés en PDF. Aucune logique de conversion n'extrait du texte stocké en pixels ; cela exige de l'OCR, une étape de prétraitement que cet outil laisse délibérément aux logiciels dédiés.",
-          "Pour tout le reste — contrats, articles, rapports, documentation, pages de manuel —, la conversion fonctionne, et souvent bien. Le moyen le plus rapide de savoir de quel côté tombe votre document est de le convertir une fois et de lire les avertissements : une exécution propre, sans page signalée, est un signal fort que la sortie est utilisable telle quelle.",
-          "Un PDF mixte peut perdre des pages scannées lors de la conversion directe. Utilisez l’OCR pour les pages concernées et réassemblez le texte. L’OCR ne récupère pas les images originales intégrées."
+          "Dans un rapport à deux colonnes, cherchez une expression du premier et du dernier paragraphe de chaque colonne dans le Markdown. Si le début de la colonne droite apparaît au milieu de la gauche, rétablissez l’ordre de lecture.",
+          "Essayez order-mixed.pdf. Le total de 10 est conservé même si les deux lignes de détail disparaissent. Gardez l’original paginé pour repérer les omissions."
         ]
       }
     ],
     "cta": "Convertir un PDF en Markdown gratuitement"
   },
-  "dateModified": "2027-01-01"
+  "dateModified": "2027-01-02"
 };

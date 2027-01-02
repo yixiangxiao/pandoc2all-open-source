@@ -16,6 +16,12 @@ const FEATURED_GUIDES = [
   "pdf-to-docx-html-roundtrip",
 ] as const;
 
+const TROUBLESHOOTING = [
+  "docx-to-markdown-obsidian-images",
+  "scanned-pdf-vs-text-pdf",
+  "xlsx-to-markdown-pipe-tables",
+] as const;
+
 export default function HomeHub({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const pageUrl = `${SITE_URL}${localePath(locale)}`;
@@ -101,6 +107,15 @@ export default function HomeHub({ locale }: { locale: Locale }) {
           </h2>
           <PandocConverterTool dict={dict} locale={locale} />
         </section>
+
+        <nav aria-label={dict.articles.help} className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-zinc-200 py-4 text-sm dark:border-zinc-800">
+          <strong>{dict.articles.help}</strong>
+          {TROUBLESHOOTING.map(slug => (
+            <Link key={slug} href={basePath + "articles/" + slug + "/"} className="text-blue-700 underline dark:text-blue-300">
+              {getArticleBySlug(slug)?.[locale].linkTitle}
+            </Link>
+          ))}
+        </nav>
 
         {/* ===== 在线编辑器（DOCX / Markdown） ===== */}
         <section aria-labelledby="editors-title" className="mt-4">

@@ -1,25 +1,19 @@
-// 文章注册表：10 篇 en+zh 双语原创文章，shape 对齐 Dictionary["guide"]，
-// 直接喂给 ArticlePage 渲染（JSON-LD 由 ArticlePage 内置）。
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/config";
 
 /** 文章内容结构与 guide 页一致，复用 ArticlePage 渲染 */
 export type ArticleContent = Dictionary["guide"];
 
-/**
- * 文章注册表项。en 为回退基准（必填），其余语言可选——
- * 新增语言时只需补译对应字段，未译语言自动回退 en 内容。
- */
+/** Every registered article has an independently readable version in every locale. */
 export type ArticleFile = {
   slug: string;
-  en: ArticleContent;
   /** CTA 目的地（站内相对路径，如 "/pdf-to-markdown/"）；缺省 /pandoc/ */
   ctaPath?: string;
   /** 文章原始发布日期（ISO 8601）—— Article schema + sitemap 共用 */
-  datePublished?: string;
+  datePublished: string;
   /** 文章最后实质性修改日期（ISO 8601）；缺省则 sitemap 用 datePublished */
   dateModified?: string;
-} & Partial<Record<Locale, ArticleContent>>;
+} & Record<Locale, ArticleContent>;
 
 import { article as obsidianImagePaths } from "./obsidian-image-paths";
 import { article as batchAcademicPapers } from "./batch-academic-papers-apa";
@@ -42,42 +36,29 @@ import { article as xlsxPipeTables } from "./xlsx-to-markdown-pipe-tables";
 import { article as pandocAlternatives } from "./pandoc-alternatives";
 import { article as docxToMarkdownForRag } from "./docx-to-markdown-for-rag";
 
-/** 顺序即文章索引页展示顺序（末尾 4 篇 PDF 系列相邻，Related 推荐自然互链） */
-export const ARTICLES: readonly ArticleFile[] = [
-  obsidianImagePaths,
-  wordToMarkdownMigration,
-  gfmVsCommonmark,
-  batchAcademicPapers,
-  markdownToWordTemplate,
-  mammothVsPandoc,
-  browserPrivacy,
-  cloudVsLocal,
-  pandocCslCitations,
-  pandocLuaFilter,
-  pdfToMarkdownGuide,
-  pdfMarkdownForLlm,
-  extractTablesPdf,
-  scannedPdfVsText,
-  pdfToDocxHtmlRoundtrip,
-  freeLocalOcr,
-  markdownToPdfNoLatex,
-  xlsxPipeTables,
-  pandocAlternatives,
-  docxToMarkdownForRag,
+
+export const ARTICLE_GROUPS: readonly (readonly ArticleFile[])[] = [
+  [wordToMarkdownMigration, obsidianImagePaths, markdownToWordTemplate, pandocLuaFilter, docxToMarkdownForRag],
+  [scannedPdfVsText, pdfToMarkdownGuide, extractTablesPdf, freeLocalOcr, pdfToDocxHtmlRoundtrip, pdfMarkdownForLlm],
+  [xlsxPipeTables, gfmVsCommonmark, pandocCslCitations, batchAcademicPapers, markdownToPdfNoLatex],
+  [browserPrivacy, cloudVsLocal, mammothVsPandoc, pandocAlternatives],
 ];
+export const ARTICLES: readonly ArticleFile[] = ARTICLE_GROUPS.flat();
 
 export function getArticleBySlug(slug: string): ArticleFile | undefined {
   return ARTICLES.find((a) => a.slug === slug);
 }
 
-/**
- * 获取指定语言的文章内容；未翻译时回退到 en。
- * 保持页面可访问并生成自引用 hreflang，留待后续补译。
- */
-export function getArticleContent(
-  a: ArticleFile,
-  locale: Locale
-): ArticleContent {
-  const localized = (a as Partial<Record<Locale, ArticleContent>>)[locale];
-  return localized ?? a.en;
+export function getArticleContent(a: ArticleFile, locale: Locale): ArticleContent {
+  return a[locale];
+}
+
+/** Approximate reading time for mixed prose, excluding navigation and references. */
+export function readingMinutes(entry: ArticleContent): number {
+  const body = [...entry.intro, ...entry.sections.flatMap(s => [s.h2, ...s.body])].join(" ");
+  const characters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+  const latin = body.replace(characters, " ");
+  const cjk = body.match(characters)?.length ?? 0;
+  const words = latin.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+  return Math.max(1, Math.ceil(cjk / 400 + words / 220));
 }

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamicImport from "next/dynamic";
 import DropZone from "./DropZone";
+import WorkflowExample from "./WorkflowExample";
 import {
   acquirePandocWorker,
   convertMarkdownSourceInPandocWorker,
@@ -58,9 +59,11 @@ function tpl(s: string, vars: Record<string, string | number>): string {
 
 export default function OcrConverterTool({
   dict,
+  locale,
   presetOutput = "markdown",
 }: {
   dict: Dictionary;
+  locale: string;
   presetOutput?: PandocOutputFormat;
 }) {
   const [jobs, setJobs] = useState<OcrJob[]>([]);
@@ -273,6 +276,7 @@ export default function OcrConverterTool({
       />
 
       <p className="text-xs text-zinc-500 dark:text-zinc-400">{dict.ocrTool.note}</p>
+      <WorkflowExample locale={locale} slug="image-to-markdown" onFile={handleFiles} disabled={busy} />
 
       {/* Wasm 加载进度横幅（仅在输出非 markdown 且引擎尚未就绪时出现） */}
       {progress && progress.phase !== "ready" && (

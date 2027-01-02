@@ -6,34 +6,37 @@ export const article = {
   "en": {
     "linkTitle": "Scanned vs Text PDFs",
     "metaTitle": "Scanned PDF or text PDF? Choose OCR or direct conversion",
-    "metaDescription": "How to tell a scan from a text PDF, what to do with mixed pages, and how to check Markdown after OCR.",
+    "metaDescription": "Try a three-page order with a scanned packing slip. Find a missing page in the Markdown, recover it with OCR and check each quantity against the original.",
     "h1": "Scanned PDF or text PDF? Choose OCR or direct conversion",
     "intro": [
       "A scan can look identical to a digital PDF on screen. The difference is whether the document contains characters a parser can extract. Try copying a sentence from each relevant page before choosing a converter."
     ],
     "sections": [
       {
-        "h2": "Three common cases",
+        "h2": "Copy a row, including its quantity",
         "body": [
-          "A digital invoice may have selectable text; a photo of an invoice has pixels only; a signed contract may combine text pages with an image-only annex."
+          "Select an item and its quantity. Paste them into a plain text editor. Repeat on a middle page and an appendix. A selectable header or page number tells you very little about the body.",
+          "Some scans already contain an OCR layer. Check an identifier character by character against the image, particularly 0 and O or 1 and I. Extraction can faithfully reproduce an earlier recognition error."
         ]
       },
       {
-        "h2": "Choose the right tool",
+        "h2": "Why a three-page order yields two paragraphs",
         "body": [
-          "For a text layer, use PDF to Markdown. For scans, open Image & PDF OCR, select the document language and add the file. OCR downloads language data when needed; the document is processed on the device."
+          "Open order-mixed.pdf from the exercise below in PDF to Markdown. Page 1 contains Dispatch 1042, page 2 is a picture of the packing slip, and page 3 shows Receipt 1042 with a total of 10.",
+          "Search the result for 1042 and then PAPER. Our direct extraction returned both references to 1042 but neither line item. The converter flags page 2 for review. A deliberately blank page can also trigger this warning, so inspect the original."
         ]
       },
       {
-        "h2": "What a real test produced",
+        "h2": "Recover the missing rows and check the total",
         "body": [
-          "An image-only synthetic order PDF was classified as Scanned and its first page flagged. Tesseract recognized an order image with ITEM/QTY, PAPER 3 and PENS 7. The structured layout rebuilt a two-column table. The indented list was not preserved as a hierarchy, so check list numbering separately."
+          "Open Image & PDF OCR, select English and use structured output. Recognize order-scan.png, the middle page on its own. For your own document, export just the missing page locally as an image to avoid recognizing the entire file again.",
+          "Paste the result between Dispatch and Receipt. Check that PAPER has 3 and PENS has 7, then add them to get 10. Swap the two quantities and the total still matches. Checking the total alone misses a swapped row."
         ]
       },
       {
-        "h2": "Mixed PDFs and automatic warnings",
+        "h2": "Check pictures even on unflagged pages",
         "body": [
-          "The direct converter can return partial output. Compare the warning page numbers against your PDF, recognize the missing pages separately, then insert them in the correct order. For an entirely scanned file, use the OCR link in the error panel."
+          "A page with some extractable text can still contain a photographed table, stamp or signature. Check those fields against the original. If a paragraph is already in the text layer, replace only the missing or incorrect part to avoid duplicates."
         ]
       },
       {
@@ -48,34 +51,37 @@ export const article = {
   "zh": {
     "linkTitle": "扫描件 vs 文本版 PDF",
     "metaTitle": "扫描版 PDF 和文本 PDF 怎么区分？何时使用 OCR",
-    "metaDescription": "区分文本层、纯扫描件和混合 PDF，选择相应工具，并核对 Markdown 输出。",
+    "metaDescription": "拿三页订单实际试转，看看为什么首尾都有文字却漏了中间一页。通过原始 PDF、扫描图片和明细数量，学习什么时候用 OCR，怎样逐行核对结果。",
     "h1": "扫描版 PDF 和文本 PDF 怎么区分？何时使用 OCR",
     "intro": [
       "扫描件和电脑导出的 PDF 在屏幕上可能一模一样。先试着在阅读器中复制一句话，再决定是直接转换还是做文字识别。"
     ],
     "sections": [
       {
-        "h2": "三种常见文件",
+        "h2": "先复制表格中的一行",
         "body": [
-          "电子发票往往可以选中正文，拍照的发票只有像素，一份合同也可能同时有文字页和扫描附件。"
+          "在阅读器里框选一行商品名和数量，粘贴到纯文本编辑器。再在中间页和附件各试一次。只复制到页眉、页码或一串乱码，说明选中的文字不足以还原正文。",
+          "有些扫描件带有旧的 OCR 文字层。把粘贴的编号与页面上的逐位对照，特别留意 0 和 O、1 和 I。如果文字层已经错了，直接提取会把错误一起带走。"
         ]
       },
       {
-        "h2": "挑对工具",
+        "h2": "三页发货单为什么只剩首尾两段？",
         "body": [
-          "文本版用 PDF 转 Markdown；扫描件打开图片/PDF OCR，选择文档语言后添加文件。语言数据按需下载，文档留在本机处理。"
+          "下载下面的 order-mixed.pdf，用 PDF 转 Markdown 打开。第 1 页有 Dispatch 1042，第 2 页是拍成图片的装箱单，第 3 页有 Receipt 1042 和总数 10。",
+          "在结果里能搜到两次 1042，却找不到 PAPER。本站对这份样本的直接提取只返回第 1、3 页的文字。转换器会提示核对第 2 页。真正的空白页也可能被标出，请先回看原件。"
         ]
       },
       {
-        "h2": "实际测试得到什么",
+        "h2": "补回第 2 页，核对每一行",
         "body": [
-          "合成的纯图片订单 PDF 被判为扫描件，第 1 页标记需 OCR。Tesseract 识别订单图片 ITEM/QTY、PAPER 3、PENS 7，结构化模式成功还原两列表格；缩进列表没有可靠保留层级，需要另行检查。"
+          "打开图片识别工具，选择英语和结构化输出。用 order-scan.png 单独识别中间页。实际文件可先在本地把缺页导出为图片，避免对整份文档再次识别。",
+          "把识别结果贴在 Dispatch 和 Receipt 之间。逐行核对 PAPER 对应 3、PENS 对应 7，再核对合计 10。把两行数量调换，合计依旧正确，所以只验总数会漏掉错行。"
         ]
       },
       {
-        "h2": "混合文件不能只看是否成功",
+        "h2": "没有警告也要检查局部图片",
         "body": [
-          "文本转换可能只有部分结果。对照警告的页码，单独识别缺失的页面，再按原文顺序合并。纯扫描件报错时可直接进入 OCR 工具。"
+          "正文里只有签字、印章或一张表格是图片时，这一页仍可能有可提取文字。对照原件确认图中的关键字段。若同一段已有文字层，只替换缺失或识别错误的部分，防止重复。"
         ]
       },
       {
@@ -90,34 +96,37 @@ export const article = {
   "de": {
     "linkTitle": "Gescannte vs. Text-PDFs",
     "metaTitle": "Gescannte oder textbasierte PDF? Wann OCR nötig ist",
-    "metaDescription": "Text, Scan oder gemischte PDF erkennen, das richtige Werkzeug wählen und die Markdown-Ausgabe kontrollieren.",
+    "metaDescription": "Testen Sie eine dreiseitige PDF mit gescanntem Lieferschein. Finden Sie die fehlende Seite im Markdown und prüfen Sie die Mengen nach der OCR.",
     "h1": "Gescannte oder textbasierte PDF? Wann OCR nötig ist",
     "intro": [
       "Ein Scan kann genauso aussehen wie eine digitale PDF. Kopieren Sie zunächst einen Satz; so erkennen Sie, ob eine auslesbare Textebene vorhanden ist."
     ],
     "sections": [
       {
-        "h2": "Drei typische PDFs",
+        "h2": "Eine Tabellenzeile samt Menge kopieren",
         "body": [
-          "Eine digitale Rechnung enthält meist Text, das Foto einer Rechnung nur Pixel. Ein Vertrag kann Textseiten und gescannte Anlagen enthalten."
+          "Kopieren Sie Artikel und Menge in einen Texteditor. Wiederholen Sie den Test in der Mitte und im Anhang. Eine auswählbare Kopfzeile sagt wenig über den Fließtext aus.",
+          "Manche Scans haben schon eine OCR-Schicht. Vergleichen Sie eine Kennung Zeichen für Zeichen mit dem Bild, besonders 0 und O sowie 1 und I. Bei der Extraktion bleiben frühere Lesefehler erhalten."
         ]
       },
       {
-        "h2": "Das passende Werkzeug",
+        "h2": "Warum drei Seiten nur zwei Absätze ergeben",
         "body": [
-          "Für Textseiten verwenden Sie PDF in Markdown. Für Scans öffnen Sie die Bild- und PDF-OCR und wählen die Dokumentsprache. Sprachdaten werden bei Bedarf heruntergeladen; die Datei bleibt auf Ihrem Gerät."
+          "Öffnen Sie die Übungsdatei order-mixed.pdf im PDF-zu-Markdown-Konverter. Auf Seite 1 steht Dispatch 1042, auf Seite 2 ist der Lieferschein als Bild zu sehen und auf Seite 3 steht Receipt 1042 mit der Summe 10.",
+          "Suchen Sie zuerst nach 1042, dann nach PAPER. Die direkte Extraktion lieferte beide Belegnummern, aber keine Positionen. Der Konverter weist auf Seite 2 hin. Auch eine leere Seite kann diesen Hinweis auslösen. Prüfen Sie das Original."
         ]
       },
       {
-        "h2": "Ergebnis eines Tests",
+        "h2": "Fehlende Zeilen einsetzen und prüfen",
         "body": [
-          "Eine künstlich erzeugte Bild-PDF wurde als Scan erkannt, Seite 1 wurde für OCR markiert. Tesseract erkannte ITEM/QTY, PAPER 3 und PENS 7. Im strukturierten Modus entstand eine zweispaltige Tabelle. Die verschachtelte Liste blieb nicht zuverlässig erhalten; prüfen Sie Nummerierung und Einrückung."
+          "Wählen Sie in der Bild-OCR Englisch und die strukturierte Ausgabe. Lassen Sie order-scan.png erkennen, das Bild der zweiten Seite. Bei eigenen Dokumenten können Sie nur die fehlende Seite lokal als Bild exportieren.",
+          "Setzen Sie das Ergebnis zwischen Dispatch und Receipt ein. Prüfen Sie PAPER mit 3 und PENS mit 7, danach die Summe 10. Auch mit vertauschten Mengen stimmt die Summe. Kontrollieren Sie deshalb die Zuordnung jeder Zeile."
         ]
       },
       {
-        "h2": "Gemischte PDFs beachten",
+        "h2": "Bilder auf Seiten ohne Hinweis prüfen",
         "body": [
-          "Bei einer gemischten PDF kann die direkte Konvertierung unvollständig sein. Prüfen Sie die gemeldeten Seiten, erkennen Sie fehlende Seiten mit OCR und fügen Sie sie in der ursprünglichen Reihenfolge ein. Bei einer reinen Bild-PDF führt ein Link in der Fehlermeldung zur OCR."
+          "Eine Seite mit Text kann eine fotografierte Tabelle, einen Stempel oder eine Unterschrift enthalten. Gleichen Sie die betreffenden Angaben mit dem Original ab. Ersetzen Sie nur fehlende oder falsche Stellen, damit kein Absatz doppelt erscheint."
         ]
       },
       {
@@ -132,34 +141,37 @@ export const article = {
   "es": {
     "linkTitle": "PDF escaneado vs. PDF de texto",
     "metaTitle": "PDF escaneado o PDF con texto: cuándo necesitas OCR",
-    "metaDescription": "Comprueba si tu PDF tiene texto seleccionable, elige el conversor adecuado y revisa tablas y listas al exportar a Markdown.",
+    "metaDescription": "Prueba un PDF de tres páginas con un albarán escaneado. Detecta la página que falta en Markdown, usa OCR y verifica las cantidades una por una.",
     "h1": "PDF escaneado o PDF con texto: cuándo necesitas OCR",
     "intro": [
       "Si un PDF te devuelve un archivo vacío, comprueba primero si puedes copiar una frase. El aspecto de la página no permite distinguir un escaneo de un PDF digital."
     ],
     "sections": [
       {
-        "h2": "Tres tipos de archivo que puedes encontrar",
+        "h2": "Copia una fila con su cantidad",
         "body": [
-          "Una factura digital suele tener texto seleccionable. Una foto de la factura contiene píxeles. Un contrato también puede mezclar páginas de texto con anexos escaneados."
+          "Pega el nombre de un artículo y su cantidad en un editor de texto plano. Repite la prueba en una página intermedia y en un anexo. Poder seleccionar el encabezado o el número de página dice poco sobre el cuerpo.",
+          "Algunos escaneos ya tienen una capa de OCR. Compara un código carácter a carácter con la imagen, sobre todo 0 y O o 1 e I. La extracción puede reproducir errores de un reconocimiento anterior."
         ]
       },
       {
-        "h2": "Qué herramienta usar",
+        "h2": "Por qué un pedido de tres páginas da dos párrafos",
         "body": [
-          "Si puedes copiar texto, usa PDF a Markdown. Si es una imagen, abre el OCR de imágenes y PDF, selecciona el idioma y añade el archivo. Los datos de idioma se descargan cuando hacen falta; el documento se procesa en tu dispositivo."
+          "Abre el archivo de práctica order-mixed.pdf en PDF a Markdown. La primera página contiene Dispatch 1042, la segunda es una imagen del albarán y la tercera muestra Receipt 1042 y un total de 10.",
+          "Busca 1042 y después PAPER. La extracción directa devolvió las dos referencias a 1042 y omitió los artículos. El conversor señala la página 2. Una página en blanco también puede activar el aviso, así que consulta el original."
         ]
       },
       {
-        "h2": "Un ejemplo real de reconocimiento",
+        "h2": "Recupera las filas y comprueba la suma",
         "body": [
-          "En una prueba con un PDF de imagen de un pedido, el motor de texto detectó un escaneo y señaló la página 1. Tesseract reconoció ITEM/QTY, PAPER 3 y PENS 7. El modo estructurado reconstruyó la tabla de dos columnas, pero no conservó la jerarquía de una lista anidada."
+          "En el OCR de imágenes, elige inglés y salida estructurada. Procesa order-scan.png, la imagen de la segunda página. Con tus propios archivos, puedes exportar localmente solo la página que falta como imagen.",
+          "Pega el resultado entre Dispatch y Receipt. Comprueba que PAPER tiene 3 y PENS tiene 7. Luego verifica la suma de 10. Si intercambias las cantidades, la suma sigue siendo correcta. Revisa cada fila por separado."
         ]
       },
       {
-        "h2": "Documentos mixtos: comprueba las páginas",
+        "h2": "Revisa las imágenes aunque no haya avisos",
         "body": [
-          "El conversor puede producir solo una parte del texto. Lee las páginas indicadas, pasa las que falten por OCR y añade el texto en orden. Si todo el PDF es una imagen, el mensaje del conversor te lleva a la herramienta OCR."
+          "Una página con texto puede incluir una tabla fotografiada, un sello o una firma. Contrasta esos datos con el original. Sustituye solo el fragmento que falte o sea incorrecto para evitar duplicados."
         ]
       },
       {
@@ -174,34 +186,37 @@ export const article = {
   "ja": {
     "linkTitle": "スキャン PDF vs テキスト PDF",
     "metaTitle": "スキャン PDF とテキスト PDF の見分け方・OCR の使い方",
-    "metaDescription": "テキスト層とスキャンを判定し、混在文書や Markdown の表・リストを確認する方法。",
+    "metaDescription": "3 ページの伝票を使い、中央の明細だけが Markdown から抜ける例を試します。OCR で不足を補い、原本と数量を行ごとに照合する手順を紹介します。",
     "h1": "スキャン PDF とテキスト PDF の見分け方・OCR の使い方",
     "intro": [
       "画面での見た目が同じでも、コピーできる文字情報があるとは限りません。まず PDF ビューアーで一文をコピーできるか試してください。"
     ],
     "sections": [
       {
-        "h2": "よくある3種類のPDF",
+        "h2": "品名と数量を行ごとコピーする",
         "body": [
-          "電子請求書には通常テキスト層があり、請求書の写真は画像です。契約書には文字ページとスキャンした別紙が混在することもあります。"
+          "品名と数量を選択し、テキストエディターに貼り付けます。途中のページと付録でも試してください。ヘッダーやページ番号だけを選択できても、本文を抽出できるとは限りません。",
+          "過去の OCR 結果が埋め込まれている場合があります。伝票番号を画像と一文字ずつ照合し、特に 0 と O、1 と I に注意します。以前の読み取りミスもそのまま抽出されます。"
         ]
       },
       {
-        "h2": "用途別のツール",
+        "h2": "3 ページの伝票が 2 段落になる理由",
         "body": [
-          "文字が選択できる PDF は PDF から Markdown に変換。画像だけなら画像・PDF OCR を開き、文書の言語を選択します。必要な言語データを取得しますが、文書は端末内で処理されます。"
+          "下の練習用ファイル order-mixed.pdf を PDF から Markdown に変換します。1 ページ目に Dispatch 1042、2 ページ目に納品明細の画像、3 ページ目に Receipt 1042 と合計 10 があります。",
+          "結果で 1042 と PAPER を順に検索します。直接抽出では 1042 が 2 回見つかりますが、明細は両方とも抜け落ちます。変換画面では 2 ページ目に確認を促す表示が出ます。意図的な白紙でも表示されるため、原本を確認します。"
         ]
       },
       {
-        "h2": "実際のテスト例",
+        "h2": "抜けた明細を補って検算する",
         "body": [
-          "画像だけの注文書 PDF は Scanned と判定され、1 ページ目に OCR が必要と通知されました。Tesseract は ITEM/QTY、PAPER 3、PENS 7 を認識し、構造化モードで二列表が復元されました。一方、入れ子のリスト階層は正しく保持されませんでした。"
+          "画像 OCR で英語と構造化出力を選び、2 ページ目の画像 order-scan.png を読み取ります。手元の文書でも欠落したページだけを端末で画像に書き出せば、全体を再処理せずに済みます。",
+          "Dispatch と Receipt の間に結果を貼り付けます。PAPER が 3、PENS が 7 であることを確認してから、合計 10 と照合します。数量を入れ替えても合計は同じなので、行ごとの確認が欠かせません。"
         ]
       },
       {
-        "h2": "混在文書の注意点",
+        "h2": "警告のないページでも画像を確認する",
         "body": [
-          "テキストの抽出結果が一部だけになる場合があります。通知されたページを確認し、足りない部分を OCR で認識して元の順序に並べます。全文字が画像の場合はエラー画面の OCR リンクが使えます。"
+          "本文を抽出できるページに、表の写真や印影、署名が含まれることもあります。原本と見比べ、不足や誤りのある箇所だけを差し替えると、本文の重複を防げます。"
         ]
       },
       {
@@ -216,34 +231,37 @@ export const article = {
   "fr": {
     "linkTitle": "PDF scanné vs PDF texte",
     "metaTitle": "PDF scanné ou PDF texte : quand faut-il utiliser l’OCR ?",
-    "metaDescription": "Identifier une couche de texte, traiter les PDF mixtes et vérifier le Markdown après reconnaissance.",
+    "metaDescription": "Testez un PDF de trois pages avec un bon de livraison scanné. Repérez la page absente du Markdown, utilisez l’OCR et vérifiez chaque quantité.",
     "h1": "PDF scanné ou PDF texte : quand faut-il utiliser l’OCR ?",
     "intro": [
       "Un document scanné ressemble à un PDF numérique. Essayez d’abord de copier une phrase dans le lecteur : l’apparence seule ne suffit pas."
     ],
     "sections": [
       {
-        "h2": "Trois cas courants",
+        "h2": "Copier une ligne avec sa quantité",
         "body": [
-          "Une facture numérique contient généralement du texte, une photo uniquement des pixels. Un contrat peut mélanger des pages texte et des annexes scannées."
+          "Collez le nom d’un article et sa quantité dans un éditeur de texte brut. Recommencez au milieu du document et dans une annexe. Pouvoir sélectionner un en-tête renseigne peu sur le corps du texte.",
+          "Certains scans contiennent déjà une couche OCR. Comparez un identifiant caractère par caractère avec l’image, surtout 0 et O ou 1 et I. L’extraction peut reproduire une erreur de reconnaissance antérieure."
         ]
       },
       {
-        "h2": "Choisir le bon outil",
+        "h2": "Pourquoi trois pages donnent deux paragraphes",
         "body": [
-          "Si le texte est sélectionnable, utilisez PDF vers Markdown. Pour un scan, ouvrez l’OCR des images et PDF et sélectionnez la langue. Les données linguistiques se téléchargent au besoin ; le fichier est traité localement."
+          "Ouvrez le fichier d’exercice order-mixed.pdf dans le convertisseur PDF vers Markdown. La première page contient Dispatch 1042, la deuxième est une image du bon de livraison et la troisième indique Receipt 1042 et un total de 10.",
+          "Recherchez 1042, puis PAPER. L’extraction directe a retrouvé les deux références à 1042 mais aucune ligne de détail. Le convertisseur signale la page 2. Une page blanche peut aussi déclencher cet avertissement. Vérifiez l’original."
         ]
       },
       {
-        "h2": "Le résultat d’un test",
+        "h2": "Rétablir les lignes et vérifier la somme",
         "body": [
-          "Un PDF de commande constitué d’une image a été détecté comme scan, page 1 à reconnaître. Tesseract a reconnu ITEM/QTY, PAPER 3 et PENS 7. Le mode structuré a reconstitué un tableau à deux colonnes ; la hiérarchie de liste imbriquée n’a pas été reproduite de façon fiable."
+          "Dans l’outil OCR, sélectionnez l’anglais et la sortie structurée. Traitez order-scan.png, l’image de la deuxième page. Pour votre propre document, exportez localement la seule page manquante sous forme d’image.",
+          "Insérez le résultat entre Dispatch et Receipt. Vérifiez que PAPER correspond à 3 et PENS à 7, puis contrôlez le total de 10. Si vous inversez les quantités, la somme reste juste. Vérifiez donc chaque ligne."
         ]
       },
       {
-        "h2": "Attention aux PDF mixtes",
+        "h2": "Examiner les images même sans avertissement",
         "body": [
-          "La sortie peut être partielle. Consultez les numéros de page signalés, reconnaissez séparément les pages manquantes et replacez-les dans le bon ordre. Pour un PDF uniquement composé d’images, le lien du message d’erreur ouvre l’OCR."
+          "Une page de texte peut inclure un tableau photographié, un tampon ou une signature. Comparez les champs concernés avec l’original. Remplacez uniquement les passages manquants ou erronés pour éviter les doublons."
         ]
       },
       {
@@ -255,5 +273,5 @@ export const article = {
     ],
     "cta": "Convertir un PDF texte"
   },
-  "dateModified": "2027-01-01"
+  "dateModified": "2027-01-02"
 };

@@ -101,7 +101,7 @@ export default async function ImageToMarkdownPage({ params }: PageProps) {
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">{pg.hero.subtitle}</p>
         </header>
 
-        <OcrConverterTool dict={dict} />
+        <OcrConverterTool dict={dict} locale={locale} />
 
         {/* ===== 教程长文 ===== */}
         {pg.guide && pg.guide.length > 0 && (

@@ -11,7 +11,7 @@ export const SITE_URL =
 
 /**
  * 构建时间戳：CI 中设置 BUILD_DATE，本地则用构建时刻。
- * 统一给 sitemap.lastModified 和 Article schema.datePublished 使用。
+ * 只用于检测 sitemap 注册表中缺失的条目，不能当作内容发布日期。
  */
 export const BUILD_DATE = process.env.BUILD_DATE
   ? new Date(process.env.BUILD_DATE)

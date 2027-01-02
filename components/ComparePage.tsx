@@ -3,7 +3,10 @@ import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/Seo/JsonLd";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/getDictionary";
-import { SITE_URL, localePath, BUILD_DATE } from "@/lib/seo";
+import { SITE_URL, localePath } from "@/lib/seo";
+import { staticPageLastmod } from "@/lib/seo/sitemapLastmod";
+import { qualityCopy } from "@/lib/qualityWorkflows";
+import { WordPractice } from "./ArticleEvidence";
 import { articleSchema, breadcrumbList } from "@/lib/jsonld";
 
 export type VsEntry = Dictionary["vs"]["pandoc"];
@@ -23,15 +26,24 @@ export default function ComparePage({
 }) {
   const pageUrl = `${SITE_URL}${localePath(locale)}${slug}/`;
   const homeUrl = `${SITE_URL}${localePath(locale)}`;
+  const updated = staticPageLastmod("/" + slug + "/").toISOString().slice(0, 10);
+  const dict = getDictionary(locale);
+  const ui = qualityCopy(locale).ui;
+  const references = slug === "vs/pandoc" ? [
+    ["Pandoc Manual", "https://pandoc.org/MANUAL.html"],
+  ] : [
+    ["CloudConvert · " + dict.vs.cloudconvert.sources[0], "https://cloudconvert.com/security"],
+    ["CloudConvert · " + dict.vs.cloudconvert.sources[1], "https://cloudconvert.com/pricing"],
+    ["CloudConvert · DOC → DOCX", "https://cloudconvert.com/doc-to-docx"],
+  ];
 
   const jsonLd = [
     articleSchema({
-      headline: entry.metaTitle,
+      headline: entry.h1,
       description: entry.metaDescription,
       pageUrl,
       locale,
-      datePublished: BUILD_DATE.toISOString(),
-      dateModified: BUILD_DATE.toISOString(),
+      dateModified: updated,
       publisherName: "Word→MD",
       publisherUrl: `${SITE_URL}${localePath(locale)}`,
     }),
@@ -47,7 +59,7 @@ export default function ComparePage({
         <JsonLd key={i} data={data} />
       ))}
 
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+      <main id="main" className="mx-auto min-w-0 w-full max-w-3xl flex-1 px-4 py-10 [overflow-wrap:anywhere]">
         <p className="mb-6 text-sm">
           <Link
             href={`/${locale}/`}
@@ -60,6 +72,9 @@ export default function ComparePage({
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {entry.h1}
         </h1>
+        <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <Link href={`/${locale}/about/`} className="underline">{ui[16]}</Link> · {ui[10]} <time dateTime={updated}>{updated}</time>
+        </p>
         {entry.intro.map((p, i) => (
           <p key={i} className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
             {p}
@@ -107,11 +122,22 @@ export default function ComparePage({
                 {p}
               </p>
             ))}
-            {/* 正文间广告位：第 2 节之后（对比页只在长文内部放原生位） */}
-            {si === 1 && <AdSlot slot="compare-inline" className="mt-8" />}
+            {si === 0 && slug === "vs/pandoc" && (
+              <pre tabIndex={0} className="mt-3 overflow-x-auto rounded-lg bg-zinc-100 p-3 text-sm dark:bg-zinc-900"><code>{`pandoc stock-${locale}.docx -t gfm -o check.md`}</code></pre>
+            )}
+            {si === 0 && <WordPractice locale={locale}/>}
           </section>
         ))}
 
+        <section className="mt-8">
+          <h2 className="font-semibold">{ui[12]}</h2>
+          <ul className="mt-2 space-y-2 text-sm text-blue-700 underline dark:text-blue-300">
+            {references.map(([name, href]) => <li key={href}><a href={href} rel="noreferrer">{name}</a></li>)}
+            <li><Link href={`/${locale}/verify/`}>{dict.verify.linkTitle}</Link></li>
+            <li><Link href={`/${locale}/contact/`}>{ui[15]}</Link></li>
+          </ul>
+        </section>
+        <AdSlot slot="compare-inline" className="mt-8" />
         <p className="mt-10">
           <Link
             href={`/${locale}/`}

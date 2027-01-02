@@ -7,3 +7,11 @@ No fixed character count is a quality criterion. A tool must offer its operation
 - `npx tsx scripts/check-quality-workflows.mts` runs the actual engines on synthetic data, including six-language format tasks, PDF recognition, editable tables, preserved leading zeroes and YAML from DOCX metadata. `npx tsx scripts/check-word-example.mts` verifies the reference outputs.
 - The original fixtures contain no user content. Recreate the report sample via `python scripts/make-word-example.py`, then `python scripts/make-quality-fixtures.py` (Pillow used for synthetic drawings) and `npx tsx scripts/make-workflow-docx.mts` (the shipped Pandoc writer generates illustrated Word documents). Run the actual regression suite again after regeneration.
 - Check mobile tools in a clean browser profile and keep downloads/clipboard operations local. Verify actual license links and CMP setup separately before displaying ads; neither this gate nor original sample files imply AdSense approval.
+
+## Reproducing missing PDF pages
+
+Run `npx tsx scripts/check-quality-workflows.mts`. The generated three-page `order-mixed.pdf` has selectable dispatch and receipt text around an image-only packing slip. In both extraction profiles the two text pages should survive, page 2 should be suggested for inspection and the exported Markdown should contain no extra page markers. A missing page may be intentionally blank. The check cannot identify a photographed region on a page that also contains extractable text. To check the missing content separately, run English OCR on `order-scan.png`, then compare the two rows individually (PAPER 3, PENS 7). A sum of 10 alone cannot detect swapped rows.
+
+## Editorial review
+
+The build rejects duplicated prose paragraphs of 40 or more characters after whitespace normalization, missing localized evidence, incomplete topic lists and invalid or reversed publication dates. This is a duplication check, not a minimum article length. The export tests check article navigation and dates against the sitemap, check the practice files on guide and comparison pages, and verify the PDF, OCR, Word image and RAG exercises. Reading times use the article introduction and sections, with estimates of 400 CJK characters or 220 words per minute. No search or advertising eligibility is inferred from these checks.

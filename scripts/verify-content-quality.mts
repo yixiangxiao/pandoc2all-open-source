@@ -5,7 +5,7 @@ import {createRequire} from "node:module";
 import {assertEditorialAdmission} from "../lib/qualityAdmission";
 import {FORWARD_TASKS,PRINT_TASKS} from "../lib/qualityWorkflows";
 import {articleEvidence} from "../lib/articleEvidence";
-import {ARTICLES} from "../lib/articles";
+import {ARTICLES,readingMinutes} from "../lib/articles";
 import {locales} from "../i18n/config";
 import {SITE_URL} from "../lib/seo";
 assertEditorialAdmission();
@@ -31,11 +31,32 @@ for(const e of entries){
   assert.ok(main.includes('data-task-example="'+slug+'"'),e.url+" must offer task-specific exercise");
   assert.ok(main.includes('type="file"')||main.includes("<textarea"),e.url+" no operation"); tasks++;
  }
+ const locale=lang as typeof locales[number];
+ const cases:Record<string,[string,string]>={
+  "pdf-to-markdown":["mixed-pdf","order-mixed.pdf"],
+  "image-to-markdown":["image-to-markdown","order-scan.png"],
+  "word-to-rag":["word-to-rag","workflow-"+lang+".docx"],
+  "extract-word-images":["extract-word-images","workflow-"+lang+".docx"],
+ };
+ if(cases[slug]){
+  const [exercise,name]=cases[slug];
+  assert.ok(main.includes('data-task-example="'+exercise+'"') && main.includes('href="/examples/'+name+'"'),e.url+" missing exercise");
+ }
+ if(type==="comparison"||slug==="guide"||slug==="verify"){
+  assert.ok(main.includes('data-word-practice="'+lang+'"')&&main.includes('href="/examples/stock-'+lang+'.docx"'),e.url);
+ }
+ if(slug==="articles"){
+  for(const a of ARTICLES)assert.ok(main.includes('href="/'+lang+'/articles/'+a.slug+'/"'),e.url+" missing "+a.slug);
+ }
  if(type==="article"){
   const a=ARTICLES.find(a=>"articles/"+a.slug===slug);assert.ok(a,e.url);
+  assert.ok(main.includes('href="/'+lang+(a.ctaPath??"/pandoc/")+'"'),e.url+" missing destination");
+  assert.ok(main.includes('data-reading-minutes="'+readingMinutes(a[locale])+'"'),e.url+" reading time");
+  assert.ok(main.includes('href="#evidence"')&&main.includes('href="/'+lang+'/about/"'),e.url+" practice and maintainer");
+  for(const [i] of a[locale].sections.entries())assert.ok(main.includes('href="#section-'+(i+1)+'"'),e.url+" table of contents");
   const data=articleEvidence(a.slug,lang as typeof locales[number]);assert.ok(data,e.url);
   assert.ok(main.includes('data-article-evidence="'+a.slug+'"')&&main.includes("<time"),e.url+" no visible evidence/date");
-  for(const f of data.files){assert.ok(main.includes('href="/examples/'+f+'"')&&fs.existsSync(path.join("out","examples",f)),e.url+" broken evidence "+f)}
+  for(const f of data.files){assert.ok(main.includes('href="/examples/'+f+'"')&&fs.statSync(path.join("out","examples",f)).size>0,e.url+" broken evidence "+f)}
   assert.ok(main.includes(data.reference),e.url+" official source absent");evidence++;
  }
 }

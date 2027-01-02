@@ -1,6 +1,7 @@
 // 文章：制作 Pandoc reference.docx——Markdown 导出品牌化 Word（en+zh 双语）。由 lib/articles/index.ts 聚合。
 export const article = {
   slug: "markdown-to-word-template",
+  ctaPath: "/from-markdown/",
   datePublished: "2026-10-10",
   dateModified: "2027-01-01",
   en: {

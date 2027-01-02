@@ -41,7 +41,7 @@ export function articleLastmod(slug: string): Date {
  */
 const STATIC_PAGE_LASTMOD: Record<string, string> = {
   // 首页（redirect / → /en/ 独立记录）
-  "/": "2027-01-01",
+  "/": "2027-01-02",
   // 编辑器日期取自对应页面最近一次内容提交，避免每次构建刷新。
   "/markdown-editor/": "2026-11-01",
   "/docx-editor/": "2026-12-27",
@@ -55,12 +55,12 @@ const STATIC_PAGE_LASTMOD: Record<string, string> = {
   // 反向着陆页
   "/from-markdown/": "2027-01-01",
   "/latex-to-word/": "2027-01-01",
-  "/extract-word-images/": "2026-12-27",
-  "/word-to-rag/": "2026-12-27",
+  "/extract-word-images/": "2027-01-02",
+  "/word-to-rag/": "2027-01-02",
   // PDF 着陆页
-  "/pdf-to-markdown/": "2027-01-01",
+  "/pdf-to-markdown/": "2027-01-02",
   // OCR 着陆页（图片 / 扫描版 PDF → Markdown）
-  "/image-to-markdown/": "2026-12-26",
+  "/image-to-markdown/": "2027-01-02",
   // Excel 着陆页（SheetJS 引擎）
   "/excel-to-markdown/": "2027-01-01",
   // Markdown → PDF 着陆页
@@ -79,19 +79,19 @@ const STATIC_PAGE_LASTMOD: Record<string, string> = {
   "/word-to-github-readme/": "2027-01-01",
   "/word-to-hugo/": "2027-01-01",
   // 对比页
-  "/vs/pandoc/": "2026-10-12",
-  "/vs/cloudconvert/": "2026-10-12",
+  "/vs/pandoc/": "2027-01-02",
+  "/vs/cloudconvert/": "2027-01-02",
   // Guide
-  "/guide/": "2026-10-12",
+  "/guide/": "2027-01-02",
   // 文章索引
-  "/articles/": "2026-12-26",
+  "/articles/": "2027-01-02",
   // 法律页（极低频，一次写死）
-  "/privacy/": "2027-01-01",
+  "/privacy/": "2027-01-02",
   "/terms/": "2026-10-10",
   "/about/": "2027-01-01",
   "/contact/": "2027-01-01",
   // 可验证本地页
-  "/verify/": "2027-01-01",
+  "/verify/": "2027-01-02",
 };
 
 /**
